@@ -1,5 +1,10 @@
 # Contexto — Documentación de Producción Electrónica
 
+> ## 🌙 2026-11-29: KIRO, CICLOS DE SUEÑO CON NOCIÓN DEL TIEMPO (en curso, DONDE NOS QUEDAMOS)
+> Alessandro pidió ciclos de sueño (día/noche por personalidad, cansancio si no duerme de noche, más expresiones e interacciones) sin acelerómetro. Hallazgos medidos en la placa: el temporizador POWMAN corre solo, sobrevive a reinicios y se adelanta ~1 %, pero **se detiene en el apagado profundo (dormant)** tal como estaba implementado. Decisión: el ajuste manual con botones solo es la última opción; prioridad = guardar la hora y entrar a reposo profundo antes de agotar la batería, conservando la noción del tiempo (la precisión no importa).
+> Un equipo de 5 agentes (investigación POWMAN, pruebas en placa, arquitectura del reloj, energía y batería, comportamiento circadiano) trabaja en `Kiro/docs/ingenieria/`. Siguiente paso: integrar `Clock.h` y `Circadian.h`, probar en la placa y, cuando haya algo publicable, agregar la sección «Reloj y ciclos de sueño» a las páginas de Kiro del sitio (flujo de ramas/PR; deploy solo cuando Alessandro lo pida).
+> **Regla permanente:** documentar cada sesión aquí y en el repo del proyecto, indicando dónde nos quedamos.
+
 > ## 🔧 2026-11-28: KIRO, PRIMER ENCENDIDO DE LA PCB DOCUMENTADO (rama `docs/kiro-bringup`, SIN push ni deploy)
 > Se actualizaron `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (sección nueva `#bringup`: tabla de estado, mediciones del acelerómetro, lo aprendido; pendientes reescritos; frase de firmware) y `src/pages/project/kiro.astro` (hoja de ruta, estado, bloque «Bajo el cofre» 06). Todo ES y EN con `<T es en>` y `lang-*`; sin rayas largas. `astro check` 0 errores y `npm run build` OK.
 > Fuente: repo Kiro, capítulo `docs/12-bringup-mediciones.md` (commit def9462). Resumen: XIAO, pantalla, botones, apagado profundo y batería funcionan; el LIS3DH NO (fugas a GND en SDA/SCL/INT2/D3, hipótesis flux o puente bajo el LGA; limpiar con alcohol isopropílico y remedir).
