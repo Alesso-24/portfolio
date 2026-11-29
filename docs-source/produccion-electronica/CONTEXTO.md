@@ -1,5 +1,10 @@
 # Contexto — Documentación de Producción Electrónica
 
+> ## 🔧 2026-11-28: KIRO, PRIMER ENCENDIDO DE LA PCB DOCUMENTADO (rama `docs/kiro-bringup`, SIN push ni deploy)
+> Se actualizaron `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (sección nueva `#bringup`: tabla de estado, mediciones del acelerómetro, lo aprendido; pendientes reescritos; frase de firmware) y `src/pages/project/kiro.astro` (hoja de ruta, estado, bloque «Bajo el cofre» 06). Todo ES y EN con `<T es en>` y `lang-*`; sin rayas largas. `astro check` 0 errores y `npm run build` OK.
+> Fuente: repo Kiro, capítulo `docs/12-bringup-mediciones.md` (commit def9462). Resumen: XIAO, pantalla, botones, apagado profundo y batería funcionan; el LIS3DH NO (fugas a GND en SDA/SCL/INT2/D3, hipótesis flux o puente bajo el LGA; limpiar con alcohol isopropílico y remedir).
+> Alessandro pidió «haz deploy de todo» (2026-11-28): PR, merge, CI y verificación en vivo; tag `restore/sitio-kiro-bringup-2026-11-28`. Auditoría automática (Playwright, 12 páginas x ES/EN x 390/820/1440 px): sin desbordes, imágenes rotas, errores de consola ni 404; se quitó el audio a los videos de MonoFab (rama aparte). Nuevos gráficos: `KiroFlow`, `KiroArquitectura`, `KiroTimeline`, foto anotada. Fotos y videos reales agregados (zip de Descargas `OneDrive_1_28-11-2026.zip`: 29 fotos y 16 videos únicos; se eligieron 10 fotos y 5 videos, HDR pasado a SDR, sin audio, en `public/images/kiro/` y `public/images/kiro/video/`). No se incluyó un clip personal (comida) ni los duplicados.
+
 > ## 🙈 2026-11-14: MULTISIM — solo se muestra lo que tiene capturas
 > Los circuitos de clase (pasos 1-12 + resultados) siguen escritos en `multisim-flow.ts` pero OCULTOS (`MULTISIM_OCULTAS`). Qué falta por capturar, dudas del video y cómo reactivarlos: `docs-source/produccion-electronica/MULTISIM-PENDIENTE.md`. Visible: Descargar, Qué es, Componentes, Colocar, Simular, Instrumentos, Atajos.
 

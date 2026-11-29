@@ -76,5 +76,6 @@ Está archivada en `archive/gh-pages-deploy-manual`, así que borrarla es seguro
 |---|---|---|
 | `restore/sitio-dock-perf-2026-09-21` | `main` con dock contraíble + íconos + burbuja arreglada + optimización de fluidez (PRs #73, #74, #75) | `git checkout -b volver restore/sitio-dock-perf-2026-09-21` |
 | `restore/sitio-liquid-glass-v2-2026-09-21` | refracción real, menú fijo (antes del dock) | ídem |
+| `restore/sitio-kiro-bringup-2026-11-28` | (merge del PR de Kiro) | `main` **con** la documentación del primer encendido de Kiro (fotos, videos sin audio, gráficos, flujo del pedido a JLCPCB) | `git checkout restore/sitio-kiro-bringup-2026-11-28` |
 
 Las ramas `feat/glass-dock-compacto`, `feat/glass-dock-iconos` y `perf/fluidez` se borraron tras el merge; sus commits siguen en el historial de `main`.

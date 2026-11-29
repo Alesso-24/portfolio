@@ -1,0 +1,98 @@
+---
+// Diagrama de bloques de Kiro v1 (según esquemático y mapa de pines del repo Kiro).
+// Dos SVG: uno ancho (escritorio/tableta) y uno vertical (móvil, texto grande). Cada texto va en ES y EN (clases lang-*).
+type Sub = { es: string; en: string }
+type Node = { x: number; y: number; w: number; h: number; es: string; en: string; sub: Sub; tone: 'plain' | 'main' | 'ok' | 'bad' }
+type Link = { d: string; es: string; en: string; lx: number; ly: number; bad?: boolean }
+
+const wideNodes: Node[] = [
+  { x: 20, y: 205, w: 150, h: 76, es: 'USB-C', en: 'USB-C', sub: { es: 'datos + carga', en: 'data + charge' }, tone: 'plain' },
+  { x: 20, y: 40, w: 170, h: 84, es: 'Batería LiPo', en: 'LiPo battery', sub: { es: 'J2 + divisor', en: 'J2 + divider' }, tone: 'plain' },
+  { x: 20, y: 372, w: 170, h: 84, es: '2 botones', en: '2 buttons', sub: { es: 'D6 · D9', en: 'D6 · D9' }, tone: 'plain' },
+  { x: 300, y: 130, w: 250, h: 260, es: 'XIAO RP2350', en: 'XIAO RP2350', sub: { es: 'MCU + cargador + 3V3', en: 'MCU + charger + 3V3' }, tone: 'main' },
+  { x: 690, y: 20, w: 190, h: 76, es: 'Q1 (BSS84)', en: 'Q1 (BSS84)', sub: { es: 'energía de pantalla', en: 'display power' }, tone: 'plain' },
+  { x: 690, y: 140, w: 190, h: 120, es: 'Pantalla', en: 'Display', sub: { es: 'GC9A01 · J1', en: 'GC9A01 · J1' }, tone: 'ok' },
+  { x: 690, y: 320, w: 190, h: 120, es: 'LIS3DHTR', en: 'LIS3DHTR', sub: { es: 'acelerómetro', en: 'accelerometer' }, tone: 'bad' },
+]
+const wideLinks: Link[] = [
+  { d: 'M170 243 H300', es: '5 V', en: '5 V', lx: 235, ly: 232 },
+  { d: 'M190 84 H245 V150 H300', es: 'BAT+', en: 'BAT+', lx: 218, ly: 74 },
+  { d: 'M190 414 H245 V360 H300', es: 'GPIO', en: 'GPIO', lx: 218, ly: 404 },
+  { d: 'M550 200 H690', es: 'SPI', en: 'SPI', lx: 620, ly: 190 },
+  { d: 'M550 160 H620 V58 H690', es: 'D3', en: 'D3', lx: 600, ly: 148 },
+  { d: 'M785 96 V140', es: 'VCC', en: 'VCC', lx: 806, ly: 124 },
+  { d: 'M550 360 H620 V380 H690', es: 'I²C + INT2', en: 'I²C + INT2', lx: 592, ly: 350, bad: true },
+]
+
+const tallNodes: Node[] = [
+  { x: 14, y: 14, w: 182, h: 78, es: 'Batería LiPo', en: 'LiPo battery', sub: { es: 'J2 + divisor', en: 'J2 + divider' }, tone: 'plain' },
+  { x: 224, y: 14, w: 182, h: 78, es: 'USB-C', en: 'USB-C', sub: { es: 'datos + carga', en: 'data + charge' }, tone: 'plain' },
+  { x: 90, y: 200, w: 240, h: 120, es: 'XIAO RP2350', en: 'XIAO RP2350', sub: { es: 'MCU + cargador + 3V3', en: 'MCU + charger + 3V3' }, tone: 'main' },
+  { x: 14, y: 400, w: 182, h: 78, es: '2 botones', en: '2 buttons', sub: { es: 'D6 · D9', en: 'D6 · D9' }, tone: 'plain' },
+  { x: 224, y: 400, w: 182, h: 78, es: 'Q1 (BSS84)', en: 'Q1 (BSS84)', sub: { es: 'energía de pantalla', en: 'display power' }, tone: 'plain' },
+  { x: 224, y: 548, w: 182, h: 104, es: 'Pantalla', en: 'Display', sub: { es: 'GC9A01 · J1', en: 'GC9A01 · J1' }, tone: 'ok' },
+  { x: 14, y: 548, w: 182, h: 104, es: 'LIS3DHTR', en: 'LIS3DHTR', sub: { es: 'acelerómetro', en: 'accelerometer' }, tone: 'bad' },
+]
+const tallLinks: Link[] = [
+  { d: 'M105 92 V200', es: 'BAT+', en: 'BAT+', lx: 145, ly: 150 },
+  { d: 'M315 92 V200', es: '5 V', en: '5 V', lx: 350, ly: 150 },
+  { d: 'M130 320 V400', es: 'GPIO', en: 'GPIO', lx: 168, ly: 366 },
+  { d: 'M290 320 V400', es: 'D3', en: 'D3', lx: 322, ly: 366 },
+  { d: 'M315 478 V548', es: 'VCC', en: 'VCC', lx: 350, ly: 520 },
+  { d: 'M330 275 H412 V600 H406', es: 'SPI', en: 'SPI', lx: 378, ly: 268 },
+  { d: 'M90 275 H8 V600 H14', es: 'I²C + INT2', en: 'I²C + INT2', lx: 44, ly: 268, bad: true },
+]
+---
+
+<figure class="kv-arch" data-reveal>
+  {[{ cls: 'kv-svg--wide', vb: '0 0 900 480', nodes: wideNodes, links: wideLinks, id: 'a' }, { cls: 'kv-svg--tall', vb: '0 0 420 666', nodes: tallNodes, links: tallLinks, id: 'b' }].map((v) => (
+    <svg viewBox={v.vb} class={v.cls} role="img" aria-labelledby={`kv-arch-t-${v.id}`}>
+      <title id={`kv-arch-t-${v.id}`}>Kiro v1</title>
+      <defs>
+        <marker id={`kv-ar-${v.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#8a8579" />
+        </marker>
+      </defs>
+      {v.links.map((l) => (
+        <>
+          <path d={l.d} class={`kv-link${l.bad ? ' kv-link--bad' : ''}`} marker-end={`url(#kv-ar-${v.id})`} />
+          <text x={l.lx} y={l.ly} class="kv-lbl lang-es" text-anchor="middle">{l.es}</text>
+          <text x={l.lx} y={l.ly} class="kv-lbl lang-en" text-anchor="middle">{l.en}</text>
+        </>
+      ))}
+      {v.nodes.map((n) => (
+        <g>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="16" class={`kv-node kv-node--${n.tone}`} />
+          <text x={n.x + n.w / 2} y={n.y + n.h / 2 - 4} class="kv-name lang-es" text-anchor="middle">{n.es}</text>
+          <text x={n.x + n.w / 2} y={n.y + n.h / 2 - 4} class="kv-name lang-en" text-anchor="middle">{n.en}</text>
+          <text x={n.x + n.w / 2} y={n.y + n.h / 2 + 22} class="kv-sub lang-es" text-anchor="middle">{n.sub.es}</text>
+          <text x={n.x + n.w / 2} y={n.y + n.h / 2 + 22} class="kv-sub lang-en" text-anchor="middle">{n.sub.en}</text>
+        </g>
+      ))}
+    </svg>
+  ))}
+  <figcaption class="screenshot-caption">
+    <span class="lang-en">Block diagram of the board. Green: works. Red: the LIS3DHTR does not respond yet (leaks to ground on SDA, SCL and INT2).</span>
+    <span class="lang-es">Diagrama de bloques de la placa. Verde: funciona. Rojo: el LIS3DHTR aún no responde (fugas a tierra en SDA, SCL e INT2).</span>
+  </figcaption>
+</figure>
+
+<style>
+  .kv-arch { margin: clamp(18px, 3vh, 28px) 0 clamp(24px, 4vh, 36px); }
+  .kv-arch svg { display: block; width: 100%; height: auto; }
+  .kv-svg--tall { display: none !important; max-width: 440px; margin: 0 auto; }
+  @media (max-width: 560px) {
+    .kv-svg--wide { display: none !important; }
+    .kv-svg--tall { display: block !important; }
+  }
+  .kv-node { fill: rgba(255, 255, 255, 0.7); stroke: rgba(33, 31, 26, 0.35); stroke-width: 2; }
+  .kv-node--main { fill: #fff3e8; stroke: #ea6a2e; stroke-width: 3; }
+  .kv-node--ok { fill: rgba(47, 125, 79, 0.12); stroke: #2f7d4f; stroke-width: 3; }
+  .kv-node--bad { fill: rgba(176, 42, 42, 0.1); stroke: #b02a2a; stroke-width: 3; }
+  .kv-name { font: 400 26px 'Instrument Serif', Georgia, serif; fill: #211f1a; }
+  .kv-sub { font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; fill: #6f6a5f; }
+  .kv-lbl { font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; fill: #534f46; paint-order: stroke; stroke: #f3ece0; stroke-width: 6px; stroke-linejoin: round; }
+  .kv-link { fill: none; stroke: #8a8579; stroke-width: 3; stroke-linejoin: round; }
+  .kv-link--bad { stroke: #b02a2a; stroke-dasharray: 8 6; }
+  .kv-arch .screenshot-caption { display: block; margin: 10px 0 0; text-align: center; }
+</style>

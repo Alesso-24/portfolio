@@ -1,0 +1,58 @@
+---
+// Línea de tiempo del arranque de un Kiro nuevo: barra proporcional + detalle de cada tramo.
+// En pantallas angostas la barra pasa a vertical (cada tramo es una fila) para no apretar el texto.
+interface Seg {
+  es: string
+  en: string
+  secs: number
+  label: string
+  tes: string
+  ten: string
+  color: string
+}
+interface Props {
+  segs: Seg[]
+}
+const { segs } = Astro.props
+const total = segs.reduce((a, s) => a + s.secs, 0)
+---
+
+<div class="kv-tl" data-reveal>
+  <div class="kv-tl-bar" role="img" aria-label="Intro, threads and birth timeline">
+    {segs.map((s) => (
+      <div class="kv-tl-seg" style={`flex: ${s.secs} 1 0; background:${s.color};`}>
+        <span class="kv-tl-time">{s.label}</span>
+      </div>
+    ))}
+  </div>
+  <div class="kv-tl-rows">
+    {segs.map((s) => (
+      <div class="kv-tl-row">
+        <span class="kv-tl-dot" style={`background:${s.color};`} aria-hidden="true"></span>
+        <div>
+          <b><span class="lang-en">{s.en}</span><span class="lang-es">{s.es}</span> <em>{s.label}</em></b>
+          <p><span class="lang-en" set:html={s.ten} /><span class="lang-es" set:html={s.tes} /></p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="kv-tl-note"><span class="lang-en">About {Math.round(total)} s from the first frame to the open eyes. Bars are proportional to duration.</span><span class="lang-es">Unos {Math.round(total)} s desde el primer cuadro hasta los ojos abiertos. Las barras son proporcionales a la duración.</span></p>
+</div>
+
+<style>
+  .kv-tl { margin: clamp(18px, 3vh, 28px) 0 clamp(24px, 4vh, 36px); }
+  .kv-tl-bar { display: flex; gap: 3px; height: 46px; border-radius: 12px; overflow: hidden; }
+  .kv-tl-seg { display: grid; place-items: center; min-width: 0; }
+  .kv-tl-time { font: 600 12.5px 'Hanken Grotesk', system-ui, sans-serif; color: rgba(255, 255, 255, 0.96); white-space: nowrap; padding: 0 4px; }
+  .kv-tl-rows { display: grid; gap: 12px; margin-top: 16px; }
+  .kv-tl-row { display: grid; grid-template-columns: 14px 1fr; gap: 12px; align-items: start; }
+  .kv-tl-dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 5px; }
+  .kv-tl-row b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 19px; color: #211f1a; }
+  .kv-tl-row em { font: 600 12px 'Hanken Grotesk', system-ui, sans-serif; font-style: normal; color: #8a8579; margin-left: 6px; letter-spacing: 0.04em; }
+  .kv-tl-row p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.55; color: #534f46; }
+  .kv-tl-note { margin: 12px 0 0; font-size: 12.5px; color: #8a8579; }
+  @media (max-width: 560px) {
+    .kv-tl-bar { flex-direction: column; height: auto; }
+    .kv-tl-seg { min-height: 34px; flex: 0 0 auto !important; }
+  }
+</style>
