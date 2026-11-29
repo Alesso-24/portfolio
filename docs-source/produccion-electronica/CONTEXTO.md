@@ -1,5 +1,10 @@
 # Contexto — Documentación de Producción Electrónica
 
+> ## 🔧 2026-11-28: KIRO, PRIMER ENCENDIDO DE LA PCB DOCUMENTADO (rama `docs/kiro-bringup`, SIN push ni deploy)
+> Se actualizaron `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (sección nueva `#bringup`: tabla de estado, mediciones del acelerómetro, lo aprendido; pendientes reescritos; frase de firmware) y `src/pages/project/kiro.astro` (hoja de ruta, estado, bloque «Bajo el cofre» 06). Todo ES y EN con `<T es en>` y `lang-*`; sin rayas largas. `astro check` 0 errores y `npm run build` OK.
+> Fuente: repo Kiro, capítulo `docs/12-bringup-mediciones.md` (commit def9462). Resumen: XIAO, pantalla, botones, apagado profundo y batería funcionan; el LIS3DH NO (fugas a GND en SDA/SCL/INT2/D3, hipótesis flux o puente bajo el LGA; limpiar con alcohol isopropílico y remedir).
+> Pendiente de Alessandro: revisar en su navegador (`astro preview` :4399) y dar el visto bueno para PR, merge y deploy. Sin fotos reales todavía (solo tablas).
+
 > ## 🙈 2026-11-14: MULTISIM — solo se muestra lo que tiene capturas
 > Los circuitos de clase (pasos 1-12 + resultados) siguen escritos en `multisim-flow.ts` pero OCULTOS (`MULTISIM_OCULTAS`). Qué falta por capturar, dudas del video y cómo reactivarlos: `docs-source/produccion-electronica/MULTISIM-PENDIENTE.md`. Visible: Descargar, Qué es, Componentes, Colocar, Simular, Instrumentos, Atajos.
 

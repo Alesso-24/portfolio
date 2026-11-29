@@ -13,6 +13,7 @@ Pestañas: KiCad, mods, MonoFab, Multisim, Altium. Página: `src/pages/docs/prod
 
 ## Práctica 02 "Proyecto Kiro" (`/docs/produccion-electronica/practicas/proyecto-kiro/`)
 Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (estado `en-progreso`, registrada en `src/data/docs.ts`; EN en `docs-en.ts`). Imágenes WebP en `public/images/docs/produccion-electronica/proyecto-kiro/` (copiadas de `Escritorio\Kiro\docs\img`). Fuente de verdad del proyecto: repo https://github.com/Alesso-24/Kiro (sitio con demos: https://alesso-24.github.io/Kiro/). La PCB es **Kiro v1** (serigrafía «Alux V1»); falta la carcasa. Al avanzar Kiro, actualizar esta página.
+**2026-11-28:** la página tiene la sección `#bringup` (primer encendido y mediciones de la PCB; el LIS3DH no funciona, sin fotos aún) y los pendientes reflejan la placa ya ensamblada. La hoja de ruta de `project/kiro.astro` también se actualizó. Fuente: `Kiro/docs/12-bringup-mediciones.md`.
 
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Próximamente · Siguiente proyecto», id `#kiro`, tras Work). Página: `src/pages/project/kiro.astro` (ES/EN con `lang-en`/`lang-es`; bloques «Bajo el cofre» en `<details>`; hoja de ruta con estados done/now/next, **actualizar al avanzar**).

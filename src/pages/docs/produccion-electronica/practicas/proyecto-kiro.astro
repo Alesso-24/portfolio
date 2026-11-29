@@ -78,7 +78,7 @@ const figs = {
 
   <h2 id="firmware" class="section-h2" data-reveal><T es="Firmware." en="Firmware." /></h2>
   <p class="prose" data-reveal>
-    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong>. El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong>. The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing.'} />
+    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong>. El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo. En la placa propia ya corre con su pinout, se apaga con el botón azul (modo dormant, despierta con el mismo botón) y lee la batería real.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong>. The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing. On the custom board it already runs with its pinout, shuts down with the blue button (dormant mode, wakes with the same button) and reads the real battery.'} />
   </p>
 
   <h2 id="hardware" class="section-h2" data-reveal><T es="Hardware: Kiro v1." en="Hardware: Kiro v1." /></h2>
@@ -118,11 +118,61 @@ const figs = {
     <T es={`El DRC de la PCB final no tiene errores eléctricos (46/46 conexiones ruteadas); sus 26 violaciones son estéticas (serigrafía sobre máscara y contorno). Los capítulos detallados (esquemático, PCB, fabricación, ensamble) y los archivos reales están en el <a href="${REPO}" target="_blank" rel="noopener">repositorio</a>.`} en={`The final PCB DRC has no electrical errors (46/46 connections routed); its 26 violations are cosmetic (silkscreen over mask and board outline). The detailed chapters (schematic, PCB, manufacturing, assembly) and the real files are in the <a href="${REPO}" target="_blank" rel="noopener">repository</a>.`} />
   </p>
 
+  <h2 id="bringup" class="section-h2" data-reveal><T es="Primer encendido y mediciones." en="First power-up and measurements." /></h2>
+  <p class="prose" data-reveal>
+    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera. El acelerómetro no.'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try. The accelerometer did not.'} />
+  </p>
+  <div class="prose" data-reveal style="overflow-x:auto">
+    <table>
+      <thead><tr><th><T es="Parte" en="Part" /></th><th><T es="Estado" en="Status" /></th><th><T es="Cómo se comprobó" en="How it was checked" /></th></tr></thead>
+      <tbody>
+        <tr><td>XIAO RP2350, USB, 3V3</td><td><T es="Funciona" en="Works" /></td><td><T es="Enumera por USB; 3.26 V en la red de 3V3 (J1, R1, R2, R5, C5)." en="Enumerates over USB; 3.26 V on the 3V3 rail (J1, R1, R2, R5, C5)." /></td></tr>
+        <tr><td><T es="Pantalla GC9A01 (J1)" en="GC9A01 display (J1)" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Unos 60 fps. Entre J1 pin 7 y pin 6 hay 7.08 kΩ sin alimentar, así que no hay corto." en="About 60 fps. J1 pin 7 to pin 6 reads 7.08 kΩ unpowered, so there is no short." /></td></tr>
+        <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Funcionan" en="Work" /></td><td><T es="Pulsaciones de 130 a 200 ms con muestreo de 5 ms, sin rebotes visibles." en="Presses of 130 to 200 ms sampled every 5 ms, no visible bounce." /></td></tr>
+        <tr><td><T es="Apagado profundo" en="Deep sleep" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Azul 3 s apaga la pantalla y el RP2350 entra en dormant; el botón azul lo despierta, también mientras carga." en="Holding blue for 3 s turns the display off and the RP2350 enters dormant; the blue button wakes it, also while charging." /></td></tr>
+        <tr><td><T es="Batería" en="Battery" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Medidor de la XIAO. Carga confirmada: de 3.574 V a 3.615 V en 520 s." en="XIAO gauge. Charging confirmed: from 3.574 V to 3.615 V in 520 s." /></td></tr>
+        <tr><td>LIS3DHTR</td><td><T es="No funciona" en="Does not work" /></td><td><T es="Fugas a tierra en SDA, SCL e INT2 (ver abajo)." en="Leaks to ground on SDA, SCL and INT2 (see below)." /></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-h3" data-reveal><T es="El acelerómetro" en="The accelerometer" /></h3>
+  <p class="prose" data-reveal>
+    <T es={'Es un chip LGA de 3 mm con los pads debajo, soldado sin aire caliente. El escaneo I2C dio todas las direcciones a la vez, que es un falso positivo: con SDA en tierra todo contesta. Se midió así:'} en={'It is a 3 mm LGA chip with its pads underneath, soldered without hot air. The I2C scan returned every address at once, which is a false positive: with SDA held low everything answers. It was measured like this:'} />
+  </p>
+  <div class="prose" data-reveal style="overflow-x:auto">
+    <table>
+      <thead><tr><th><T es="Línea" en="Line" /></th><th><T es="Voltaje con USB" en="Voltage on USB" /></th><th><T es="Resistencia a GND sin alimentar" en="Resistance to GND unpowered" /></th></tr></thead>
+      <tbody>
+        <tr><td>SDA (D4)</td><td>0.22 V</td><td>0.2 kΩ</td></tr>
+        <tr><td>SCL (D5)</td><td>0.98 V</td><td>4.85 kΩ</td></tr>
+        <tr><td>INT2 (D7)</td><td>0.02 V</td><td>3.56 kΩ</td></tr>
+        <tr><td>DISP_PWR (D3)</td><td>1.10 a 1.25 V</td><td>4.45 kΩ</td></tr>
+        <tr><td><T es="Control: D1, D2, D6, D8, D9, D10" en="Control: D1, D2, D6, D8, D9, D10" /></td><td>n/a</td><td><T es="Abierto" en="Open" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" data-reveal>
+    <T es={'Con un pull-up de 4.7 kΩ, SDA a 0.22 V equivale a unos 340 Ω a tierra. Casi no cambia al invertir las puntas del multímetro, así que es una fuga ohmica y no un diodo. El 3V3 sí llega al chip (3.3 V en C5) y los pines de control dan abierto: la fuga está solo en estas cuatro redes. La causa probable es flux o un puente de soldadura bajo el chip. Falta limpiar con alcohol isopropílico y medir de nuevo; si no basta, hay que retrabajar el chip con aire caliente.'} en={'With a 4.7 kΩ pull-up, SDA at 0.22 V equals about 340 Ω to ground. It barely changes when the multimeter probes are swapped, so it is an ohmic leak and not a diode. The 3V3 rail does reach the chip (3.3 V at C5) and the control pins read open: the leak is only on these four nets. The likely cause is flux or a solder bridge under the chip. It still needs an isopropyl alcohol clean and a new measurement; if that is not enough, the chip has to be reworked with hot air.'} />
+  </p>
+
+  <h3 class="section-h3" data-reveal><T es="Lo que se aprendió" en="What was learned" /></h3>
+  <ul class="prose" data-reveal>
+    <li><T es="La continuidad con pitido solo suena por debajo de unos 30 a 50 Ω. Una fuga de cientos de ohms o de kΩ pasa desapercibida; hay que medir resistencia." en="The continuity beeper only sounds below roughly 30 to 50 Ω. A leak of hundreds of ohms or kΩ goes unnoticed; resistance has to be measured." /></li>
+    <li><T es="El RP2350 tiene una errata (E9) que hace poco confiables las pruebas con pull-down interno. Es mejor medir cuánto tarda una línea en subir o bajar al soltarla." en="The RP2350 has an erratum (E9) that makes tests with the internal pull-down unreliable. It is better to time how long a line takes to rise or fall when released." /></li>
+    <li><T es="El divisor de batería de la placa (100 kΩ con 100 kΩ, sin capacitor) lee inestable en el ADC. Se usa el medidor interno de la XIAO y queda como mejora para la siguiente versión." en="The board's battery divider (100 kΩ with 100 kΩ, no capacitor) reads unstably on the ADC. The XIAO's internal gauge is used instead, and the divider is a fix for the next revision." /></li>
+    <li><T es="Un pin con fuga puede parecer un botón apretado. Con el botón verde a tierra, el firmware ejecutó el renacer y borró la criatura guardada. Ahora el arranque ignora un botón que ya está apretado." en="A leaking pin can look like a pressed button. With the green button held to ground, the firmware ran the rebirth and erased the saved creature. Startup now ignores a button that is already pressed." /></li>
+  </ul>
+  <p class="prose" data-reveal>
+    <T es={`Todas las mediciones del día, con sus valores, están en el <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">capítulo 12 del repositorio</a>.`} en={`Every measurement of the day, with its values, is in <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">chapter 12 of the repository</a>.`} />
+  </p>
+
   <h2 id="pendiente" class="section-h2" data-reveal><T es="Pendiente." en="To do." /></h2>
   <ul class="prose" data-reveal>
-    <li><T es={'<strong>Diseño de la carcasa</strong> (PLA impreso en 3D): aún no existe.'} en={'<strong>Case design</strong> (3D-printed PLA): not done yet.'} /></li>
-    <li><T es="Ensamblar la PCB cuando lleguen la placa y los componentes SMD." en="Assemble the PCB once the board and SMD parts arrive." /></li>
-    <li><T es="Adaptar el firmware al pinout de producción: auto-sueño con despertar por el acelerómetro, reloj día/noche, temperatura y reacción a vibraciones." en="Adapt the firmware to the production pinout: auto-sleep with accelerometer wake-up, day/night clock, temperature and vibration reaction." /></li>
+    <li><T es={'<strong>Arreglar el acelerómetro</strong>: limpiar con alcohol isopropílico, medir de nuevo y retrabajar el chip si las fugas siguen.'} en={'<strong>Fix the accelerometer</strong>: clean with isopropyl alcohol, measure again and rework the chip if the leaks remain.'} /></li>
+    <li><T es={'<strong>Diseño de la carcasa</strong> (PLA impreso en 3D): aún no existe. Debe incluir una ventana transparente delante de la pantalla, porque su superficie se raya con facilidad.'} en={'<strong>Case design</strong> (3D-printed PLA): not done yet. It must include a transparent window in front of the display, because its surface scratches easily.'} /></li>
+    <li><T es="Auto-sueño con despertar por el acelerómetro, reloj día/noche, temperatura y reacción a vibraciones (el apagado por botón y la batería ya funcionan)." en="Auto-sleep with accelerometer wake-up, day/night clock, temperature and vibration reaction (button shutdown and the battery already work)." /></li>
+    <li><T es="Medir la corriente real en sueño y la caída de tensión de Q1 con la pantalla brillante." en="Measure the real sleep current and the voltage drop across Q1 with a bright display." /></li>
     <li><T es="Fotos reales de la PCB ensamblada y del dispositivo funcionando." en="Real photos of the assembled PCB and the working device." /></li>
   </ul>
 </DocsLayout>

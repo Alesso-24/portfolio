@@ -9,8 +9,9 @@ const DOC = '/portfolio/docs/produccion-electronica/practicas/proyecto-kiro'
 const roadmap = [
   { st: 'done', es: 'Animaciones y motor', en: 'Animations & engine', tes: '23 expresiones, intro y nacimiento, probados en la pantalla real.', ten: '23 expressions, intro and birth, tested on the real display.' },
   { st: 'done', es: 'PCB Kiro v1', en: 'Kiro v1 PCB', tes: 'Diseñada en Altium, ruteada 46/46 y enviada a JLCPCB.', ten: 'Designed in Altium, routed 46/46 and sent to JLCPCB.' },
-  { st: 'now', es: 'Ensamble de la placa', en: 'Board assembly', tes: 'Soldar SMD, verificar el acelerómetro y la pantalla en la placa propia.', ten: 'Solder the SMD parts, verify the accelerometer and display on the custom board.' },
-  { st: 'now', es: 'Firmware de producción', en: 'Production firmware', tes: 'Pinout final, auto-sueño con despertar por movimiento, día/noche, temperatura y reacción a vibraciones.', ten: 'Final pinout, auto-sleep with motion wake-up, day/night, temperature and vibration reaction.' },
+  { st: 'done', es: 'Ensamble y primer encendido', en: 'Assembly & first power-up', tes: 'XIAO, pantalla, botones, apagado profundo y medidor de batería funcionan en la placa propia.', ten: 'XIAO, display, buttons, deep sleep and battery gauge work on the custom board.' },
+  { st: 'now', es: 'Acelerómetro', en: 'Accelerometer', tes: 'El LIS3DHTR no responde: hay fugas a tierra en sus líneas tras soldarlo a mano. Falta limpiar y retrabajar.', ten: 'The LIS3DHTR does not respond: its lines leak to ground after hand soldering. Cleaning and rework are pending.' },
+  { st: 'now', es: 'Firmware de producción', en: 'Production firmware', tes: 'Pinout de la placa, apagado por botón y batería real listos. Falta el auto-sueño por movimiento, día/noche, temperatura y vibraciones.', ten: 'Board pinout, button shutdown and real battery reading are done. Motion auto-sleep, day/night, temperature and vibration reaction are missing.' },
   { st: 'next', es: 'Carcasa', en: 'Case', tes: 'Diseño 3D para imprimir en PLA. Aún no existe.', ten: '3D design to print in PLA. Not started yet.' },
   { st: 'next', es: 'Fotos y video del dispositivo', en: 'Device photos & video', tes: 'Kiro funcionando en su placa y en su carcasa.', ten: 'Kiro running on its board and in its case.' },
 ]
@@ -41,13 +42,13 @@ const stats = [
     { label: 'Rol', value: 'Hardware, firmware y animación (con Alexa)' },
     { label: 'Plataforma', value: 'XIAO RP2350 · GC9A01 · LIS3DHTR · LiPo' },
     { label: 'Herramientas', value: 'Altium · JLCPCB · Arduino C++ · Canvas/JS' },
-    { label: 'Estado', value: 'PCB enviada · carcasa pendiente' },
+    { label: 'Estado', value: 'PCB ensamblada · acelerómetro y carcasa pendientes' },
   ]}
   meta={[
     { label: 'Role', value: 'Hardware, firmware & animation (with Alexa)' },
     { label: 'Platform', value: 'XIAO RP2350 · GC9A01 · LIS3DHTR · LiPo' },
     { label: 'Tools', value: 'Altium · JLCPCB · Arduino C++ · Canvas/JS' },
-    { label: 'Status', value: 'PCB sent · case pending' },
+    { label: 'Status', value: 'PCB assembled · accelerometer and case pending' },
   ]}
   githubHref={REPO}
 >
@@ -212,6 +213,28 @@ const stats = [
           <li><span class="lang-en">Temperature from the LIS3DHTR (<code>OUT_TEMP</code>) driving COLD/HOT expressions, calibrated with the PLA case closed.</span><span class="lang-es">Temperatura del LIS3DHTR (<code>OUT_TEMP</code>) para las expresiones FRÍO/CALOR, calibrada con la carcasa de PLA cerrada.</span></li>
           <li><span class="lang-en">Vibration/music detection with the accelerometer to trigger HYPE and dancing.</span><span class="lang-es">Detección de vibración/música con el acelerómetro para activar HYPE y baile.</span></li>
         </ul>
+      </div>
+    </details>
+
+    <details class="kd">
+      <summary><span class="kd-n">06</span><span class="lang-en">First power-up on the real board</span><span class="lang-es">Primer encendido en la placa real</span></summary>
+      <div class="kd-b">
+        <p><span class="lang-en">The board was assembled by hand and powered for the first time on 28 November. Most of it worked on the first try.</span><span class="lang-es">La placa se ensambló a mano y se encendió por primera vez el 28 de noviembre. Casi todo funcionó a la primera.</span></p>
+        <div class="kd-table">
+          <table>
+            <thead><tr><th><span class="lang-en">Part</span><span class="lang-es">Parte</span></th><th><span class="lang-en">Result</span><span class="lang-es">Resultado</span></th></tr></thead>
+            <tbody>
+              <tr><td>XIAO RP2350 + USB + 3V3</td><td><span class="lang-en">Works. 3.26 V on the 3V3 rail.</span><span class="lang-es">Funciona. 3.26 V en la red de 3V3.</span></td></tr>
+              <tr><td><span class="lang-en">Round display</span><span class="lang-es">Pantalla redonda</span></td><td><span class="lang-en">Works at about 60 fps once soldered.</span><span class="lang-es">Funciona a unos 60 fps una vez soldada.</span></td></tr>
+              <tr><td><span class="lang-en">Two buttons</span><span class="lang-es">Dos botones</span></td><td><span class="lang-en">Clean presses of 130 to 200 ms, no bounce seen.</span><span class="lang-es">Pulsaciones limpias de 130 a 200 ms, sin rebotes.</span></td></tr>
+              <tr><td><span class="lang-en">Deep sleep (hold blue 3 s)</span><span class="lang-es">Apagado profundo (azul 3 s)</span></td><td><span class="lang-en">Sleeps and wakes while charging.</span><span class="lang-es">Se apaga y despierta mientras carga.</span></td></tr>
+              <tr><td><span class="lang-en">Battery</span><span class="lang-es">Batería</span></td><td><span class="lang-en">Charging confirmed: +47 mV in 520 s.</span><span class="lang-es">Carga confirmada: +47 mV en 520 s.</span></td></tr>
+              <tr><td>LIS3DHTR</td><td><span class="lang-en"><strong>Does not respond.</strong> SDA, SCL and INT2 leak to ground.</span><span class="lang-es"><strong>No responde.</strong> SDA, SCL e INT2 tienen fuga a tierra.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><span class="lang-en">The accelerometer is a 3 mm LGA chip with its pads underneath, soldered without hot air. With the multimeter, SDA reads about 200 Ω to ground and SCL and INT2 a few kΩ, while the 3V3 rail reaches the chip. The likely cause is flux residue or a solder bridge under the chip. Next: clean with isopropyl alcohol and measure again, and rework the chip if that is not enough.</span><span class="lang-es">El acelerómetro es un chip LGA de 3 mm con los pads debajo, soldado sin aire caliente. Con el multímetro, SDA mide unos 200 Ω a tierra y SCL e INT2 unos kΩ, mientras que el 3V3 sí llega al chip. La causa probable es flux o un puente de soldadura bajo el chip. Siguiente: limpiar con alcohol isopropílico y medir de nuevo, y retrabajar el chip si no basta.</span></p>
+        <p><span class="lang-en">All measurements of the day are in the <a href={`${DOC}#bringup`}>course documentation</a>.</span><span class="lang-es">Todas las mediciones del día están en la <a href={`${DOC}#bringup`}>documentación de la materia</a>.</span></p>
       </div>
     </details>
   </div>
