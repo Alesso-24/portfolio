@@ -1,6 +1,8 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro'
 import KiroEyes from '../../components/ui/KiroEyes.astro'
+import KiroTimeline from '../../components/docs/KiroTimeline.astro'
+import KiroArquitectura from '../../components/docs/KiroArquitectura.astro'
 
 const I = '/portfolio/images/kiro/'
 const REPO = 'https://github.com/Alesso-24/Kiro'
@@ -10,10 +12,11 @@ const roadmap = [
   { st: 'done', es: 'Animaciones y motor', en: 'Animations & engine', tes: '23 expresiones, intro y nacimiento, probados en la pantalla real.', ten: '23 expressions, intro and birth, tested on the real display.' },
   { st: 'done', es: 'PCB Kiro v1', en: 'Kiro v1 PCB', tes: 'Diseñada en Altium, ruteada 46/46 y enviada a JLCPCB.', ten: 'Designed in Altium, routed 46/46 and sent to JLCPCB.' },
   { st: 'done', es: 'Ensamble y primer encendido', en: 'Assembly & first power-up', tes: 'XIAO, pantalla, botones, apagado profundo y medidor de batería funcionan en la placa propia.', ten: 'XIAO, display, buttons, deep sleep and battery gauge work on the custom board.' },
+  { st: 'done', es: 'Fotos y video de la placa', en: 'Board photos & video', tes: 'Fotos y videos del primer encendido: ensamble, intro, nacimiento y expresiones.', ten: 'Photos and videos of the first power-up: assembly, intro, birth and expressions.' },
   { st: 'now', es: 'Acelerómetro', en: 'Accelerometer', tes: 'El LIS3DHTR no responde: hay fugas a tierra en sus líneas tras soldarlo a mano. Falta limpiar y retrabajar.', ten: 'The LIS3DHTR does not respond: its lines leak to ground after hand soldering. Cleaning and rework are pending.' },
   { st: 'now', es: 'Firmware de producción', en: 'Production firmware', tes: 'Pinout de la placa, apagado por botón y batería real listos. Falta el auto-sueño por movimiento, día/noche, temperatura y vibraciones.', ten: 'Board pinout, button shutdown and real battery reading are done. Motion auto-sleep, day/night, temperature and vibration reaction are missing.' },
   { st: 'next', es: 'Carcasa', en: 'Case', tes: 'Diseño 3D para imprimir en PLA. Aún no existe.', ten: '3D design to print in PLA. Not started yet.' },
-  { st: 'next', es: 'Fotos y video del dispositivo', en: 'Device photos & video', tes: 'Kiro funcionando en su placa y en su carcasa.', ten: 'Kiro running on its board and in its case.' },
+  { st: 'next', es: 'Fotos y video con la carcasa', en: 'Photos & video with the case', tes: 'Kiro funcionando dentro de su carcasa.', ten: 'Kiro running inside its case.' },
 ]
 const pins = [
   ['D0', '26', 'VBAT_DIV (ADC)'], ['D1', '27', 'DISP_CS'], ['D2', '28', 'DISP_DC'], ['D3', '5', 'DISP_PWR (Q1, LOW = on)'],
@@ -127,6 +130,17 @@ const stats = [
     <img src={`${I}intro_kiro_fotogramas.webp`} alt="Frames of the KIRO logo intro" data-alt-es="Fotogramas de la intro del logo KIRO" loading="lazy" decoding="async" />
     <img src={`${I}transicion_intro_nacimiento.webp`} alt="Transition from the intro to the birth" data-alt-es="Transición de la intro al nacimiento" loading="lazy" decoding="async" />
   </div>
+  <KiroTimeline segs={[
+    { es: 'Intro KIRO', en: 'KIRO intro', secs: 6.9, label: '6.9 s', color: '#ea6a2e',
+      tes: 'Hilos blancos escriben KIRO en puntos, las letras cambian de color y se deshacen en partículas que se atraen a un punto.',
+      ten: 'White threads write KIRO in dots, the letters change color and break into particles that are pulled to one point.' },
+    { es: 'Hilos de entrada', en: 'Incoming threads', secs: 3.4, label: '3.4 s', color: '#2540c0',
+      tes: 'Los hilos del nacimiento salen de los bordes, gruesos y calmados al principio.',
+      ten: 'The birth threads come in from the edges, thick and calm at first.' },
+    { es: 'Nacimiento', en: 'Birth', secs: 33, label: '~33 s', color: '#2f7d4f',
+      tes: 'Nube de partículas, explosión, manchas viscosas, ojos de nube, ruleta de colores, siluetas y cierre por deformación. Los ojos abren a los 4 s.',
+      ten: 'Particle cloud, explosion, viscous blobs, cloud eyes, color roulette, silhouettes and a closing deformation. The eyes open after about 4 s.' },
+  ]} />
   <p class="prose" data-reveal style="font-size:14px;">
     <span class="lang-en">Twelve intro proposals were designed and compared in the browser before choosing number 12, "Threads that mutate". <a href={`${LIVE}estudio/intro_kiro_10.html`} target="_blank" rel="noopener">See all twelve ↗</a></span>
     <span class="lang-es">Se diseñaron y compararon doce propuestas de intro en el navegador antes de elegir la 12, «Hilos que mutan». <a href={`${LIVE}estudio/intro_kiro_10.html`} target="_blank" rel="noopener">Ver las doce ↗</a></span>
@@ -180,6 +194,7 @@ const stats = [
       <summary><span class="kd-n">03</span><span class="lang-en">The board: schematic, pins and power</span><span class="lang-es">La placa: esquemático, pines y energía</span></summary>
       <div class="kd-b">
         <p><span class="lang-en">A single-sheet schematic. The XIAO provides the MCU, USB-C and LiPo charger. A P-MOSFET (Q1, BSS84) switches the display power so it can be cut in sleep. The battery voltage is read through a divider on ADC0. The LIS3DHTR (I²C, LGA-16) provides the INT2 line to wake the system from motion.</span><span class="lang-es">Esquemático de una sola hoja. La XIAO aporta el MCU, el USB-C y el cargador de LiPo. Un MOSFET P (Q1, BSS84) conmuta la alimentación de la pantalla para poder cortarla al dormir. El voltaje de la batería se lee con un divisor en ADC0. El LIS3DHTR (I²C, LGA-16) entrega la línea INT2 para despertar el sistema con movimiento.</span></p>
+        <KiroArquitectura />
         <div class="kd-table">
           <table>
             <thead><tr><th>XIAO</th><th>GPIO</th><th><span class="lang-en">Net</span><span class="lang-es">Red</span></th></tr></thead>
@@ -249,6 +264,37 @@ const stats = [
     <figure><img src={`${I}gerber_top.webp`} alt="Gerber top layer" data-alt-es="Gerber, capa superior" loading="lazy" decoding="async" /><figcaption><span class="lang-en">Gerber, top.</span><span class="lang-es">Gerber, capa superior.</span></figcaption></figure>
     <figure><img src={`${I}gerber_bottom.webp`} alt="Gerber bottom layer" data-alt-es="Gerber, capa inferior" loading="lazy" decoding="async" /><figcaption><span class="lang-en">Gerber, bottom.</span><span class="lang-es">Gerber, capa inferior.</span></figcaption></figure>
   </div>
+  <h2 class="section-h2" data-reveal>
+    <span class="lang-en">Running on the real board.</span>
+    <span class="lang-es">Funcionando en la placa real.</span>
+  </h2>
+  <div class="kiro-video" data-reveal>
+    <figure class=""><video controls muted playsinline preload="metadata" poster={`${I}video/kiro-nacimiento-completo-poster.webp`} src={`${I}video/kiro-nacimiento-completo.mp4`}></video><figcaption><span class="lang-en">Intro, birth and first look of a new Kiro, recorded on the real board. No sound.</span><span class="lang-es">Intro, nacimiento y primera mirada de un Kiro nuevo, grabado en la placa real. Sin sonido.</span></figcaption></figure>
+  </div>
+  <div class="kiro-gallery kiro-gallery--wide" data-reveal>
+    <figure><img src={`${I}kiro-ojos-amarillos.webp`} alt="Kiro running on its board: a newly born creature with yellow eyes." data-alt-es="Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos." loading="lazy" decoding="async" /><figcaption><span class="lang-en">Kiro running on its board: a newly born creature with yellow eyes.</span><span class="lang-es">Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-ojos-lila.webp`} alt="Another creature, with lilac eyes and a frown." data-alt-es="Otra criatura, de ojos lila, con el ceño fruncido." loading="lazy" decoding="async" /><figcaption><span class="lang-en">Another creature, with lilac eyes and a frown.</span><span class="lang-es">Otra criatura, de ojos lila, con el ceño fruncido.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-ojos-dormidos.webp`} alt="Half-closed peach eyes: a sleepy Kiro." data-alt-es="Ojos entrecerrados color durazno: Kiro con sueño." loading="lazy" decoding="async" /><figcaption><span class="lang-en">Half-closed peach eyes: a sleepy Kiro.</span><span class="lang-es">Ojos entrecerrados color durazno: Kiro con sueño.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-nacimiento-hilos.webp`} alt="The birth: white threads spiral toward the center." data-alt-es="El nacimiento: los hilos blancos giran hacia el centro." loading="lazy" decoding="async" /><figcaption><span class="lang-en">The birth: white threads spiral toward the center.</span><span class="lang-es">El nacimiento: los hilos blancos giran hacia el centro.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-intro-colores.webp`} alt="The KIRO logo intro: the letters change color." data-alt-es="La intro del logo KIRO: las letras cambian de color." loading="lazy" decoding="async" /><figcaption><span class="lang-en">The KIRO logo intro: the letters change color.</span><span class="lang-es">La intro del logo KIRO: las letras cambian de color.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-intro-blanco.webp`} alt="The KIRO logo, now white, before it breaks into particles." data-alt-es="El logo KIRO ya en blanco, antes de deshacerse en partículas." loading="lazy" decoding="async" /><figcaption><span class="lang-en">The KIRO logo, now white, before it breaks into particles.</span><span class="lang-es">El logo KIRO ya en blanco, antes de deshacerse en partículas.</span></figcaption></figure>
+  </div>
+  <h3 class="section-h3" data-reveal>
+    <span class="lang-en">Assembly, step by step.</span>
+    <span class="lang-es">El ensamble, paso a paso.</span>
+  </h3>
+  <div class="kiro-gallery kiro-gallery--wide" data-reveal>
+    <figure><img src={`${I}kiro-placa-frente.webp`} alt="The assembled board from above: the XIAO RP2350, the three JST connectors (button 1, button 2 and battery), Q1 and the accelerometer to the right of the XIAO. The 7-pin header at the top waits for the display." data-alt-es="La placa ensamblada vista de arriba: la XIAO RP2350, los tres conectores JST (botón 1, botón 2 y batería), Q1 y el acelerómetro a la derecha de la XIAO. El header de 7 pines de arriba espera la pantalla." loading="lazy" decoding="async" /><figcaption><span class="lang-en">The assembled board from above: the XIAO RP2350, the three JST connectors (button 1, button 2 and battery), Q1 and the accelerometer to the right of the XIAO. The 7-pin header at the top waits for the display.</span><span class="lang-es">La placa ensamblada vista de arriba: la XIAO RP2350, los tres conectores JST (botón 1, botón 2 y batería), Q1 y el acelerómetro a la derecha de la XIAO. El header de 7 pines de arriba espera la pantalla.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-placa-reverso.webp`} alt="The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins." data-alt-es="El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux." loading="lazy" decoding="async" /><figcaption><span class="lang-en">The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins.</span><span class="lang-es">El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-pila-y-botones.webp`} alt="From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides." data-alt-es="Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados." loading="lazy" decoding="async" /><figcaption><span class="lang-en">From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides.</span><span class="lang-es">Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados.</span></figcaption></figure>
+    <figure><img src={`${I}kiro-perfil.webp`} alt="Side view: display, PCB and battery form a thin sandwich." data-alt-es="De perfil: pantalla, PCB y batería forman un sándwich delgado." loading="lazy" decoding="async" /><figcaption><span class="lang-en">Side view: display, PCB and battery form a thin sandwich.</span><span class="lang-es">De perfil: pantalla, PCB y batería forman un sándwich delgado.</span></figcaption></figure>
+  </div>
+  <div class="kiro-gallery kiro-gallery--video" data-reveal>
+    <figure class=""><video controls muted playsinline preload="metadata" poster={`${I}video/kiro-soldadura-poster.webp`} src={`${I}video/kiro-soldadura.mp4`}></video><figcaption><span class="lang-en">Hand soldering under the ring-light magnifier.</span><span class="lang-es">Soldando a mano bajo la lupa con luz de anillo.</span></figcaption></figure>
+    <figure class=""><video controls muted playsinline preload="metadata" poster={`${I}video/kiro-pantalla-sin-soldar-poster.webp`} src={`${I}video/kiro-pantalla-sin-soldar.mp4`}></video><figcaption><span class="lang-en">Before soldering: the display resting on the pads, with its protective film. The image cuts out at times.</span><span class="lang-es">Antes de soldarla: la pantalla apoyada sobre los pads, con su película protectora. La imagen se corta por momentos.</span></figcaption></figure>
+    <figure class=""><video controls muted playsinline preload="metadata" poster={`${I}video/kiro-placa-armada-poster.webp`} src={`${I}video/kiro-placa-armada.mp4`}></video><figcaption><span class="lang-en">The board with the display soldered and the battery connected, front and back.</span><span class="lang-es">La placa con la pantalla soldada y la batería conectada, por delante y por detrás.</span></figcaption></figure>
+    <figure class=""><video controls muted playsinline preload="metadata" poster={`${I}video/kiro-amor-poster.webp`} src={`${I}video/kiro-amor.mp4`}></video><figcaption><span class="lang-en">The love expression, with heart eyes.</span><span class="lang-es">La expresión de amor, con ojos de corazón.</span></figcaption></figure>
+  </div>
   <div class="callout" data-reveal>
     <strong><span class="lang-en">About the name</span><span class="lang-es">Sobre el nombre</span></strong>
     <span class="lang-en">The project is called <b>Kiro</b> and this board is <b>Kiro v1</b>. It was ordered under an earlier name, so the silkscreen reads "Alux V1". It is actually the project's second iteration, but it is kept as v1 as the current state.</span>
@@ -303,6 +349,10 @@ const stats = [
   .kiro-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(12px,2vw,22px); margin: clamp(20px,3vh,32px) 0; }
   .kiro-gallery figure { margin: 0; }
   .kiro-gallery img { aspect-ratio: 1; object-fit: cover; }
+  .kiro-gallery--wide img { aspect-ratio: 16 / 9; }
+  .kiro-gallery video, .kiro-video video { width: 100%; display: block; border-radius: 12px; background: #0b0b0d; }
+  .kiro-gallery--video video { aspect-ratio: 16 / 10; object-fit: contain; }
+  .kiro-video { margin: clamp(18px,3vh,30px) 0; } .kiro-video figure { margin: 0; } .kiro-video figcaption { font-size: 13px; color: #6f6a5f; margin-top: 8px; }
   .kiro-gallery figcaption { font-size: 13px; color: #6f6a5f; margin-top: 8px; }
   @media (max-width: 640px) { .kiro-gallery { grid-template-columns: 1fr; } }
   .kiro-lab { position: relative; width: min(1180px, calc(100vw - 32px)); margin: clamp(18px,3vh,30px) 0 clamp(18px,3vh,30px) calc((100% - min(1180px, calc(100vw - 32px))) / 2); border-radius: 16px; overflow: hidden; background: #0b0b0d;
