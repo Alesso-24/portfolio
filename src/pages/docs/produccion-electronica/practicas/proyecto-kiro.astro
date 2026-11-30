@@ -272,6 +272,16 @@ const figs = {
     <T es={`Todas las mediciones del día, con sus valores, están en el <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">capítulo 12 del repositorio</a>.`} en={`Every measurement of the day, with its values, is in <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">chapter 12 of the repository</a>.`} />
   </p>
 
+  <h2 id="sueno" class="section-h2" data-reveal><T es="Sueño y batería." en="Sleep and battery." /></h2>
+  <p class="prose" data-reveal>
+    <T es={'El 29 de noviembre se intentó darle a Kiro <strong>ciclos de sueño con noción del tiempo</strong>: un reloj sobre el temporizador de bajo consumo del RP2350 y un modelo circadiano propio de cada criatura. El reposo profundo con el reloj contando <strong>colgó la placa</strong> en las pruebas, así que se descartó por ahora. Como la hora exacta no importa, se priorizó la batería.'} en={'On 29 November Kiro was given <strong>sleep cycles with a sense of time</strong>: a clock on the RP2350 low-power timer and a circadian model for each creature. The deep sleep with the clock still counting <strong>hung the board</strong> in testing, so it was shelved for now. Since exact time does not matter, battery life came first.'} />
+  </p>
+  <ul class="prose" data-reveal>
+    <li><T es="Azul 3 s, la noche y 20 minutos sin tocarlo: apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, night time and 20 minutes untouched: DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
+    <li><T es="El botón verde se desactivó porque daba falsos (el pin tiene una fuga). Renacer: 8 pulsaciones azules rápidas." en="The green button was disabled because it gave false presses (the pin leaks). Rebirth: 8 fast blue presses." /></li>
+    <li><T es="Consumo estimado, sin medir aún: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption, not yet measured: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
+  </ul>
+
   <h2 id="pendiente" class="section-h2" data-reveal><T es="Pendiente." en="To do." /></h2>
   <ul class="prose" data-reveal>
     <li><T es={'<strong>Arreglar el acelerómetro</strong>: limpiar con alcohol isopropílico, medir de nuevo y retrabajar el chip si las fugas siguen.'} en={'<strong>Fix the accelerometer</strong>: clean with isopropyl alcohol, measure again and rework the chip if the leaks remain.'} /></li>
