@@ -735,3 +735,6 @@ Alessandro pidió animaciones de expandir/contraer el menú al subir/bajar la p�
 
 ## Kiro 2026-11-29 (mediodia)
 Ciclos de sueno: el reposo profundo POWMAN colgo la placa (N20/N30); se desactivo. Apagado = DORMANT por azul 3 s (hora no importa, prioridad bateria). Boton verde desactivado; renacer = 5 pulsaciones azules. Detalle: Kiro/CLAUDE.md (DONDE NOS QUEDAMOS). Falta seccion web.
+
+## Kiro 2026-12-02 (retomar)
+Acelerometro: 3 chips LIS3DH de AliExpress sin respuesta; fuga original desaparecio al quitar el chip viejo. Plan MPU6050 por cables a D4/D5: no detectado, SCL pegada a GND. Pantalla en blanco tras resoldarla (energia OK). Detalle: Kiro/CLAUDE.md. Falta seccion web del acelerometro.
