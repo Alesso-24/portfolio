@@ -17,6 +17,8 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-11-29 (donde nos quedamos):** trabajo en curso de ciclos de sueño con noción del tiempo para Kiro (ver el primer bloque de `docs-source/produccion-electronica/CONTEXTO.md`). Al terminar, agregar la sección «Reloj y ciclos de sueño» a `proyecto-kiro.astro` y `project/kiro.astro` y actualizar la hoja de ruta. Regla permanente: documentar cada sesión aquí y en el repo de Kiro.
 
+**2026-12-02 (nota interna, sin cambios publicados):** Alessandro está soldando una segunda PCB Kiro v1 desde cero, midiendo cada pieza; en ella probará el LIS3DH antes de descartarlo. R1-R5 y C1-C4 soldados y medidos; sigue Q1. Detalle en `Kiro/CLAUDE.md` («Placa nueva desde cero»). Cuando la placa funcione, hay material para la práctica: tabla de verificación por pasos.
+
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Próximamente · Siguiente proyecto», id `#kiro`, tras Work). Página: `src/pages/project/kiro.astro` (ES/EN con `lang-en`/`lang-es`; bloques «Bajo el cofre» en `<details>`; hoja de ruta con estados done/now/next, **actualizar al avanzar**).
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
