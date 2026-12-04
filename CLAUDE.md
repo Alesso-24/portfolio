@@ -17,6 +17,8 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-11-29 (donde nos quedamos):** trabajo en curso de ciclos de sueño con noción del tiempo para Kiro (ver el primer bloque de `docs-source/produccion-electronica/CONTEXTO.md`). Al terminar, agregar la sección «Reloj y ciclos de sueño» a `proyecto-kiro.astro` y `project/kiro.astro` y actualizar la hoja de ruta. Regla permanente: documentar cada sesión aquí y en el repo de Kiro.
 
+**2026-12-04 (donde nos quedamos):** sección `#placa2` «Segunda placa, paso a paso» agregada a `proyecto-kiro.astro` (ES/EN, 9 pasos, fotos macro en `public/images/kiro/placa2/`, originales clasificadas en `Kiro/fotos/2026-12-03-soldadura/`, que Alessandro debe confirmar). Pendientes de la página actualizados. En rama, **sin mergear/desplegar hasta que Alessandro revise y diga «súbelo»**. Falta: hoja de ruta de `project/kiro.astro`, y las fotos de `Kiro/docs/14-fotos-pendientes.md`.
+
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Próximamente · Siguiente proyecto», id `#kiro`, tras Work). Página: `src/pages/project/kiro.astro` (ES/EN con `lang-en`/`lang-es`; bloques «Bajo el cofre» en `<details>`; hoja de ruta con estados done/now/next, **actualizar al avanzar**).
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
