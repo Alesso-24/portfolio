@@ -14,6 +14,117 @@ const REPO = 'https://github.com/Alesso-24/Kiro'
 const LIVE = 'https://alesso-24.github.io/Kiro/'
 const KIMG = '/portfolio/images/kiro/'
 const fig = (file: string, es: string, en: string) => ({ src: `${IMG}${file}.webp`, es, en })
+const P2 = [
+ {
+  "es": "1. Antes de soldar: XIAO y placa desnuda",
+  "en": "1. Before soldering: XIAO and bare board",
+  "tes": "La XIAO nueva se probó suelta: los 11 pines D0 a D10 pasaron la prueba de salida, pull-up, pull-down y cortos entre pines. La placa desnuda se midió contra tierra: 3V3 8 MΩ, D3 20 MΩ, D4 más de 40 MΩ y D5 más de 50 MΩ. Es la referencia: en la primera placa las fugas eran de 0.2 a 5 kΩ.",
+  "ten": "The new XIAO was tested on its own: all 11 pins D0 to D10 passed the output, pull-up, pull-down and pin-to-pin short test. The bare board was measured to ground: 3V3 8 MΩ, D3 20 MΩ, D4 over 40 MΩ and D5 over 50 MΩ. That is the baseline: on the first board the leaks were 0.2 to 5 kΩ.",
+  "f": []
+ },
+ {
+  "es": "2. Resistencias: R2, R1, R5, R3 y R4",
+  "en": "2. Resistors: R2, R1, R5, R3 and R4",
+  "tes": "R2 y R1 (4.7 kΩ) son los pull-ups del bus I2C: 3V3 a cada línea midió 4.6 kΩ y entre las dos 9.35 kΩ. R5 (100 kΩ) mantiene apagado a Q1 mientras arranca: 97.8 a 98.8 kΩ. R3 y R4 (100 kΩ) forman el divisor de batería: BAT+ a tierra 198 kΩ.",
+  "ten": "R2 and R1 (4.7 kΩ) are the I2C pull-ups: 3V3 to each line read 4.6 kΩ and 9.35 kΩ between them. R5 (100 kΩ) keeps Q1 off during boot: 97.8 to 98.8 kΩ. R3 and R4 (100 kΩ) form the battery divider: BAT+ to ground 198 kΩ.",
+  "f": [
+   {
+    "img": "r3",
+    "es": "R3, parte del divisor de batería.",
+    "en": "R3, part of the battery divider."
+   }
+  ]
+ },
+ {
+  "es": "3. Capacitores: C2, C4, C1, C3 y C5",
+  "en": "3. Capacitors: C2, C4, C1, C3 and C5",
+  "tes": "C2 (100 nF) y C4 (10 µF) estabilizan el 3V3; C1 la alimentación de la pantalla; C3 y C5 el acelerómetro. Entre 3V3 y tierra quedaron unos 10.5 µF sin corto. Una lectura que empieza baja y sube sola resultó ser flux o alcohol sin secar: limpiar, absorber y secar.",
+  "ten": "C2 (100 nF) and C4 (10 µF) stabilise 3V3; C1 the display supply; C3 and C5 the accelerometer. About 10.5 µF ended up between 3V3 and ground with no short. A reading that starts low and creeps up turned out to be flux or undried alcohol: clean, blot and dry.",
+  "f": [
+   {
+    "img": "c2-c4-r5",
+    "es": "C2, C4 y R5 en la cara inferior.",
+    "en": "C2, C4 and R5 on the bottom side."
+   },
+   {
+    "img": "c1",
+    "es": "C1, el capacitor de la pantalla.",
+    "en": "C1, the display capacitor."
+   }
+  ]
+ },
+ {
+  "es": "4. Q1, el interruptor de la pantalla",
+  "en": "4. Q1, the display switch",
+  "tes": "Q1 (BSS84) corta la energía de la pantalla para ahorrar batería. En modo diodo, punta roja en J1 pin 7 y negra en 3V3, dio 0.592 V, y abierto al invertir: quedó bien orientado y sin puentes.",
+  "ten": "Q1 (BSS84) cuts power to the display to save battery. In diode mode, red probe on J1 pin 7 and black on 3V3, it read 0.592 V and open when reversed: correctly oriented and with no bridges.",
+  "f": [
+   {
+    "img": "q1",
+    "es": "Q1 soldado.",
+    "en": "Q1 soldered."
+   }
+  ]
+ },
+ {
+  "es": "5. El acelerómetro, esta vez con aire caliente",
+  "en": "5. The accelerometer, this time with hot air",
+  "tes": "Antes de ponerlo, D4, D5 y D7 daban abierto en modo diodo. Con pads preestañados, poco flux y aire a 300 °C, después dieron 0.712 a 0.719 V: el chip hace contacto y no hay cortos. Con la XIAO suelta y cinco cables respondió en 0x18 con WHO_AM_I 0x33, 0 errores en 4000 operaciones a 100 y 400 kHz, la interrupción funcionando y el autotest dentro de rango en los tres ejes.",
+  "ten": "Before placing it, D4, D5 and D7 read open in diode mode. With thin pre-tinned pads, little flux and 300 °C hot air, they then read 0.712 to 0.719 V: the chip makes contact and there are no shorts. With a loose XIAO and five wires it answered at 0x18 with WHO_AM_I 0x33, 0 errors in 4000 operations at 100 and 400 kHz, a working interrupt and a self-test within range on all three axes.",
+  "f": [
+   {
+    "img": "imu",
+    "es": "El LIS3DH ya soldado, con C3 y C5.",
+    "en": "The LIS3DH soldered, with C3 and C5."
+   }
+  ]
+ },
+ {
+  "es": "6. La XIAO en la placa y una falla de USB",
+  "en": "6. The XIAO on the board and a USB fault",
+  "tes": "La primera XIAO montada dejó de reconocerse por USB, incluso en modo de carga. Desoldada volvió a funcionar. Los voltajes de alimentación cambiaban solos y se estabilizaban al secar, lo que apunta a alcohol o flux atrapado debajo; no se confirmó. Con otra XIAO la placa funcionó, también con batería.",
+  "ten": "The first mounted XIAO stopped being recognised over USB, even in bootloader mode. Once desoldered it worked again. The supply readings drifted on their own and settled after drying, which points to alcohol or flux trapped underneath; not confirmed. With another XIAO the board worked, also on battery.",
+  "f": [
+   {
+    "img": "xiao",
+    "es": "Pines de la XIAO soldados.",
+    "en": "Soldered XIAO pins."
+   }
+  ]
+ },
+ {
+  "es": "7. La pantalla y cómo se localizó su falla",
+  "en": "7. The display and how its fault was located",
+  "tes": "La pantalla llegó a verse bien y después quedaba trabada, con ruido o negra. Se escribieron pruebas en las que el propio microcontrolador revisa sus líneas: el reloj SPI (J1 pin 5) se hundía hasta 0.7 V y en otra ronda los pines 2 y 3 aparecieron puenteados. Sin la pantalla, las cuatro líneas dieron valores idénticos. La unión en J1 sigue inestable y es el principal pendiente.",
+  "ten": "The display did look right, then it would freeze, show noise or stay black. Tests were written in which the microcontroller checks its own lines: the SPI clock (J1 pin 5) was dragged down to 0.7 V and in another round pins 2 and 3 appeared bridged. Without the display, all four lines read identically. The J1 joint is still unstable and is the main open item.",
+  "f": [
+   {
+    "img": "pantalla-pines",
+    "es": "Los pines de la pantalla: CS, DC, SDA y SCL.",
+    "en": "The display pins: CS, DC, SDA and SCL."
+   },
+   {
+    "img": "pantalla-vcc",
+    "es": "VCC y GND junto al reloj.",
+    "en": "VCC and GND next to the clock."
+   }
+  ]
+ },
+ {
+  "es": "8. Que reaccione al movimiento",
+  "en": "8. Making it react to motion",
+  "tes": "El firmware pasó a leer el acelerómetro: reacciona al tomarlo, agitarlo, golpearlo, mecerlo, ponerlo de cabeza o dejarlo, y los ojos caen con la gravedad y rebotan. En el navegador se hizo un estudio para ajustar umbrales y animaciones y grabar gestos propios. La pantalla solo se usa si funciona: si una línea muere, los ojos se duermen y se apaga. Las reacciones nuevas se probaron en simulación, no a la vista en la pantalla física.",
+  "ten": "The firmware now reads the accelerometer: it reacts to being picked up, shaken, tapped, rocked, turned upside down or put down, and the eyes fall with gravity and bounce. A browser studio tunes thresholds and animations and records custom gestures. The display is only used if it works: if a line dies, the eyes fall asleep and it switches off. The new reactions were tested in simulation, not visually on the physical display.",
+  "f": []
+ },
+ {
+  "es": "9. La entrega: un programa que se abre con doble clic",
+  "en": "9. The deliverable: a program that opens with a double click",
+  "tes": "Para mostrarlo en cualquier computadora se armó un paquete portátil: en Windows detecta la XIAO solo y abre los ojos en el navegador sin instalar nada; tiene modo demo con el ratón, botones virtuales, control del tamaño de los ojos y un modo de solo ojos. Falta probarlo en otra computadora.",
+  "ten": "To show it on any computer a portable package was built: on Windows it detects the XIAO by itself and opens the eyes in the browser with nothing to install; it has a mouse demo mode, virtual buttons, an eye size control and an eyes-only mode. It still has to be tried on another computer.",
+  "f": []
+ }
+]
 const figs = {
   pcb: fig('pcb1_altium_top_enviada', 'PCB1 en Altium: la placa enviada a fabricar (Kiro v1).', 'PCB1 in Altium: the board sent to manufacture (Kiro v1).'),
   d3: fig('pcb_3d_firma_alexa_alessandro', 'Vista 3D en Altium (placa de práctica de la misma familia de diseño), con la firma de Alexa y Alessandro.', '3D view in Altium (practice board of the same design family), with the Alexa and Alessandro signature.'),
@@ -190,7 +301,7 @@ const figs = {
 
   <h2 id="bringup" class="section-h2" data-reveal><T es="Primer encendido y mediciones." en="First power-up and measurements." /></h2>
   <p class="prose" data-reveal>
-    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera. El acelerómetro no.'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try. The accelerometer did not.'} />
+    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera. El acelerómetro no (en la <a href="#placa2">segunda placa</a> sí).'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try. The accelerometer did not (on the <a href="#placa2">second board</a> it does).'} />
   </p>
   <div class="prose" data-reveal style="overflow-x:auto">
     <table>
@@ -282,13 +393,32 @@ const figs = {
     <li><T es="Consumo estimado, sin medir aún: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption, not yet measured: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
   </ul>
 
+  <h2 id="placa2" class="section-h2" data-reveal><T es="Segunda placa, paso a paso." en="Second board, step by step." /></h2>
+  <p class="prose" data-reveal>
+    <T es={'Del 2 al 4 de diciembre se soldó una segunda Kiro v1 desde cero con una regla: <strong>una pieza, limpiar, secar, medir</strong> y solo entonces la siguiente. Cautín a 610 °F, aire caliente para el acelerómetro y un multímetro Hioki. Aquí el acelerómetro sí funciona; la pantalla quedó con una falla de soldadura.'} en={'From 2 to 4 December a second Kiro v1 was soldered from scratch under one rule: <strong>one part, clean, dry, measure</strong>, and only then the next one. Iron at 610 °F, hot air for the accelerometer and a Hioki multimeter. On this board the accelerometer works; the display was left with a solder fault.'} />
+  </p>
+  {P2.map((p) => (
+    <Fragment>
+      <h3 class="section-h3" data-reveal><T es={p.es} en={p.en} /></h3>
+      <p class="prose" data-reveal><T es={p.tes} en={p.ten} /></p>
+      {p.f.length > 0 && (
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;" data-reveal>
+          {p.f.map((f) => (
+            <figure class="shot"><img src={`${KIMG}placa2/${f.img}.webp`} alt={f.es} data-alt-en={f.en} width="1280" height="720" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={f.es} en={f.en} /></figcaption></figure>
+          ))}
+        </div>
+      )}
+    </Fragment>
+  ))}
+
   <h2 id="pendiente" class="section-h2" data-reveal><T es="Pendiente." en="To do." /></h2>
   <ul class="prose" data-reveal>
-    <li><T es={'<strong>Arreglar el acelerómetro</strong>: limpiar con alcohol isopropílico, medir de nuevo y retrabajar el chip si las fugas siguen.'} en={'<strong>Fix the accelerometer</strong>: clean with isopropyl alcohol, measure again and rework the chip if the leaks remain.'} /></li>
-    <li><T es={'<strong>Diseño de la carcasa</strong> (PLA impreso en 3D): aún no existe. Debe incluir una ventana transparente delante de la pantalla, porque su superficie se raya con facilidad.'} en={'<strong>Case design</strong> (3D-printed PLA): not done yet. It must include a transparent window in front of the display, because its surface scratches easily.'} /></li>
-    <li><T es="Auto-sueño con despertar por el acelerómetro, reloj día/noche, temperatura y reacción a vibraciones (el apagado por botón y la batería ya funcionan)." en="Auto-sleep with accelerometer wake-up, day/night clock, temperature and vibration reaction (button shutdown and the battery already work)." /></li>
-    <li><T es="Medir la corriente real en sueño y la caída de tensión de Q1 con la pantalla brillante." en="Measure the real sleep current and the voltage drop across Q1 with a bright display." /></li>
-    <li><T es="Fotos y video del dispositivo dentro de su carcasa." en="Photos and video of the device inside its case." /></li>
+    <li><T es={'<strong>Reparar la pantalla</strong> de la segunda placa: unión de J1 inestable (reloj SPI); probar con siete cables cortos.'} en={'<strong>Repair the display</strong> on the second board: unstable J1 joint (SPI clock); try seven short wires.'} /></li>
+    <li><T es="Validar a la vista las reacciones al movimiento en la pantalla física." en="Validate the motion reactions visually on the physical display." /></li>
+    <li><T es="Conectar y probar los botones en la segunda placa." en="Connect and test the buttons on the second board." /></li>
+    <li><T es={'<strong>Diseño de la carcasa</strong> (PLA impreso en 3D), con una ventana transparente delante de la pantalla.'} en={'<strong>Case design</strong> (3D-printed PLA), with a transparent window in front of the display.'} /></li>
+    <li><T es="Medir la corriente real en sueño y la caída de tensión de Q1." en="Measure the real sleep current and the voltage drop across Q1." /></li>
+    <li><T es="Tomar las fotos que faltan: placa nueva completa, zona de la falla en J1 y video de la demostración." en="Take the missing photos: the full new board, the J1 fault area and a demo video." /></li>
   </ul>
 </DocsLayout>
 
