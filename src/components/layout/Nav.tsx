@@ -272,7 +272,7 @@ export default function Nav({ lang: initialLang = 'en' }: Props) {
           {/* Derecha: disponibilidad + idioma + hamburguesa */}
           <div className="glass-nav__right">
             <a
-              href="#contact"
+              href="/portfolio/#contact"
               onClick={(e) => { e.preventDefault(); scrollTo('#contact') }}
               className="status-pill glass-nav__pill glass--dark glass-press"
             >
