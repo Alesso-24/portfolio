@@ -63,7 +63,7 @@ export const DOCS_PRACTICES: DocsPractice[] = [
     slug: 'proyecto-kiro',
     number: '02',
     title: 'Proyecto Kiro',
-    status: 'en-progreso',
+    status: 'completa',
     summary: 'Kiro: tamagotchi minimalista con PCB circular propia diseñada en Altium (XIAO RP2350, pantalla GC9A01, acelerómetro), con animaciones interactivas y firmware.',
   },
   {
@@ -71,7 +71,7 @@ export const DOCS_PRACTICES: DocsPractice[] = [
     slug: 'teoria-soldadura',
     number: '03',
     title: 'Teoría de soldadura',
-    status: 'en-progreso',
+    status: 'completa',
     summary: 'Soldadura electrónica desde cero: cautín, estaño, pasta y esponja; THT, SMD y aire caliente; defectos y cómo comprobar cada unión.',
   },
 ]

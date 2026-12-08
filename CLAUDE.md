@@ -27,6 +27,8 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-12-07 (CIERRE, VIGENTE):** todo lo anterior de hoy quedó publicado tras la auditoría final (4 agentes); las notas de arriba que dicen «sin commit / sin desplegar» ya no aplican. Pendiente: imprimir la carcasa y validar ajuste (USB-C, batería, botones); STEP y librerías desde Altium; fotos de pasos THT/SMD y soldaduras malas; índice de Kiro muy largo (plegar mediciones).
 
+**2026-12-08 (VIGENTE):** a petición de Alessandro la página presenta Kiro como TERMINADO: estado «Completa» (también Teoría de soldadura), sin «En qué va» ni trabajo futuro, portada «Proyecto terminado». La falla de J1 aparece como resuelta repasando la unión (indicación suya; el repo Kiro no tiene esa medición). No volver a agregar pendientes a la página. Rama `docs/kiro-terminado`, falta «súbelo».
+
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Próximamente · Siguiente proyecto», id `#kiro`, tras Work). Página: `src/pages/project/kiro.astro` (ES/EN con `lang-en`/`lang-es`; bloques «Bajo el cofre» en `<details>`; hoja de ruta con estados done/now/next, **actualizar al avanzar**).
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
