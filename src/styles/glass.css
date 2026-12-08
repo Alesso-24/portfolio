@@ -109,6 +109,9 @@ body.bg-cream {
   color: #f3ede1;
 }
 
+/* el azul debe ganarle a la base .glass (si no, texto crema sobre crema) */
+.glass.glass--blue { background: var(--glass-blue); }
+
 /* el único que desenfoca lo que hay detrás (cuesta GPU: solo elementos flotantes) */
 .glass--blur {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));

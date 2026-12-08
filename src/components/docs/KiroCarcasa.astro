@@ -1,0 +1,65 @@
+---
+// Armado de Kiro en 3D (motor en src/scripts/kiro3d.ts).
+import T from './T.astro'
+---
+
+<div class="k3" data-k3="armado" data-reveal>
+  <div class="k3-stage">
+    <canvas aria-label="Carcasa de Kiro armándose en 3D; arrastra para girar" data-aria-label-en="Kiro case assembling in 3D; drag to rotate"></canvas>
+    <p class="k3-load"><T es="Cargando el modelo 3D…" en="Loading the 3D model…" /></p>
+    <p class="k3-caption" aria-live="polite"></p>
+  </div>
+  <div class="k3-bar k3-focus">
+    <strong><T es="Ver de cerca" en="Close-up" /></strong>
+    <button type="button" data-focus="todo" class="is-on"><T es="Todo" en="All" /></button>
+    <button type="button" data-focus="tapa"><T es="Tapa" en="Cover" /></button>
+    <button type="button" data-focus="pantalla"><T es="Pantalla" en="Display" /></button>
+    <button type="button" data-focus="azul"><T es="Botón azul" en="Blue button" /></button>
+    <button type="button" data-focus="verde"><T es="Botón verde" en="Green button" /></button>
+    <button type="button" data-focus="placa"><T es="Placa" en="Board" /></button>
+    <button type="button" data-focus="xiao"><T es="XIAO" en="XIAO" /></button>
+    <button type="button" data-focus="bateria"><T es="Batería" en="Battery" /></button>
+    <button type="button" data-focus="base"><T es="Base" en="Base" /></button>
+  </div>
+  <div class="k3-bar">
+    <button type="button" data-act="auto" class="is-main"><T es="▶ Ver el armado" en="▶ Play assembly" /></button>
+    <button type="button" data-act="zero"><T es="Despiece" en="Exploded" /></button>
+    <button type="button" data-act="one"><T es="Armado" en="Assembled" /></button>
+    <button type="button" data-act="iso"><T es="En ángulo" en="Angled" /></button>
+    <button type="button" data-act="front"><T es="De frente" en="Front" /></button>
+    <button type="button" data-act="side"><T es="De lado" en="Side" /></button>
+    <button type="button" data-act="back"><T es="Por atrás" en="Back" /></button>
+    <button type="button" data-act="labels"><T es="Nombres" en="Names" /></button>
+    <label><T es="Armado" en="Assembly" /> <input type="range" min="0" max="100" value="0" /></label>
+    <span class="k3-zoom"><button type="button" data-act="in" aria-label="Acercar" data-aria-label-en="Zoom in">＋</button><button type="button" data-act="out" aria-label="Alejar" data-aria-label-en="Zoom out">－</button></span>
+  </div>
+  <p class="k3-note"><T es="Arrastra para girar; haz clic y usa la rueda para acercar. Tapa y base son los archivos STL reales; placa, batería, botones y pantalla son modelos aproximados colocados según la geometría de la carcasa." en="Drag to rotate; click and scroll to zoom. Cover and base are the real STL files; board, battery, buttons and display are approximate models placed from the case geometry." /></p>
+</div>
+
+<script>
+  import { lazyKiro } from '../../scripts/kiro3d'
+  lazyKiro()
+</script>
+
+<style is:global>
+  .k3 { position: relative; margin: clamp(18px, 3vh, 30px) 0; width: min(1120px, calc(100vw - 28px)); margin-left: calc((100% - min(1120px, calc(100vw - 28px))) / 2); border-radius: 24px; overflow: hidden; background: radial-gradient(90% 80% at 50% 25%, #2b3350 0%, #12141d 55%, #08090d 100%); color: #cfd4de; text-align: center; box-shadow: 0 40px 90px -45px rgba(0, 0, 0, .8); }
+  .k3-stage { position: relative; height: clamp(430px, 76vh, 700px); overflow: hidden; }
+  .k3 canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .k3 canvas:active { cursor: grabbing; }
+  .k3-load { position: absolute; inset: 46% 0 auto; margin: 0; font-size: 14px; color: #98a0ad; }
+  .k3-caption { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; margin: 0; font: 400 clamp(18px, 2.4vw, 26px) 'Instrument Serif', serif; color: #f3ede1; pointer-events: none; }
+  .k3-label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 600 11.5px 'Hanken Grotesk', system-ui, sans-serif; color: #f3ede1; background: rgba(10, 12, 18, .72); border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 4px 10px; opacity: 0; transition: opacity .35s; }
+  .k3-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 0 12px 12px; }
+  .k3-bar button { font: 600 13px 'Hanken Grotesk', system-ui, sans-serif; color: #e8e3d8; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 8px 15px; cursor: pointer; transition: background .2s, transform .2s; }
+  .k3-bar button:hover { background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+  .k3-bar button.is-main { background: #ea6a2e; border-color: #ea6a2e; color: #fff; }
+  .k3-bar label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .k3-bar input { accent-color: #ea6a2e; width: clamp(120px, 20vw, 220px); }
+  .k3-focus { padding-top: 4px; }
+  .k3-focus strong { font: 600 11px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8b93a3; margin-right: 4px; }
+  .k3-focus button { padding: 6px 12px; font-size: 12px; }
+  .k3-bar button.is-on { background: #f3ede1; border-color: #f3ede1; color: #14161d; }
+  .k3-zoom { display: inline-flex; gap: 6px; }
+  .k3-note { font-size: 12.5px; line-height: 1.5; color: #8b93a3; max-width: 82ch; margin: 0 auto; padding: 0 16px 16px; }
+  @media (max-width: 640px) { .k3-label { font-size: 10px; padding: 2px 7px; } }
+</style>

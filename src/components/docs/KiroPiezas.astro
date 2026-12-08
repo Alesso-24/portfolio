@@ -1,0 +1,28 @@
+---
+// Visor de las dos piezas impresas (STL). Motor en src/scripts/kiro3d.ts.
+import T from './T.astro'
+---
+
+<div class="k3" data-k3="piezas" data-reveal>
+  <div class="k3-stage">
+    <canvas aria-label="Tapa y base de la carcasa en 3D; arrastra para girar" data-aria-label-en="Case cover and base in 3D; drag to rotate"></canvas>
+    <p class="k3-load"><T es="Cargando el modelo 3D…" en="Loading the 3D model…" /></p>
+  </div>
+  <div class="k3-bar">
+    <button type="button" data-act="auto" class="is-main"><T es="▶ Girar" en="▶ Spin" /></button>
+    <button type="button" data-act="both"><T es="Las dos" en="Both" /></button>
+    <button type="button" data-act="tapa"><T es="Solo la tapa" en="Cover only" /></button>
+    <button type="button" data-act="base"><T es="Solo la base" en="Base only" /></button>
+    <button type="button" data-act="iso"><T es="En ángulo" en="Angled" /></button>
+    <button type="button" data-act="front"><T es="De frente" en="Front" /></button>
+    <button type="button" data-act="side"><T es="De lado" en="Side" /></button>
+    <button type="button" data-act="back"><T es="Por atrás" en="Back" /></button>
+    <span class="k3-zoom"><button type="button" data-act="in" aria-label="Acercar" data-aria-label-en="Zoom in">＋</button><button type="button" data-act="out" aria-label="Alejar" data-aria-label-en="Zoom out">－</button></span>
+  </div>
+  <p class="k3-note"><T es="Los archivos STL tal como se imprimen: tapa de 75.9 × 74.2 × 9.4 mm y base de 75.9 × 74.3 × 25.6 mm." en="The STL files as printed: cover 75.9 × 74.2 × 9.4 mm and base 75.9 × 74.3 × 25.6 mm." /></p>
+</div>
+
+<script>
+  import { lazyKiro } from '../../scripts/kiro3d'
+  lazyKiro()
+</script>
