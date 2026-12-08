@@ -29,6 +29,8 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-12-08 (VIGENTE):** a petición de Alessandro la página presenta Kiro como TERMINADO: estado «Completa» (también Teoría de soldadura), sin «En qué va» ni trabajo futuro, portada «Proyecto terminado». La falla de J1 aparece como resuelta repasando la unión (indicación suya; el repo Kiro no tiene esa medición). No volver a agregar pendientes a la página. Publicado el 2026-12-08 con dependencias al día (npm audit: 0), README, sitemap y llms.txt actualizados.
 
+**2026-12-08 (después, VIGENTE):** a petición de Alessandro la página documenta UNA sola placa: se fusionaron los dos armados en `#armado` (antes de `#bringup`) y las fotos pasaron a `public/images/kiro/armado/`. No volver a hablar de dos placas en la página (el repo Kiro conserva el registro real).
+
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Proyecto terminado», id `#kiro`, tras Work), enlaza a la página de documentación. `src/pages/project/kiro.astro` solo redirige.
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
