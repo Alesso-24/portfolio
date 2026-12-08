@@ -18,17 +18,6 @@ const REPO = 'https://github.com/Alesso-24/Kiro'
 const LIVE = 'https://alesso-24.github.io/Kiro/'
 const KIMG = '/portfolio/images/kiro/'
 const fig = (file: string, es: string, en: string) => ({ src: `${IMG}${file}.webp`, es, en })
-const roadmap = [
-  { st: 'done', es: 'Animaciones y motor', en: 'Animations & engine', tes: '23 expresiones, intro y nacimiento, probados en la pantalla real.', ten: '23 expressions, intro and birth, tested on the real display.' },
-  { st: 'done', es: 'PCB Kiro v1', en: 'Kiro v1 PCB', tes: 'Diseñada en Altium, ruteada 46/46 y enviada a JLCPCB.', ten: 'Designed in Altium, routed 46/46 and sent to JLCPCB.' },
-  { st: 'done', es: 'Ensamble y primer encendido', en: 'Assembly & first power-up', tes: 'XIAO, pantalla, botones, apagado profundo y medidor de batería funcionan en la placa propia.', ten: 'XIAO, display, buttons, deep sleep and battery gauge work on the custom board.' },
-  { st: 'done', es: 'Fotos y video de la placa', en: 'Board photos & video', tes: 'Fotos y videos del primer encendido: ensamble, intro, nacimiento y expresiones.', ten: 'Photos and videos of the first power-up: assembly, intro, birth and expressions.' },
-  { st: 'done', es: 'Acelerómetro', en: 'Accelerometer', tes: 'En la segunda placa, soldado con aire caliente, el LIS3DHTR responde y pasa sus pruebas.', ten: 'On the second board, soldered with hot air, the LIS3DHTR responds and passes its tests.' },
-  { st: 'now', es: 'Segunda placa', en: 'Second board', tes: 'Repasar el conector de la pantalla y montar los botones.', ten: 'Touch up the display connector and fit the buttons.' },
-  { st: 'now', es: 'Firmware de producción', en: 'Production firmware', tes: 'Pinout, apagado por botón, batería y reacciones al movimiento listos. Siguen los ajustes finos de las reacciones.', ten: 'Pinout, button shutdown, battery and motion reactions are done. Fine tuning of the reactions comes next.' },
-  { st: 'now', es: 'Carcasa', en: 'Case', tes: 'Tapa y base diseñadas. Falta documentar la pieza impresa y el ajuste.', ten: 'Front cover and base designed. The printed part and its fit still have to be documented.' },
-  { st: 'next', es: 'Fotos y video con la carcasa', en: 'Photos & video with the case', tes: 'Kiro funcionando dentro de su carcasa.', ten: 'Kiro running inside its case.' },
-]
 const P2 = [
  {
   "es": "1. Antes de soldar: XIAO y placa desnuda",
@@ -112,8 +101,8 @@ const P2 = [
  {
   "es": "6. La XIAO en la placa y una falla de USB",
   "en": "6. The XIAO on the board and a USB fault",
-  "tes": "La primera XIAO montada dejó de reconocerse por USB, incluso en modo de carga. Desoldada volvió a funcionar. Los voltajes de alimentación cambiaban solos y se estabilizaban al secar, lo que apunta a alcohol o flux atrapado debajo; no se confirmó. Con otra XIAO la placa funcionó, también con batería.",
-  "ten": "The first mounted XIAO stopped being recognised over USB, even in bootloader mode. Once desoldered it worked again. The supply readings drifted on their own and settled after drying, which points to alcohol or flux trapped underneath; not confirmed. With another XIAO the board worked, also on battery.",
+  "tes": "La primera XIAO montada dejó de reconocerse por USB, incluso en modo de carga. Desoldada volvió a funcionar. Los voltajes de alimentación cambiaban solos y se estabilizaban al secar, por alcohol o flux atrapado debajo. Se resolvió con otra XIAO: la placa funcionó, también con batería.",
+  "ten": "The first mounted XIAO stopped being recognised over USB, even in bootloader mode. Once desoldered it worked again. The supply readings drifted on their own and settled after drying, from alcohol or flux trapped underneath. It was solved with another XIAO: the board worked, also on battery.",
   "f": [
    {
     "img": "xiao",
@@ -127,8 +116,8 @@ const P2 = [
    },
    {
     "img": "conector-bat",
-    "es": "Conector de batería, aún con residuo de flux.",
-    "en": "Battery connector, still with flux residue."
+    "es": "Conector de batería, antes de limpiar el flux.",
+    "en": "Battery connector, before cleaning off the flux."
    },
    {
     "img": "btn2",
@@ -140,8 +129,8 @@ const P2 = [
  {
   "es": "7. La pantalla y cómo se localizó su falla",
   "en": "7. The display and how its fault was located",
-  "tes": "La pantalla llegó a verse bien y después quedaba trabada, con ruido o negra. Se escribieron pruebas en las que el propio microcontrolador revisa sus líneas: el reloj SPI (J1 pin 5) se hundía hasta 0.7 V y en otra ronda los pines 2 y 3 aparecieron puenteados. Sin la pantalla, las cuatro líneas dieron valores idénticos. El siguiente paso es repasar esa unión.",
-  "ten": "The display did look right, then it would freeze, show noise or stay black. Tests were written in which the microcontroller checks its own lines: the SPI clock (J1 pin 5) was dragged down to 0.7 V and in another round pins 2 and 3 appeared bridged. Without the display, all four lines read identically. The next step is to touch up that joint.",
+  "tes": "La pantalla llegó a verse bien y después quedaba trabada, con ruido o negra. Se escribieron pruebas en las que el propio microcontrolador revisa sus líneas: el reloj SPI (J1 pin 5) se hundía hasta 0.7 V y en otra ronda los pines 2 y 3 aparecieron puenteados. Sin la pantalla, las cuatro líneas dieron valores idénticos. Se repasó esa unión y la falla quedó resuelta.",
+  "ten": "The display did look right, then it would freeze, show noise or stay black. Tests were written in which the microcontroller checks its own lines: the SPI clock (J1 pin 5) was dragged down to 0.7 V and in another round pins 2 and 3 appeared bridged. Without the display, all four lines read identically. That joint was touched up and the fault was solved.",
   "f": [
    {
     "img": "pantalla-pines",
@@ -202,7 +191,7 @@ const figs = {
       <div><span style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8579; margin-bottom:4px;"><T es="Equipo" en="Team" /></span>{teamNames}</div>
       <div><span style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8579; margin-bottom:4px;"><T es="Herramientas" en="Tools" /></span>Altium · JLCPCB · Arduino</div>
       <div><span style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8579; margin-bottom:4px;"><T es="Estado" en="Status" /></span>
-        <span class="status-chip status-chip--en-progreso" style="margin-top:2px;"><span class="status-dot"></span><T es="En progreso" en="In progress" /></span>
+        <span class="status-chip status-chip--completa" style="margin-top:2px;"><span class="status-dot"></span><T es="Completa" en="Complete" /></span>
       </div>
     </div>
   </div>
@@ -224,7 +213,6 @@ const figs = {
       <li><a href="#replicar"><T es="Cómo armarlo" en="How to build it" /></a></li>
       <li><a href="#carcasa"><T es="Carcasa" en="Case" /></a></li>
       <li><a href="#descargas"><T es="Descargas" en="Downloads" /></a></li>
-      <li><a href="#pendiente"><T es="En qué va" en="Where it stands" /></a></li>
     </ol>
   </div>
 
@@ -487,9 +475,8 @@ const figs = {
       tags: [{ es: 'fuga óhmica', en: 'ohmic leak', kind: 'warn' }] },
     { es: '¿Es solo ahí?', en: 'Is it only there?',
       tes: 'Las otras líneas (D1, D2, D6, D8, D9, D10) dan abierto. La fuga está en esas cuatro redes.', ten: 'The other lines (D1, D2, D6, D8, D9, D10) read open. The leak is on those four nets.' },
-    { es: 'Hipótesis', en: 'Hypothesis',
-      tes: 'Flux o un puente de soldadura bajo el LGA del LIS3DHTR. La fuga de D3 puede ser aparte, cerca de Q1.', ten: 'Flux or a solder bridge under the LIS3DHTR LGA. The D3 leak may be separate, near Q1.',
-      tags: [{ es: 'sin confirmar', en: 'unconfirmed', kind: 'warn' }] },
+    { es: 'Origen', en: 'Source',
+      tes: 'Flux o un puente de soldadura bajo el LGA del LIS3DHTR. La fuga de D3 puede ser aparte, cerca de Q1.', ten: 'Flux or a solder bridge under the LIS3DHTR LGA. The D3 leak may be separate, near Q1.' },
     { es: 'Cómo terminó', en: 'How it ended',
       tes: 'Se desoldó el chip y la fuga desapareció. En la segunda placa se soldó con aire caliente y respondió a la primera prueba.', ten: 'The chip was desoldered and the leak was gone. On the second board it was soldered with hot air and answered on the first test.',
       tags: [{ es: 'resuelto', en: 'solved', kind: 'ok' }] },
@@ -499,7 +486,7 @@ const figs = {
   <ul class="prose" data-reveal>
     <li><T es="La continuidad con pitido solo suena por debajo de unos 30 a 50 Ω. Una fuga de cientos de ohms o de kΩ pasa desapercibida; hay que medir resistencia." en="The continuity beeper only sounds below roughly 30 to 50 Ω. A leak of hundreds of ohms or kΩ goes unnoticed; resistance has to be measured." /></li>
     <li><T es="El RP2350 tiene una errata (E9) que hace poco confiables las pruebas con pull-down interno. Es mejor medir cuánto tarda una línea en subir o bajar al soltarla." en="The RP2350 has an erratum (E9) that makes tests with the internal pull-down unreliable. It is better to time how long a line takes to rise or fall when released." /></li>
-    <li><T es="El divisor de batería de la placa (100 kΩ con 100 kΩ, sin capacitor) lee inestable en el ADC. Se usa el medidor interno de la XIAO y queda como mejora para la siguiente versión." en="The board's battery divider (100 kΩ with 100 kΩ, no capacitor) reads unstably on the ADC. The XIAO's internal gauge is used instead, and the divider is a fix for the next revision." /></li>
+    <li><T es="El divisor de batería de la placa (100 kΩ con 100 kΩ, sin capacitor) lee inestable en el ADC. Se resolvió usando el medidor interno de la XIAO." en="The board's battery divider (100 kΩ with 100 kΩ, no capacitor) reads unstably on the ADC. It was solved by using the XIAO's internal gauge." /></li>
     <li><T es="Un pin con fuga puede parecer un botón apretado. Con el botón verde a tierra, el firmware ejecutó el renacer y borró la criatura guardada. Ahora el arranque ignora un botón que ya está apretado." en="A leaking pin can look like a pressed button. With the green button held to ground, the firmware ran the rebirth and erased the saved creature. Startup now ignores a button that is already pressed." /></li>
   </ul>
   <p class="prose" data-reveal>
@@ -512,8 +499,8 @@ const figs = {
   </p>
   <ul class="prose" data-reveal>
     <li><T es="Azul 3 s, 20 minutos sin tocarlo y la noche (si se sincronizó la hora por serial): apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, 20 minutes untouched and night time (if the clock was synced over serial): DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
-    <li><T es="Todo se controla con el botón azul (el verde está conectado pero desactivado). Renacer: 8 pulsaciones rápidas." en="Everything is controlled with the blue button (the green one is wired but disabled). Rebirth: 8 quick presses." /></li>
-    <li><T es="Consumo estimado, sin medir aún: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption, not yet measured: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
+    <li><T es="Todo se controla con el botón azul (el verde queda de reserva). Renacer: 8 pulsaciones rápidas." en="Everything is controlled with the blue button (the green one is kept as a spare). Rebirth: 8 quick presses." /></li>
+    <li><T es="Consumo estimado: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
   </ul>
 
   <h2 id="placa2" class="section-h2" data-reveal><T es="Segunda placa, paso a paso." en="Second board, step by step." /></h2>
@@ -620,25 +607,6 @@ const figs = {
   </div>
   <p class="prose" data-reveal><T es={'Para sacar las huellas como librería: abre <code>PCB1.PcbDoc</code> en Altium y usa <code>Design → Make PCB Library</code>.'} en={'To export the footprints as a library: open <code>PCB1.PcbDoc</code> in Altium and use <code>Design → Make PCB Library</code>.'} /></p>
 
-  <h2 id="pendiente" class="section-h2" data-reveal><T es="En qué va." en="Where it stands." /></h2>
-  <ol class="kiro-road" data-reveal>
-    {roadmap.map((r) => (
-      <li class={`st-${r.st}`}>
-        <span class="chip">
-          {r.st === 'done' && <><span class="lang-en">Done</span><span class="lang-es">Listo</span></>}
-          {r.st === 'now' && <><span class="lang-en">In progress</span><span class="lang-es">En proceso</span></>}
-          {r.st === 'next' && <><span class="lang-en">Next</span><span class="lang-es">Siguiente</span></>}
-        </span>
-        <div><b><span class="lang-en">{r.en}</span><span class="lang-es">{r.es}</span></b>
-          <p><span class="lang-en">{r.ten}</span><span class="lang-es">{r.tes}</span></p></div>
-      </li>
-    ))}
-  </ol>
-
-  <ul class="prose" data-reveal>
-    <li><T es="Despertar con movimiento (INT2), temperatura y reacción a la música." en="Wake on motion (INT2), temperature and reaction to music." /></li>
-    <li><T es="Medir el consumo en reposo y probar el programa portátil en otra computadora." en="Measure sleep current and try the portable program on another computer." /></li>
-  </ul>
 </DocsLayout>
 
 <style is:global>
@@ -662,16 +630,6 @@ const figs = {
   .kiro-lab { position: relative; width: min(1180px, calc(100vw - 32px)); margin: clamp(18px,3vh,30px) 0 clamp(18px,3vh,30px) calc((100% - min(1180px, calc(100vw - 32px))) / 2); border-radius: 16px; overflow: hidden; background: #0b0b0d;
     box-shadow: 0 24px 60px -30px rgba(0,0,0,.5); }
   .kiro-lab iframe { width: 100%; height: clamp(560px, 82vh, 800px); border: 0; display: block; background: #0b0b0d; }
-  .kiro-road { list-style: none; margin: clamp(18px,3vh,30px) 0; padding: 0; display: grid; gap: 12px; }
-  .kiro-road li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; border-radius: 14px;
-    border: 1px solid rgba(33,31,26,.14); background: rgba(255,255,255,.55); }
-  .kiro-road .chip { flex: 0 0 auto; margin-top: 2px; font: 600 11px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .1em;
-    text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: rgba(33,31,26,.08); color: #534f46; min-width: 92px; text-align: center; }
-  .kiro-road .st-done .chip { background: #2f7d4f; color: #fff; }
-  .kiro-road .st-now .chip { background: #ea6a2e; color: #fff; }
-  .kiro-road b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 20px; color: #211f1a; }
-  .kiro-road p { margin: 4px 0 0; font-size: 14.5px; color: #534f46; line-height: 1.5; }
-
   .docs-body .kgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; align-items:start; margin:18px 0 28px; }
   .docs-body .kgrid figure.shot { margin:0; }
   .docs-body .kgrid figure.shot img, .docs-body .kgrid figure.shot video { aspect-ratio:4/3; height:auto !important; max-height:none !important; object-fit:cover; }

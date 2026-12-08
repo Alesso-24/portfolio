@@ -4,6 +4,15 @@
 
 **Live site:** [alesso-24.github.io/portfolio](https://alesso-24.github.io/portfolio/)
 
+## What's inside
+
+| Section | Content |
+|---|---|
+| [Home](https://alesso-24.github.io/portfolio/) | Profile, featured work and research |
+| [Kiro](https://alesso-24.github.io/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/) | Custom-PCB tamagotchi: live animations, 3D board, 3D case assembly, bring-up, downloads |
+| [Soldering guide](https://alesso-24.github.io/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/) | Tools, THT, SMD, hot air and inspection, with our own photos and videos |
+| [PCB creation](https://alesso-24.github.io/portfolio/docs/produccion-electronica/practicas/primera-placa-kicad/) | KiCad, mods, MonoFab, Multisim and Altium |
+
 ---
 
 ## Features
@@ -29,6 +38,7 @@
 | Styling | [Tailwind CSS 4](https://tailwindcss.com/) — CSS-first `@theme {}` block |
 | React islands | [React 19](https://react.dev/) via `@astrojs/react` — Nav, Contact |
 | Animations | [GSAP 3](https://gsap.com/) + ScrollTrigger + `@gsap/react` |
+| 3D | [Three.js](https://threejs.org/): board and case viewers for Kiro |
 | Smooth scroll | [Lenis 1.3](https://lenis.darkroom.engineering/) |
 | Fonts | Instrument Serif (headings) · Hanken Grotesk (body) — self-hosted via Fontsource |
 | Icons | [Lucide React](https://lucide.dev/) |
@@ -42,43 +52,26 @@
 ```
 src/
 ├── components/
-│   ├── layout/
-│   │   ├── Nav.tsx          # React island: EN/ES toggle, hamburger menu, status pill
-│   │   └── Footer.astro     # Bilingual footer
-│   └── sections/
-│       ├── Hero.astro        # Editorial split: text left, portrait right
-│       ├── About.astro       # 2-col bio grid
-│       ├── Numbers.astro     # Stats bar (2-col mobile → 4-col desktop)
-│       ├── Work.astro        # Featured card + 3-col project grid
-│       ├── Research.astro    # Publication rows with IEEE badges
-│       └── Contact.tsx       # React island: mailto form, lang-change event listener
-│
-├── layouts/
-│   ├── Base.astro            # HTML shell, Lenis+GSAP init, skip link
-│   └── ProjectLayout.astro   # Project page chrome; <style is:global> for slot content
-│
+│   ├── layout/      Nav (React island), Footer
+│   ├── sections/    Home page blocks
+│   ├── docs/        Documentation blocks (steps, annotated screenshots, Kiro 3D viewers)
+│   └── ui/          Shared pieces
+├── layouts/         Base, ProjectLayout, DocsLayout
 ├── pages/
-│   ├── index.astro           # Home page
-│   └── project/
-│       ├── larc-2025.astro
-│       ├── self-balancing-platform.astro
-│       ├── fault-detection.astro
-│       └── fault-detection-case.astro
-│
-├── data/
-│   └── content.ts            # Single source of truth for all copy (EN + ES)
-│
-└── styles/
-    └── global.css            # Design tokens, i18n CSS system, GSAP keyframes
+│   ├── index.astro
+│   ├── project/     One page per project
+│   └── docs/        Course documentation (/docs/produccion-electronica/practicas/)
+├── data/            content.ts, docs.ts, docs-en.ts and the step-by-step flows
+├── scripts/         kiro3d.ts (Three.js), glass effects
+└── styles/          global.css, glass.css
 
 public/
-├── images/                   # .webp project photos + Alessandro.webp portrait
-├── sitemap.xml
-├── robots.txt
-└── llms.txt
+├── images/          WebP photos, screenshots and short videos
+├── downloads/kiro/  Gerbers, Altium project, BOM, firmware, STL and SolidWorks files
+└── kiro/lab/        Embedded animation studio
 
-.github/workflows/
-└── deploy.yml                # CI/CD: build → gh-pages on push to main
+docs-source/         Original captures, working notes and methodology
+.github/workflows/   ci-cd.yml
 ```
 
 ---
@@ -150,18 +143,9 @@ npm run lint       # astro check (TypeScript)
 
 ## Deployment
 
-Push to `main` → GitHub Actions runs `.github/workflows/deploy.yml` → builds with `npm run build` → pushes `dist/` to `gh-pages` branch → live in ~2 min.
+Merge into `main` → GitHub Actions runs `.github/workflows/ci-cd.yml` (build, checks, Lighthouse) → publishes `dist/` to GitHub Pages → live in a few minutes.
 
 Manual deploy is not needed and not supported (the old `gh-pages` npm script was removed).
-
----
-
-## Pending / roadmap
-
-- Update project content and proof-point numbers once CASE 2026 / BDAI 2026 papers are indexed on IEEE Xplore (~Sep–Nov 2026)
-- Add LARC 2025 GitHub repo link when published
-- Improve body copy across project pages (planned for a future session)
-- Consider adding a `/cv` or downloadable PDF resume page
 
 ---
 
