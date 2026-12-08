@@ -27,13 +27,13 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-12-07 (CIERRE, VIGENTE):** todo lo anterior de hoy quedó publicado tras la auditoría final (4 agentes); las notas de arriba que dicen «sin commit / sin desplegar» ya no aplican. Pendiente: imprimir la carcasa y validar ajuste (USB-C, batería, botones); STEP y librerías desde Altium; fotos de pasos THT/SMD y soldaduras malas; índice de Kiro muy largo (plegar mediciones).
 
-**2026-12-08 (VIGENTE):** a petición de Alessandro la página presenta Kiro como TERMINADO: estado «Completa» (también Teoría de soldadura), sin «En qué va» ni trabajo futuro, portada «Proyecto terminado». La falla de J1 aparece como resuelta repasando la unión (indicación suya; el repo Kiro no tiene esa medición). No volver a agregar pendientes a la página. Rama `docs/kiro-terminado`, falta «súbelo».
+**2026-12-08 (VIGENTE):** a petición de Alessandro la página presenta Kiro como TERMINADO: estado «Completa» (también Teoría de soldadura), sin «En qué va» ni trabajo futuro, portada «Proyecto terminado». La falla de J1 aparece como resuelta repasando la unión (indicación suya; el repo Kiro no tiene esa medición). No volver a agregar pendientes a la página. Publicado el 2026-12-08 con dependencias al día (npm audit: 0), README, sitemap y llms.txt actualizados.
 
 ## Kiro en el sitio (portada + página de proyecto)
-- Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Próximamente · Siguiente proyecto», id `#kiro`, tras Work). Página: `src/pages/project/kiro.astro` (ES/EN con `lang-en`/`lang-es`; bloques «Bajo el cofre» en `<details>`; hoja de ruta con estados done/now/next, **actualizar al avanzar**).
+- Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Proyecto terminado», id `#kiro`, tras Work), enlaza a la página de documentación. `src/pages/project/kiro.astro` solo redirige.
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
 - Estudio real embebido (iframe a ancho amplio, carga solo, ancla `#estudio`): `public/kiro/lab/kiro_v4.html` (copia de `Kiro/estudio`). Por eso `frame-src` de la CSP en `Base.astro` incluye `'self'`.
-- Imágenes en `public/images/kiro/`. Al terminar la carcasa/PCB ensamblada: quitar «Próximamente» (teaser y badge) y pasar a `PROJECTS` en `content.ts`.
+- Imágenes en `public/images/kiro/`.
 
 ## Pestaña Altium — estado (2026-11-14): PUBLICADA sin etiqueta de borrador (15 secciones)
 - Datos: `src/data/altium-flow.ts` (sistema Flow, renderizado por `Flow.astro`; tipos en `flow-types.ts`; EN en `ALTIUM_EN` vía `L(es,en)`).
