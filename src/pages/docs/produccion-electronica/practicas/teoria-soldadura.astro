@@ -91,9 +91,9 @@ const smd: Step[] = [
 const air: Step[] = [
   { t: ['Preestaña los pads', 'Pre-tin the pads'], d: ['Una capa delgada y pareja, con poco flux.', 'A thin, even layer with a little flux.'], draw: svg(board + [30, 52, 74, 96, 118].map((x) => `<rect x="${x}" y="76" width="13" height="4" fill="#c9853b"/><path d="M${x} 76 Q${x + 6.5} 70 ${x + 13} 76 Z" fill="#c3c8cf" stroke="#6b7078"/>`).join('')) },
   { t: ['Protege lo demás', 'Shield the rest'], d: ['Papel aluminio dejando libre solo la zona del chip.', 'Aluminium foil leaving only the chip area exposed.'], img: S + 'escudo-aluminio.webp' },
-  { t: ['Coloca el chip', 'Place the chip'], d: ['La marca del pin 1 en su lugar. Con pinzas, sin apretar.', 'Pin 1 mark where it belongs. With tweezers, without pressing.'], img: K + 'placa2/imu.webp' },
+  { t: ['Coloca el chip', 'Place the chip'], d: ['La marca del pin 1 en su lugar. Con pinzas, sin apretar.', 'Pin 1 mark where it belongs. With tweezers, without pressing.'], img: K + 'armado/imu.webp' },
   { t: ['Calienta sin tocar', 'Heat without touching'], d: ['En círculos y con aire suave. Nosotros usamos unos 300 °C.', 'In circles with gentle airflow. We used about 300 °C.'], img: S + 'aire-con-aluminio.webp' },
-  { t: ['Deja enfriar', 'Let it cool'], d: ['Cuando el estaño funde el chip se acomoda solo. Retira el aire y no lo muevas.', 'When the solder melts the chip settles by itself. Take the air away and do not move it.'], img: K + 'placa2/imu-c3-c5.webp' },
+  { t: ['Deja enfriar', 'Let it cool'], d: ['Cuando el estaño funde el chip se acomoda solo. Retira el aire y no lo muevas.', 'When the solder melts the chip settles by itself. Take the air away and do not move it.'], img: K + 'armado/imu-c3-c5.webp' },
 ]
 
 const fixBraid: Step[] = [
@@ -239,7 +239,7 @@ const best: { h: L; items: { img: string; t: L; d: L }[] }[] = [
       </figure>
     ))}
   </div>
-  <p class="prose" data-reveal><T es={'Después con el multímetro: suelda una pieza, limpia, seca y mide antes de seguir. Revisa que no haya corto entre 3V3 y tierra y que cada resistencia marque su valor. El pitido de continuidad solo suena con pocos ohms: para buscar fugas hay que medir resistencia. Los valores reales están en <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#placa2">la segunda placa de Kiro</a>.'} en={'Then with the multimeter: solder one part, clean, dry and measure before moving on. Check there is no short between 3V3 and ground and that each resistor reads its value. The continuity beeper only sounds at a few ohms: to find leaks measure resistance. Real values are in <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#placa2">Kiro\'s second board</a>.'} /></p>
+  <p class="prose" data-reveal><T es={'Después con el multímetro: suelda una pieza, limpia, seca y mide antes de seguir. Revisa que no haya corto entre 3V3 y tierra y que cada resistencia marque su valor. El pitido de continuidad solo suena con pocos ohms: para buscar fugas hay que medir resistencia. Los valores reales están en <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#armado">el armado de Kiro</a>.'} en={'Then with the multimeter: solder one part, clean, dry and measure before moving on. Check there is no short between 3V3 and ground and that each resistor reads its value. The continuity beeper only sounds at a few ohms: to find leaks measure resistance. Real values are in <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#armado">the Kiro assembly</a>.'} /></p>
 
   <h2 id="corregir" class="section-h2" data-reveal><T es="Corregir y desoldar." en="Fixing and desoldering." /></h2>
   <div class="sold-scroll" data-reveal>

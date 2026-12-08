@@ -22,8 +22,8 @@ const P2 = [
  {
   "es": "1. Antes de soldar: XIAO y placa desnuda",
   "en": "1. Before soldering: XIAO and bare board",
-  "tes": "La XIAO nueva se probó suelta: los 11 pines D0 a D10 pasaron la prueba de salida, pull-up, pull-down y cortos entre pines. La placa desnuda se midió contra tierra: 3V3 8 MΩ, D3 20 MΩ, D4 más de 40 MΩ y D5 más de 50 MΩ. Es la referencia: en la primera placa las fugas eran de 0.2 a 5 kΩ.",
-  "ten": "The new XIAO was tested on its own: all 11 pins D0 to D10 passed the output, pull-up, pull-down and pin-to-pin short test. The bare board was measured to ground: 3V3 8 MΩ, D3 20 MΩ, D4 over 40 MΩ and D5 over 50 MΩ. That is the baseline: on the first board the leaks were 0.2 to 5 kΩ.",
+  "tes": "La XIAO se probó suelta: los 11 pines D0 a D10 pasaron la prueba de salida, pull-up, pull-down y cortos entre pines. La placa desnuda se midió contra tierra: 3V3 8 MΩ, D3 20 MΩ, D4 más de 40 MΩ y D5 más de 50 MΩ. Son los valores de referencia para comparar después de cada pieza.",
+  "ten": "The XIAO was tested on its own: all 11 pins D0 to D10 passed the output, pull-up, pull-down and pin-to-pin short test. The bare board was measured to ground: 3V3 8 MΩ, D3 20 MΩ, D4 over 40 MΩ and D5 over 50 MΩ. These are the baseline values to compare against after each part.",
   "f": []
  },
  {
@@ -101,8 +101,8 @@ const P2 = [
  {
   "es": "6. La XIAO en la placa y una falla de USB",
   "en": "6. The XIAO on the board and a USB fault",
-  "tes": "La primera XIAO montada dejó de reconocerse por USB, incluso en modo de carga. Desoldada volvió a funcionar. Los voltajes de alimentación cambiaban solos y se estabilizaban al secar, por alcohol o flux atrapado debajo. Se resolvió con otra XIAO: la placa funcionó, también con batería.",
-  "ten": "The first mounted XIAO stopped being recognised over USB, even in bootloader mode. Once desoldered it worked again. The supply readings drifted on their own and settled after drying, from alcohol or flux trapped underneath. It was solved with another XIAO: the board worked, also on battery.",
+  "tes": "Al montarla, la XIAO dejó de reconocerse por USB, incluso en modo de carga. Desoldada volvió a funcionar. Los voltajes de alimentación cambiaban solos y se estabilizaban al secar, por alcohol o flux atrapado debajo. Se resolvió con otra XIAO: la placa funcionó, también con batería.",
+  "ten": "Once mounted, the XIAO stopped being recognised over USB, even in bootloader mode. Once desoldered it worked again. The supply readings drifted on their own and settled after drying, from alcohol or flux trapped underneath. It was solved with another XIAO: the board worked, also on battery.",
   "f": [
    {
     "img": "xiao",
@@ -207,9 +207,9 @@ const figs = {
       <li><a href="#hardware"><T es="Hardware" en="Hardware" /></a></li>
       <li><a href="#modelo3d"><T es="Placa en 3D" en="Board in 3D" /></a></li>
       <li><a href="#pedido"><T es="Del diseño al pedido" en="From design to order" /></a></li>
+      <li><a href="#armado"><T es="Armado" en="Assembly" /></a></li>
       <li><a href="#bringup"><T es="Primer encendido" en="First power-up" /></a></li>
       <li><a href="#sueno"><T es="Sueño y batería" en="Sleep and battery" /></a></li>
-      <li><a href="#placa2"><T es="Segunda placa" en="Second board" /></a></li>
       <li><a href="#replicar"><T es="Cómo armarlo" en="How to build it" /></a></li>
       <li><a href="#carcasa"><T es="Carcasa" en="Case" /></a></li>
       <li><a href="#descargas"><T es="Descargas" en="Downloads" /></a></li>
@@ -243,7 +243,7 @@ const figs = {
         <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Pulsaciones limpias, sin rebotes." en="Clean presses, no bounce." /></td></tr>
         <tr><td><T es="Batería y carga" en="Battery and charging" /></td><td><T es="Funciona" en="Works" /></td><td><T es="De 3.574 V a 3.615 V en 520 s." en="From 3.574 V to 3.615 V in 520 s." /></td></tr>
         <tr><td><T es="Apagado y encendido" en="Power off and on" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Azul 3 s apaga; el mismo botón despierta y la criatura se conserva." en="Hold blue 3 s to power off; the same button wakes it and the creature is kept." /></td></tr>
-        <tr><td><T es="Acelerómetro" en="Accelerometer" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Segunda placa: 0 errores en 4000 operaciones y autotest en rango." en="Second board: 0 errors in 4000 operations and self-test within range." /></td></tr>
+        <tr><td><T es="Acelerómetro" en="Accelerometer" /></td><td><T es="Funciona" en="Works" /></td><td><T es="0 errores en 4000 operaciones y autotest en rango." en="0 errors in 4000 operations and self-test within range." /></td></tr>
         <tr><td><T es="Reacción al movimiento" en="Reaction to motion" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Los ojos reaccionan en el programa portátil con los datos de la placa." en="The eyes react in the portable program using data from the board." /></td></tr>
       </tbody>
     </table>
@@ -289,7 +289,7 @@ const figs = {
 
   <h2 id="firmware" class="section-h2" data-reveal><T es="Firmware." en="Firmware." /></h2>
   <p class="prose" data-reveal>
-    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong> medidos en la primera placa con SPI a 41.7 MHz (el código actual usa 12.5 MHz, un modo suave para la segunda). El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo. En la placa propia ya corre con su pinout, se apaga con el botón azul (modo dormant, despierta con el mismo botón) y lee la batería real.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong> measured on the first board with SPI at 41.7 MHz (the current code uses 12.5 MHz, a gentle mode for the second one). The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing. On the custom board it already runs with its pinout, shuts down with the blue button (dormant mode, wakes with the same button) and reads the real battery.'} />
+    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong> medidos en la placa con SPI a 41.7 MHz (el código actual usa 12.5 MHz, un modo suave). El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo. En la placa propia ya corre con su pinout, se apaga con el botón azul (modo dormant, despierta con el mismo botón) y lee la batería real.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong> measured on the board with SPI at 41.7 MHz (the current code uses 12.5 MHz, a gentle mode). The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing. On the custom board it already runs with its pinout, shuts down with the blue button (dormant mode, wakes with the same button) and reads the real battery.'} />
   </p>
 
   <h2 id="hardware" class="section-h2" data-reveal><T es="Hardware: Kiro v1." en="Hardware: Kiro v1." /></h2>
@@ -399,9 +399,27 @@ const figs = {
       tags: [{ es: 'sin PCBA', en: 'no PCBA' }] },
   ]} />
 
+  <h2 id="armado" class="section-h2" data-reveal><T es="Armado, paso a paso." en="Assembly, step by step." /></h2>
+  <p class="prose" data-reveal>
+    <T es={'La <strong>Kiro v1</strong> se soldó a mano con una regla: <strong>una pieza, limpiar, secar, medir</strong> y solo entonces la siguiente. Cautín a 610 °F, aire caliente para el acelerómetro y un multímetro Hioki. La técnica general está en <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Teoría de soldadura</a>.'} en={'The <strong>Kiro v1</strong> was soldered by hand under one rule: <strong>one part, clean, dry, measure</strong>, and only then the next one. Iron at 610 °F, hot air for the accelerometer and a Hioki multimeter. The general technique is in <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Soldering theory</a>.'} />
+  </p>
+  {P2.slice(0, 7).map((p) => (
+    <Fragment>
+      <h3 class="section-h3" data-reveal><T es={p.es} en={p.en} /></h3>
+      <p class="prose" data-reveal><T es={p.tes} en={p.ten} /></p>
+      {p.f.length > 0 && (
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;" data-reveal>
+          {p.f.map((f) => (
+            <figure class="shot"><img src={`${KIMG}armado/${f.img}.webp`} alt={f.es} data-alt-en={f.en} width="1280" height="720" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={f.es} en={f.en} /></figcaption></figure>
+          ))}
+        </div>
+      )}
+    </Fragment>
+  ))}
+
   <h2 id="bringup" class="section-h2" data-reveal><T es="Primer encendido y mediciones." en="First power-up and measurements." /></h2>
   <p class="prose" data-reveal>
-    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera; el acelerómetro quedó resuelto en la <a href="#placa2">segunda placa</a>.'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try; the accelerometer was solved on the <a href="#placa2">second board</a>.'} />
+    <T es={'Con todo soldado se encendió la <strong>Kiro v1</strong>: XIAO, pantalla en su header, dos botones y la batería. Estas son las comprobaciones.'} en={'With everything soldered the <strong>Kiro v1</strong> was powered up: XIAO, display on its header, two buttons and the battery. These are the checks.'} />
   </p>
   <div class="prose" data-reveal style="overflow-x:auto">
     <table>
@@ -412,7 +430,7 @@ const figs = {
         <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Funcionan" en="Work" /></td><td><T es="Pulsaciones de 130 a 200 ms con muestreo de 5 ms, sin rebotes visibles." en="Presses of 130 to 200 ms sampled every 5 ms, no visible bounce." /></td></tr>
         <tr><td><T es="Apagado profundo" en="Deep sleep" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Azul 3 s apaga la pantalla y el RP2350 entra en dormant; el botón azul lo despierta, también mientras carga." en="Holding blue for 3 s turns the display off and the RP2350 enters dormant; the blue button wakes it, also while charging." /></td></tr>
         <tr><td><T es="Batería" en="Battery" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Medidor de la XIAO. Carga confirmada: de 3.574 V a 3.615 V en 520 s." en="XIAO gauge. Charging confirmed: from 3.574 V to 3.615 V in 520 s." /></td></tr>
-        <tr><td>LIS3DHTR</td><td><T es="Resuelto en la segunda placa" en="Solved on the second board" /></td><td><T es="Aquí había fugas a tierra en SDA, SCL e INT2; abajo está cómo se encontraron." en="This board had leaks to ground on SDA, SCL and INT2; below is how they were found." /></td></tr>
+        <tr><td>LIS3DHTR</td><td><T es="Funciona" en="Works" /></td><td><T es="Al principio tenía fugas a tierra en SDA, SCL e INT2; se resolvió volviendo a soldarlo con aire caliente. Abajo está cómo." en="At first it had leaks to ground on SDA, SCL and INT2; it was solved by soldering it again with hot air. Details below." /></td></tr>
       </tbody>
     </table>
   </div>
@@ -442,9 +460,9 @@ const figs = {
     <figure class="shot"><img src={`${KIMG}kiro-intro-blanco.webp`} alt="El logo KIRO en blanco." data-alt-en="The KIRO logo in white." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El logo KIRO en blanco." en="The KIRO logo in white." /></figcaption></figure>
   </div>
 
-  <h3 class="section-h3" data-reveal><T es="El acelerómetro" en="The accelerometer" /></h3>
+  <h3 class="section-h3" data-reveal><T es="Problema resuelto: el acelerómetro" en="Solved problem: the accelerometer" /></h3>
   <p class="prose" data-reveal>
-    <T es={'Es un chip LGA de 3 mm con los pads debajo, soldado sin aire caliente. El escaneo I2C dio todas las direcciones a la vez, que es un falso positivo: con SDA en tierra todo contesta. Se midió así:'} en={'It is a 3 mm LGA chip with its pads underneath, soldered without hot air. The I2C scan returned every address at once, which is a false positive: with SDA held low everything answers. It was measured like this:'} />
+    <T es={'Es un chip LGA de 3 mm con los pads debajo, y en el primer intento se soldó sin aire caliente. El escaneo I2C dio todas las direcciones a la vez, que es un falso positivo: con SDA en tierra todo contesta. Se midió así:'} en={'It is a 3 mm LGA chip with its pads underneath, and on the first attempt it was soldered without hot air. The I2C scan returned every address at once, which is a false positive: with SDA held low everything answers. It was measured like this:'} />
   </p>
   <div class="prose" data-reveal style="overflow-x:auto">
     <table>
@@ -459,7 +477,7 @@ const figs = {
     </table>
   </div>
   <p class="prose" data-reveal>
-    <T es={'Con un pull-up de 4.7 kΩ, SDA a 0.22 V equivale a unos 340 Ω a tierra. Casi no cambia al invertir las puntas del multímetro, así que es una fuga óhmica y no un diodo. El 3V3 sí llega al chip (3.3 V en C5) y los pines de control dan abierto: la fuga está solo en estas cuatro redes. La causa probable es flux o un puente de soldadura bajo el chip. <strong>Cómo terminó:</strong> al desoldar ese chip la fuga desapareció, y en la <a href="#placa2">segunda placa</a>, soldado con aire caliente, el acelerómetro funciona.'} en={'With a 4.7 kΩ pull-up, SDA at 0.22 V equals about 340 Ω to ground. It barely changes when the multimeter probes are swapped, so it is an ohmic leak and not a diode. The 3V3 rail does reach the chip (3.3 V at C5) and the control pins read open: the leak is only on these four nets. The likely cause is flux or a solder bridge under the chip. <strong>How it ended:</strong> once that chip was desoldered the leak was gone, and on the <a href="#placa2">second board</a>, soldered with hot air, the accelerometer works.'} />
+    <T es={'Con un pull-up de 4.7 kΩ, SDA a 0.22 V equivale a unos 340 Ω a tierra. Casi no cambia al invertir las puntas del multímetro, así que es una fuga óhmica y no un diodo. El 3V3 sí llega al chip (3.3 V en C5) y los pines de control dan abierto: la fuga está solo en estas cuatro redes. La causa probable es flux o un puente de soldadura bajo el chip. <strong>Cómo terminó:</strong> al desoldar ese chip la fuga desapareció; se soldó otra vez con aire caliente (<a href="#armado">paso 5</a>) y el acelerómetro funciona.'} en={'With a 4.7 kΩ pull-up, SDA at 0.22 V equals about 340 Ω to ground. It barely changes when the multimeter probes are swapped, so it is an ohmic leak and not a diode. The 3V3 rail does reach the chip (3.3 V at C5) and the control pins read open: the leak is only on these four nets. The likely cause is flux or a solder bridge under the chip. <strong>How it ended:</strong> once that chip was desoldered the leak was gone; it was soldered again with hot air (<a href="#armado">step 5</a>) and the accelerometer works.'} />
   </p>
 
   <h3 class="section-h3" data-reveal><T es="Cómo se encontró la fuga" en="How the leak was found" /></h3>
@@ -478,7 +496,7 @@ const figs = {
     { es: 'Origen', en: 'Source',
       tes: 'Flux o un puente de soldadura bajo el LGA del LIS3DHTR. La fuga de D3 puede ser aparte, cerca de Q1.', ten: 'Flux or a solder bridge under the LIS3DHTR LGA. The D3 leak may be separate, near Q1.' },
     { es: 'Cómo terminó', en: 'How it ended',
-      tes: 'Se desoldó el chip y la fuga desapareció. En la segunda placa se soldó con aire caliente y respondió a la primera prueba.', ten: 'The chip was desoldered and the leak was gone. On the second board it was soldered with hot air and answered on the first test.',
+      tes: 'Se desoldó el chip y la fuga desapareció. Se volvió a soldar con aire caliente y respondió a la primera prueba.', ten: 'The chip was desoldered and the leak was gone. It was soldered again with hot air and answered on the first test.',
       tags: [{ es: 'resuelto', en: 'solved', kind: 'ok' }] },
   ]} />
 
@@ -490,36 +508,32 @@ const figs = {
     <li><T es="Un pin con fuga puede parecer un botón apretado. Con el botón verde a tierra, el firmware ejecutó el renacer y borró la criatura guardada. Ahora el arranque ignora un botón que ya está apretado." en="A leaking pin can look like a pressed button. With the green button held to ground, the firmware ran the rebirth and erased the saved creature. Startup now ignores a button that is already pressed." /></li>
   </ul>
   <p class="prose" data-reveal>
-    <T es={`Todas las mediciones del día, con sus valores, están en el <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">capítulo 12 del repositorio</a>.`} en={`Every measurement of the day, with its values, is in <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">chapter 12 of the repository</a>.`} />
+    <T es={`Las mediciones del diagnóstico, con sus valores, están en el <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">capítulo 12 del repositorio</a>.`} en={`The diagnostic measurements, with their values, are in <a href="${LIVE}capitulos/12-bringup-mediciones.html" target="_blank" rel="noopener">chapter 12 of the repository</a>.`} />
   </p>
 
-  <h2 id="sueno" class="section-h2" data-reveal><T es="Sueño y batería." en="Sleep and battery." /></h2>
-  <p class="prose" data-reveal>
-    <T es={'El 29 de noviembre se le dieron a Kiro <strong>ciclos de sueño con noción del tiempo</strong>: un reloj sobre el temporizador de bajo consumo del RP2350 y un modelo circadiano propio de cada criatura. Como la hora exacta no importa, se priorizó la batería: se usa el modo <strong>DORMANT</strong>, que apaga y despierta de forma confiable.'} en={'On 29 November Kiro was given <strong>sleep cycles with a sense of time</strong>: a clock on the RP2350 low-power timer and a circadian model for each creature. Since exact time does not matter, battery life came first: it uses <strong>DORMANT</strong> mode, which powers off and wakes reliably.'} />
-  </p>
-  <ul class="prose" data-reveal>
-    <li><T es="Azul 3 s, 20 minutos sin tocarlo y la noche (si se sincronizó la hora por serial): apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, 20 minutes untouched and night time (if the clock was synced over serial): DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
-    <li><T es="Todo se controla con el botón azul (el verde queda de reserva). Renacer: 8 pulsaciones rápidas." en="Everything is controlled with the blue button (the green one is kept as a spare). Rebirth: 8 quick presses." /></li>
-    <li><T es="Consumo estimado: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
-  </ul>
-
-  <h2 id="placa2" class="section-h2" data-reveal><T es="Segunda placa, paso a paso." en="Second board, step by step." /></h2>
-  <p class="prose" data-reveal>
-    <T es={'Del 2 al 4 de diciembre se soldó una segunda Kiro v1 desde cero con una regla: <strong>una pieza, limpiar, secar, medir</strong> y solo entonces la siguiente. Cautín a 610 °F, aire caliente para el acelerómetro y un multímetro Hioki. En esta placa el acelerómetro funciona. La técnica general está en <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Teoría de soldadura</a>.'} en={'From 2 to 4 December a second Kiro v1 was soldered from scratch under one rule: <strong>one part, clean, dry, measure</strong>, and only then the next one. Iron at 610 °F, hot air for the accelerometer and a Hioki multimeter. On this board the accelerometer works. The general technique is in <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Soldering theory</a>.'} />
-  </p>
-  {P2.map((p) => (
+  {P2.slice(7).map((p) => ({ ...p, es: p.es.replace(/^\d+\. /, ''), en: p.en.replace(/^\d+\. /, '') })).map((p) => (
     <Fragment>
       <h3 class="section-h3" data-reveal><T es={p.es} en={p.en} /></h3>
       <p class="prose" data-reveal><T es={p.tes} en={p.ten} /></p>
       {p.f.length > 0 && (
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;" data-reveal>
           {p.f.map((f) => (
-            <figure class="shot"><img src={`${KIMG}placa2/${f.img}.webp`} alt={f.es} data-alt-en={f.en} width="1280" height="720" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={f.es} en={f.en} /></figcaption></figure>
+            <figure class="shot"><img src={`${KIMG}armado/${f.img}.webp`} alt={f.es} data-alt-en={f.en} width="1280" height="720" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={f.es} en={f.en} /></figcaption></figure>
           ))}
         </div>
       )}
     </Fragment>
   ))}
+
+  <h2 id="sueno" class="section-h2" data-reveal><T es="Sueño y batería." en="Sleep and battery." /></h2>
+  <p class="prose" data-reveal>
+    <T es={'Kiro tiene <strong>ciclos de sueño con noción del tiempo</strong>: un reloj sobre el temporizador de bajo consumo del RP2350 y un modelo circadiano propio de cada criatura. Como la hora exacta no importa, se priorizó la batería: se usa el modo <strong>DORMANT</strong>, que apaga y despierta de forma confiable.'} en={'Kiro has <strong>sleep cycles with a sense of time</strong>: a clock on the RP2350 low-power timer and a circadian model for each creature. Since exact time does not matter, battery life came first: it uses <strong>DORMANT</strong> mode, which powers off and wakes reliably.'} />
+  </p>
+  <ul class="prose" data-reveal>
+    <li><T es="Azul 3 s, 20 minutos sin tocarlo y la noche (si se sincronizó la hora por serial): apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, 20 minutes untouched and night time (if the clock was synced over serial): DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
+    <li><T es="Todo se controla con el botón azul (el verde queda de reserva). Renacer: 8 pulsaciones rápidas." en="Everything is controlled with the blue button (the green one is kept as a spare). Rebirth: 8 quick presses." /></li>
+    <li><T es="Consumo estimado: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
+  </ul>
 
   <h2 id="replicar" class="section-h2" data-reveal><T es="Cómo armarlo y usarlo." en="How to build and use it." /></h2>
   <p class="prose" data-reveal><T es={'Necesitas la PCB Kiro v1, una XIAO RP2350, una pantalla redonda GC9A01, el acelerómetro LIS3DHTR, Q1 (BSS84), las resistencias y capacitores 0402, conectores, dos botones y una batería LiPo. La técnica está en <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Teoría de soldadura</a>.'} en={'You need the Kiro v1 PCB, a XIAO RP2350, a round GC9A01 display, the LIS3DHTR accelerometer, Q1 (BSS84), the 0402 resistors and capacitors, connectors, two buttons and a LiPo battery. The technique is in <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Soldering theory</a>.'} /></p>
