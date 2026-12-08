@@ -5,6 +5,9 @@ import { MULTISIM_EN } from './multisim-flow'
 import { ALTIUM_EN } from './altium-flow'
 
 export const EN: Record<string, string> = {
+  "Teoría de soldadura": "Soldering theory",
+  "Soldadura electrónica desde cero: cautín, estaño, pasta y esponja; THT, SMD y aire caliente; defectos y cómo comprobar cada unión.": "Electronic soldering from scratch: iron, solder, flux and brass wool; THT, SMD and hot air; defects and how to check every joint.",
+  "Soldadura electrónica desde cero: herramientas, THT, SMD, aire caliente, defectos y cómo comprobar cada unión.": "Electronic soldering from scratch: tools, THT, SMD, hot air, defects and how to check every joint.",
   "Creación de PCBs": "PCB Creation",
   "Proyecto Kiro": "Kiro Project",
   "Kiro: tamagotchi minimalista con PCB circular propia diseñada en Altium (XIAO RP2350, pantalla GC9A01, acelerómetro), con animaciones interactivas y firmware.": "Kiro: a minimalist tamagotchi with its own circular PCB designed in Altium (XIAO RP2350, GC9A01 display, accelerometer), with interactive animations and firmware.",

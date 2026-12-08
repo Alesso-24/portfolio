@@ -1,0 +1,335 @@
+---
+import DocsLayout from '../../../../layouts/DocsLayout.astro'
+import T from '../../../../components/docs/T.astro'
+import { getSubject } from '../../../../data/docs'
+
+const subject = getSubject('produccion-electronica')!
+const S = '/portfolio/images/soldadura/'
+const K = '/portfolio/images/kiro/'
+
+type L = [string, string]
+
+const toc: [string, string, string][] = [
+  ['antes', 'Antes de empezar', 'Before you start'],
+  ['mesa', 'Tu mesa de trabajo', 'Your bench'],
+  ['preparar', 'Preparar el cautín', 'Getting the iron ready'],
+  ['tht', 'Soldadura THT', 'THT soldering'],
+  ['smd', 'Soldadura SMD', 'SMD soldering'],
+  ['aire', 'Aire caliente', 'Hot air'],
+  ['revisar', 'Revisar la soldadura', 'Checking the joint'],
+  ['corregir', 'Corregir y desoldar', 'Fixing and desoldering'],
+  ['asi', 'Así debe verse', 'How it should look'],
+]
+
+/* ───────────── herramientas ───────────── */
+type Tool = { img?: string; product?: boolean; t: L; d: L; credit?: L }
+
+const tools: Tool[] = [
+  { img: 'cautin', t: ['Cautín', 'Soldering iron'], d: ['Calienta una punta metálica para fundir el estaño. El de la foto es un Harden TS-053 de 30 W; también usamos las estaciones de soldadura de la escuela, que permiten ajustar la temperatura.', 'Heats a metal tip to melt solder. The one shown is a 30 W Harden TS-053; we also used the school soldering stations, which let you set the temperature.'] },
+  { img: 'cautin-base', t: ['Base', 'Stand'], d: ['Sostiene el cautín caliente sin quemar la mesa. Siempre regresa ahí.', 'Holds the hot iron without burning the bench. It always goes back there.'] },
+  { img: 'estano-steren', t: ['Estaño', 'Solder wire'], d: ['Alambre de aleación que une el pin con el pad. El nuestro es Steren 60/40 (estaño y plomo) de 1.0 mm y funde cerca de 183 a 190 °C. Para SMD es más cómodo uno de 0.5 a 0.8 mm.', 'An alloy wire that joins lead and pad. Ours is a 1.0 mm Steren 60/40 (tin and lead) that melts around 183 to 190 °C. 0.5 to 0.8 mm is easier for SMD.'] },
+  { img: 'pasta-flux', t: ['Pasta o flux', 'Flux paste'], d: ['Quita el óxido mientras se calienta para que el estaño moje y se extienda. No es estaño ni pegamento. Se usa poca y después se limpia.', 'Removes oxide while heating so solder wets and flows. It is neither solder nor glue. Use a little and clean it afterwards.'] },
+  { img: 'esponja-laton', t: ['Esponja de latón', 'Brass wool'], d: ['Virutas metálicas para limpiar la punta sin enfriarla. La esponja húmeda también sirve, pero baja la temperatura de golpe.', 'Metal shavings that clean the tip without cooling it. A damp sponge also works but drops the temperature sharply.'] },
+  { img: 'pinzas', t: ['Pinzas', 'Tweezers'], d: ['Sostienen las piezas SMD. Las rectas sirven para tomarlas y las curvas para acomodarlas sin tapar la vista.', 'They hold SMD parts. Straight ones pick them up; curved ones place them without blocking the view.'] },
+  { img: 'lupa', t: ['Lupa con luz', 'Magnifier lamp'], d: ['Las piezas SMD miden uno o dos milímetros. Con aro de luz se ven puentes, faltantes y residuos.', 'SMD parts are one or two millimetres long. With a ring light you can see bridges, gaps and residue.'] },
+  { img: 'malla', t: ['Malla para desoldar', 'Desoldering braid'], d: ['Trenza de cobre que absorbe el estaño derretido. La nuestra es Steren de 2 mm.', 'A copper braid that soaks up molten solder. Ours is a 2 mm Steren.'] },
+  { img: 'desoldador', t: ['Desoldador de succión', 'Solder sucker'], d: ['Bomba con resorte que aspira el estaño fundido. Va muy bien en THT.', 'A spring pump that sucks molten solder away. Great for THT.'] },
+  { img: 'estacion-kaisi', t: ['Estación de soldadura', 'Soldering station'], d: ['La de la escuela es una Kaisi 878DD: aire caliente a temperatura controlada y cautín. El aire sirve para chips con pads debajo y para quitar piezas de varios pines.', 'The school one is a Kaisi 878DD: temperature-controlled hot air plus an iron. Hot air is for chips with pads underneath and to remove multi-pin parts.'] },
+  { img: 'multimetro', t: ['Multímetro', 'Multimeter'], d: ['Comprueba cada unión con resistencia, continuidad y diodo, siempre con la placa sin alimentar. El de la foto es un XL830L; las mediciones de Kiro se hicieron con un Hioki.', 'Checks every joint with resistance, continuity and diode, always with the board unpowered. The one shown is an XL830L; Kiro was measured with a Hioki.'] },
+  { img: 'alcohol', product: true, t: ['Alcohol isopropílico', 'Isopropyl alcohol'], d: ['Quita el flux después de soldar, con un cepillo. Mientras más puro, seca mejor. Deja secar antes de energizar la placa.', 'Removes flux after soldering, with a brush. The purer it is, the better it dries. Let it dry before powering the board.'], credit: ['Imagen de referencia.', 'Reference image.'] },
+]
+
+/* ───────────── dibujos guía (vista de lado) ───────────── */
+const svg = (body: string) => `<svg viewBox="0 0 160 110" aria-hidden="true">${body}</svg>`
+const board = '<rect x="6" y="80" width="148" height="12" rx="2" fill="#2f6f4f"/>'
+const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+  const a = Math.atan2(y2 - y1, x2 - x1)
+  const p = (d: number) => `${(x2 - 7 * Math.cos(a + d)).toFixed(1)},${(y2 - 7 * Math.sin(a + d)).toFixed(1)}`
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c0452b" stroke-width="2.2"/><polygon points="${x2},${y2} ${p(0.45)} ${p(-0.45)}" fill="#c0452b"/>`
+}
+// cautín: la punta termina en (x, y); side -1 entra por la izquierda, 1 por la derecha
+const iron = (x: number, y: number, side: -1 | 1) =>
+  `<g transform="translate(${x} ${y}) scale(${side} 1) rotate(-38)"><polygon points="0,0 16,-4 16,4" fill="#6d727a"/><rect x="16" y="-4" width="20" height="8" fill="#8f949c"/><rect x="36" y="-7" width="30" height="14" rx="4" fill="#e8842c"/></g>`
+// hilo de estaño que llega a (x, y)
+const wire = (x: number, y: number, side: -1 | 1) =>
+  `<path d="M${x} ${y} L${x + 20 * side} ${y - 20} Q${x + 34 * side} ${y - 34} ${x + 52 * side} ${y - 30}" fill="none" stroke="#9aa0a8" stroke-width="3" stroke-linecap="round"/>`
+
+// THT: placa volteada, la pieza queda abajo y la patita sale hacia arriba
+const thtBase = board + '<rect x="56" y="76" width="48" height="4" fill="#c9853b"/><rect x="62" y="94" width="36" height="13" rx="4" fill="#3b4a63"/>'
+const lead = '<rect x="77" y="26" width="6" height="70" fill="#7d828a"/>'
+const cone = '<path d="M57 77 Q75 70 77 48 L83 48 Q85 70 103 77 Z" fill="#c3c8cf" stroke="#6b7078"/>'
+const halfCone = '<path d="M68 77 Q77 74 77 64 L83 64 Q83 74 92 77 Z" fill="#c3c8cf" stroke="#6b7078"/>'
+
+// SMD: dos pads y una resistencia o capacitor
+const pads = board + '<rect x="42" y="75" width="26" height="5" fill="#c9853b"/><rect x="92" y="75" width="26" height="5" fill="#c9853b"/>'
+const blobL = '<path d="M44 75 Q55 62 66 75 Z" fill="#c3c8cf" stroke="#6b7078"/>'
+const chip = '<rect x="54" y="63" width="52" height="12" rx="1.5" fill="#d08a45"/><rect x="54" y="63" width="11" height="12" fill="#b9bec6"/><rect x="95" y="63" width="11" height="12" fill="#b9bec6"/>'
+const filletL = '<path d="M43 75 Q53 72 54 63 L57 75 Z" fill="#c3c8cf" stroke="#6b7078"/>'
+const filletR = '<path d="M117 75 Q107 72 106 63 L103 75 Z" fill="#c3c8cf" stroke="#6b7078"/>'
+const tweezers = '<path d="M72 8 L76 62 M92 8 L84 62" stroke="#2b2b2e" stroke-width="3.5" stroke-linecap="round" fill="none"/>'
+
+type Step = { t: L; d: L; draw?: string; img?: string }
+
+const tht: Step[] = [
+  { t: ['Coloca la pieza', 'Place the part'], d: ['Mete la patita por el agujero y voltea la placa. Sujeta la pieza con cinta o doblando un poco la patita.', 'Push the lead through the hole and flip the board. Hold the part with tape or bend the lead slightly.'], draw: svg(thtBase + lead + arrow(104, 46, 104, 20)) },
+  { t: ['Limpia la punta', 'Clean the tip'], d: ['Pásala por la esponja de latón y ponle una gota de estaño: así transmite mejor el calor.', 'Run it through the brass wool and add a touch of solder: it transfers heat better.'], img: S + 'punta-en-esponja.webp' },
+  { t: ['Calienta pad y patita a la vez', 'Heat pad and lead together'], d: ['La punta toca las dos cosas, 1 a 2 segundos. Todavía no pongas estaño.', 'The tip touches both for 1 to 2 seconds. No solder yet.'], draw: svg(thtBase + lead + iron(77, 75, -1)) },
+  { t: ['Acerca el estaño a la unión', 'Feed solder into the joint'], d: ['Por el lado contrario al cautín. Al pad y a la patita, no a la punta.', 'From the side opposite the iron. Into pad and lead, not onto the tip.'], draw: svg(thtBase + lead + halfCone + iron(75, 74, -1) + wire(86, 70, 1)) },
+  { t: ['Retira estaño y luego cautín', 'Remove solder, then iron'], d: ['Cuando el cono cubra el pad: primero fuera el estaño, después el cautín hacia arriba.', 'Once the cone covers the pad: solder away first, then lift the iron.'], draw: svg(thtBase + lead + cone + arrow(104, 50, 134, 24) + arrow(56, 50, 28, 24) + '<text x="134" y="18" font-size="13" fill="#c0452b">1</text><text x="20" y="18" font-size="13" fill="#c0452b">2</text>') },
+  { t: ['Deja enfriar y corta', 'Let it cool and trim'], d: ['Sin moverla 2 a 3 segundos. Corta la patita justo arriba del cono, con lentes puestos.', 'Do not move it for 2 to 3 seconds. Trim just above the cone, wearing glasses.'], draw: svg(thtBase + lead + cone + '<line x1="58" y1="44" x2="104" y2="44" stroke="#c0452b" stroke-width="2.2" stroke-dasharray="5 4"/><text x="108" y="48" font-size="15" fill="#c0452b">✂</text>') },
+]
+
+const smd: Step[] = [
+  { t: ['Estaña un solo pad', 'Tin one pad only'], d: ['Pon un poco de flux y deja una gota pequeña en uno de los dos pads.', 'Add a little flux and leave a small bead on one of the two pads.'], draw: svg(pads + blobL + iron(54, 70, -1) + wire(62, 68, 1)) },
+  { t: ['Acerca la pieza y ancla', 'Bring the part in and tack it'], d: ['Con las pinzas, recalienta ese pad y desliza la pieza dentro del estaño. Retira el cautín sin soltar las pinzas.', 'With tweezers, reheat that pad and slide the part into the solder. Remove the iron while still holding the tweezers.'], draw: svg(pads + chip + filletL + tweezers + iron(48, 71, -1)) },
+  { t: ['Revisa que esté derecha', 'Check it is straight'], d: ['Centrada y plana contra la placa. Si no, recalienta el pad y acomoda.', 'Centred and flat on the board. If not, reheat the pad and adjust.'], draw: svg('<g transform="translate(8 28)"><rect x="2" y="14" width="16" height="22" fill="#c9853b"/><rect x="46" y="14" width="16" height="22" fill="#c9853b"/><rect x="10" y="17" width="44" height="16" fill="#d08a45"/><text x="24" y="58" font-size="20" fill="#2f7d4f">✓</text></g><g transform="translate(88 28)"><rect x="2" y="14" width="16" height="22" fill="#c9853b"/><rect x="46" y="14" width="16" height="22" fill="#c9853b"/><rect x="10" y="17" width="44" height="16" fill="#d08a45" transform="rotate(19 32 25)"/><text x="24" y="58" font-size="20" fill="#c0452b">✗</text></g>') },
+  { t: ['Suelda el otro pad', 'Solder the other pad'], d: ['Punta tocando pad y pieza; estaño a la unión.', 'Tip touching pad and part; solder into the joint.'], draw: svg(pads + chip + filletL + iron(110, 72, 1) + wire(105, 66, -1)) },
+  { t: ['Retoca el primero', 'Touch up the first one'], d: ['Con un poco de flux, para que quede tan liso como el segundo.', 'With a little flux, so it looks as smooth as the second.'], draw: svg(pads + chip + filletL + filletR + iron(48, 71, -1)) },
+  { t: ['Ojo con la orientación', 'Mind the orientation'], d: ['Transistores, diodos y chips solo van en un sentido: compáralo con la serigrafía antes de soldar.', 'Transistors, diodes and chips only go one way: compare with the silkscreen before soldering.'], draw: svg(board + '<rect x="46" y="75" width="16" height="5" fill="#c9853b"/><rect x="98" y="75" width="16" height="5" fill="#c9853b"/><rect x="58" y="54" width="44" height="21" rx="2" fill="#22242a"/><path d="M58 68 H52 V77 M102 68 H108 V77" stroke="#b9bec6" stroke-width="4" fill="none"/><circle cx="65" cy="61" r="3" fill="#fff"/><text x="34" y="40" font-size="12" fill="#c0452b">pin 1</text>' + arrow(52, 44, 62, 56)) },
+]
+
+const air: Step[] = [
+  { t: ['Preestaña los pads', 'Pre-tin the pads'], d: ['Una capa delgada y pareja, con poco flux.', 'A thin, even layer with a little flux.'], draw: svg(board + [30, 52, 74, 96, 118].map((x) => `<rect x="${x}" y="76" width="13" height="4" fill="#c9853b"/><path d="M${x} 76 Q${x + 6.5} 70 ${x + 13} 76 Z" fill="#c3c8cf" stroke="#6b7078"/>`).join('')) },
+  { t: ['Protege lo demás', 'Shield the rest'], d: ['Papel aluminio dejando libre solo la zona del chip.', 'Aluminium foil leaving only the chip area exposed.'], img: S + 'escudo-aluminio.webp' },
+  { t: ['Coloca el chip', 'Place the chip'], d: ['La marca del pin 1 en su lugar. Con pinzas, sin apretar.', 'Pin 1 mark where it belongs. With tweezers, without pressing.'], img: K + 'placa2/imu.webp' },
+  { t: ['Calienta sin tocar', 'Heat without touching'], d: ['En círculos y con aire suave. Nosotros usamos unos 300 °C.', 'In circles with gentle airflow. We used about 300 °C.'], img: S + 'aire-con-aluminio.webp' },
+  { t: ['Deja enfriar', 'Let it cool'], d: ['Cuando el estaño funde el chip se acomoda solo. Retira el aire y no lo muevas.', 'When the solder melts the chip settles by itself. Take the air away and do not move it.'], img: K + 'placa2/imu-c3-c5.webp' },
+]
+
+const fixBraid: Step[] = [
+  { t: ['Flux y malla encima', 'Flux and braid on top'], d: ['Pon flux en la unión y apoya la punta de la malla.', 'Flux the joint and rest the end of the braid on it.'], draw: svg(thtBase + lead + cone + '<path d="M62 66 L96 70 L146 46" fill="none" stroke="#c9853b" stroke-width="7" stroke-dasharray="4 1.5"/>') },
+  { t: ['Cautín sobre la malla', 'Iron on the braid'], d: ['El estaño sube por la trenza. Retira malla y cautín juntos para no arrancar el pad.', 'Solder wicks up the braid. Lift braid and iron together so the pad is not torn off.'], draw: svg(thtBase + lead + halfCone + '<path d="M60 70 L100 66 L146 40" fill="none" stroke="#c9853b" stroke-width="7" stroke-dasharray="4 1.5"/>' + iron(90, 62, 1)) },
+]
+const fixPump: Step[] = [
+  { t: ['Arma el desoldador', 'Cock the sucker'], d: ['Empuja el émbolo (verde en el nuestro) hasta que haga clic.', 'Push the plunger (green on ours) until it clicks.'], draw: svg(board + '<g transform="translate(30 62) rotate(-24)"><polygon points="0,0 14,-5 14,5" fill="#f4f4f4" stroke="#999"/><rect x="14" y="-9" width="62" height="18" rx="3" fill="#22242a"/><rect x="76" y="-5" width="20" height="10" rx="2" fill="#27a853"/></g>' + arrow(152, 12, 130, 22)) },
+  { t: ['Funde y dispara', 'Melt and fire'], d: ['Derrite la unión, acerca la boquilla y presiona el botón. Agregar estaño nuevo ayuda a que salga el viejo.', 'Melt the joint, bring the nozzle close and press the button. Adding fresh solder helps the old one come out.'], draw: svg(thtBase + lead + cone + iron(72, 73, -1) + '<g transform="translate(90 68) rotate(-40)"><polygon points="0,0 14,-5 14,5" fill="#f4f4f4" stroke="#999"/><rect x="14" y="-9" width="52" height="18" rx="3" fill="#2f9fc4"/></g>' + arrow(88, 62, 108, 44)) },
+]
+
+const guides: { id: string; h: L; intro: L; steps: Step[] }[] = [
+  { id: 'tht', h: ['Soldadura THT.', 'THT soldering.'], intro: ['Para headers, conectores, botones y resistencias con patas. En los dibujos la placa está volteada.', 'For headers, connectors, buttons and leaded resistors. In the drawings the board is upside down.'], steps: tht },
+  { id: 'smd', h: ['Soldadura SMD.', 'SMD soldering.'], intro: ['Para resistencias y capacitores 0402, transistores y módulos como la XIAO.', 'For 0402 resistors and capacitors, transistors and modules such as the XIAO.'], steps: smd },
+  { id: 'aire', h: ['Aire caliente.', 'Hot air.'], intro: ['Para chips como el acelerómetro de Kiro, que tiene los pads debajo.', "For chips like Kiro's accelerometer, with pads underneath."], steps: air },
+]
+
+/* ───────────── revisar ───────────── */
+const profiles: { ok: boolean; t: L; d: L; path: string }[] = [
+  { ok: true, t: ['Correcta', 'Good'], d: ['Cono de lados cóncavos que moja pad y patita.', 'Concave cone that wets pad and lead.'], path: 'M30 78 Q55 72 57 40 L63 40 Q65 72 90 78 Z' },
+  { ok: false, t: ['Exceso', 'Too much'], d: ['Bola grande: puede esconder una mala unión o hacer puente.', 'Big ball: may hide a bad joint or bridge.'], path: 'M30 78 Q14 34 60 30 Q106 34 90 78 Z' },
+  { ok: false, t: ['Poco estaño', 'Too little'], d: ['No cubre el pad ni rodea la patita.', 'Does not cover the pad or surround the lead.'], path: 'M48 78 Q57 76 57 66 L63 66 Q63 76 72 78 Z' },
+  { ok: false, t: ['Fría o sin mojar', 'Cold or not wetted'], d: ['Bola opaca apoyada encima, con un hueco abajo.', 'Dull ball sitting on top, with a gap underneath.'], path: 'M44 70 Q28 46 55 44 L66 44 Q92 48 76 70 Q60 62 44 70 Z' },
+]
+const defects: [L, L, L][] = [
+  [['Opaca y rugosa', 'Dull and grainy'], ['Poco calor o se movió al enfriar', 'Too little heat or moved while cooling'], ['Flux y recalentar sin mover', 'Flux and reheat without moving']],
+  [['Puente entre pines', 'Bridge between pins'], ['Demasiado estaño', 'Too much solder'], ['Flux y malla', 'Flux and braid']],
+  [['Estaño en bolita que no se pega', 'Solder balls up and will not stick'], ['Pad sucio u oxidado, o solo se calentó el estaño', 'Dirty or oxidised pad, or only the solder was heated'], ['Limpiar, flux y calentar pad y pin', 'Clean, flux and heat pad and lead']],
+  [['Pieza levantada de un lado', 'Part standing on one end'], ['Un pad fundió antes que el otro', 'One pad melted before the other'], ['Recalentar y bajarla con pinzas', 'Reheat and push it down with tweezers']],
+  [['Pad desprendido', 'Lifted pad'], ['Demasiado calor o tiempo, o se jaló la pieza', 'Too much heat or time, or the part was pulled'], ['Puentear con un cable a la pista', 'Jumper wire to the trace']],
+  [['Mediciones que cambian solas', 'Readings that drift'], ['Flux o alcohol atrapado', 'Trapped flux or alcohol'], ['Limpiar, absorber, secar y medir otra vez', 'Clean, blot, dry and measure again']],
+]
+
+/* ───────────── así debe verse ───────────── */
+const best: { h: L; items: { img: string; t: L; d: L }[] }[] = [
+  { h: ['THT', 'THT'], items: [
+    { img: 'asi-tht-header', t: ['Header de pines', 'Pin header'], d: ['Todas iguales, brillantes y cubriendo el anillo.', 'All alike, shiny and covering the ring.'] },
+    { img: 'asi-tht-reverso', t: ['Pad redondo y cuadrado', 'Round and square pads'], d: ['El estaño llena el pad sin salirse; la punta de la patita se ve al centro.', 'Solder fills the pad without spilling; the lead tip shows in the middle.'] },
+    { img: 'asi-tht-pines', t: ['Pines de conector', 'Connector pins'], d: ['Superficie lisa, sin puentes con las vías de al lado.', 'Smooth surface, no bridges to the vias nearby.'] },
+  ] },
+  { h: ['SMD', 'SMD'], items: [
+    { img: 'asi-smd-fila', t: ['C2, C4 y R5', 'C2, C4 and R5'], d: ['Piezas derechas, con estaño en los dos extremos.', 'Parts straight, with solder on both ends.'] },
+    { img: 'asi-smd-c1', t: ['Capacitor C1', 'Capacitor C1'], d: ['Estaño que sube por el costado de la pieza.', 'Solder climbing the side of the part.'] },
+    { img: 'asi-smd-r3', t: ['Resistencia R3', 'Resistor R3'], d: ['Centrada entre sus dos pads.', 'Centred between its two pads.'] },
+    { img: 'asi-smd-q1', t: ['Transistor Q1', 'Transistor Q1'], d: ['Las tres patas apoyadas y separadas entre sí.', 'All three leads seated and clear of each other.'] },
+    { img: 'asi-xiao', t: ['Pines de la XIAO', 'XIAO pads'], d: ['Cada media luna rellena, sin unirse con la vecina.', 'Each half-hole filled, not joined to its neighbour.'] },
+  ] },
+]
+---
+
+<DocsLayout
+  title="Teoría de soldadura"
+  description="Soldadura electrónica desde cero: herramientas, THT, SMD, aire caliente, defectos y cómo comprobar cada unión."
+  badge="Producción Electrónica"
+  breadcrumbs={[
+    { label: 'Documentación', href: '/portfolio/docs' },
+    { label: subject.name, href: `/portfolio/docs/${subject.slug}` },
+    { label: 'Documentación de la materia', href: `/portfolio/docs/${subject.slug}/practicas` },
+  ]}
+  wide
+>
+  <div class="callout" data-reveal>
+    <strong><T es="Contenido" en="Contents" /></strong>
+    <ol class="sold-toc">
+      {toc.map(([id, es, en]) => <li><a href={`#${id}`}><T es={es} en={en} /></a></li>)}
+    </ol>
+  </div>
+
+  <h2 id="antes" class="section-h2" data-reveal><T es="Antes de empezar." en="Before you start." /></h2>
+  <p class="prose" data-reveal><T es={'Soldar es unir dos metales con un tercero que funde a menor temperatura (el estaño). Se calienta la unión, y la unión derrite el estaño. Hay componentes <strong>THT</strong>, cuyas patitas atraviesan la placa, y <strong>SMD</strong>, que se sueldan encima.'} en={'Soldering joins two metals with a third one that melts at a lower temperature (solder). Heat the joint, and let the joint melt the solder. <strong>THT</strong> parts have leads that go through the board; <strong>SMD</strong> parts are soldered on top.'} /></p>
+  <ul class="sold-safety" data-reveal>
+    <li><T es="La punta pasa de 300 °C: tómala solo por el mango y regrésala siempre a la base." en="The tip is above 300 °C: hold the handle only and always return it to the stand." /></li>
+    <li><T es="Ventila el lugar y no respires el humo del flux." en="Ventilate and do not breathe the flux fumes." /></li>
+    <li><T es="El estaño 60/40 tiene plomo: no comas mientras sueldas y lávate las manos." en="60/40 solder contains lead: do not eat while soldering and wash your hands." /></li>
+    <li><T es="Lentes al cortar patitas y al desoldar. Placa sin USB ni batería." en="Glasses when trimming and desoldering. No USB or battery on the board." /></li>
+    <li><T es="El alcohol isopropílico es inflamable: lejos del cautín y del aire caliente. No uses aire caliente cerca de la batería ni de la pantalla." en="Isopropyl alcohol is flammable: keep it away from the iron and hot air. Do not use hot air near the battery or display." /></li>
+  </ul>
+
+  <h2 id="mesa" class="section-h2" data-reveal><T es="Tu mesa de trabajo." en="Your bench." /></h2>
+  <div class="sold-tools" data-reveal>
+    {tools.map((t) => (
+      <article class="sold-card">
+        {t.img && <img class:list={[{ 'is-product': t.product }]} src={`${S}${t.img}.webp`} alt={t.t[0]} data-alt-en={t.t[1]} loading="lazy" decoding="async" />}
+        <h3><T es={t.t[0]} en={t.t[1]} /></h3>
+        <p><T es={t.d[0]} en={t.d[1]} /></p>
+        {t.credit && <small><T es={t.credit[0]} en={t.credit[1]} /></small>}
+      </article>
+    ))}
+  </div>
+  <p class="prose" data-reveal><T es="También un cepillo y un tapete de silicón que aguante el calor." en="Also a brush and a heat-resistant silicone mat." /></p>
+
+  <h2 id="preparar" class="section-h2" data-reveal><T es="Preparar el cautín." en="Getting the iron ready." /></h2>
+  <p class="prose" data-reveal><T es={'Enciéndelo, espera a que llegue a temperatura, límpialo en la esponja de latón y ponle un poco de estaño: la punta debe verse plateada. Al terminar, <strong>déjala con estaño encima</strong> antes de apagar. Nunca se lija.'} en={'Switch it on, wait until it reaches temperature, clean it in the brass wool and add a little solder: the tip should look silver. When you finish, <strong>leave solder on it</strong> before switching off. Never sand it.'} /></p>
+  <div class="sold-pair" data-reveal>
+    <figure><video autoplay loop muted playsinline preload="metadata" poster={`${S}limpiar-punta-poster.webp`} src={`${S}limpiar-punta.mp4`} aria-label="Limpiando la punta del cautín"></video><figcaption><T es="Cómo limpiar la punta." en="How to clean the tip." /></figcaption></figure>
+    <div class="sold-temps">
+      <h3><T es="Temperaturas de partida" en="Starting temperatures" /></h3>
+      <table>
+        <tbody>
+          <tr><td><T es="Cautín, estaño 60/40" en="Iron, 60/40 solder" /></td><td>300 – 350 °C</td></tr>
+          <tr><td><T es="Cautín, estaño sin plomo" en="Iron, lead-free" /></td><td>350 – 380 °C</td></tr>
+          <tr><td><T es="Kiro, estación de la escuela" en="Kiro, school station" /></td><td>610 °F ≈ 320 °C</td></tr>
+          <tr><td><T es="Aire caliente en Kiro" en="Hot air on Kiro" /></td><td>≈ 300 °C</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {guides.map((g) => (
+    <Fragment>
+      <h2 id={g.id} class="section-h2" data-reveal><T es={g.h[0]} en={g.h[1]} /></h2>
+      <p class="prose" data-reveal><T es={g.intro[0]} en={g.intro[1]} /></p>
+      <ol class="sold-steps" data-reveal>
+        {g.steps.map((s, i) => (
+          <li>
+            <div class="sold-visual">
+              {s.img ? <img src={s.img} alt={s.t[0]} data-alt-en={s.t[1]} loading="lazy" decoding="async" /> : <Fragment set:html={s.draw} />}
+              <span class="sold-num">{i + 1}</span>
+            </div>
+            <h3><T es={s.t[0]} en={s.t[1]} /></h3>
+            <p><T es={s.d[0]} en={s.d[1]} /></p>
+          </li>
+        ))}
+      </ol>
+      {g.id === 'smd' && (
+        <figure class="sold-gif" data-reveal><video autoplay loop muted playsinline preload="metadata" poster={`${S}soldando-poster.webp`} src={`${S}soldando.mp4`} aria-label="Soldando Kiro bajo la lupa"></video><figcaption><T es="Ejemplo: soldando Kiro bajo la lupa." en="Example: soldering Kiro under the magnifier." /></figcaption></figure>
+      )}
+    </Fragment>
+  ))}
+
+  <h2 id="revisar" class="section-h2" data-reveal><T es="Revisar la soldadura." en="Checking the joint." /></h2>
+  <p class="prose" data-reveal><T es="Primero con la vista, comparando con estos perfiles:" en="First by eye, comparing with these profiles:" /></p>
+  <div class="sold-profiles" data-reveal>
+    {profiles.map((p) => (
+      <figure class:list={['sold-profile', p.ok ? 'is-ok' : 'is-bad']}>
+        <svg viewBox="0 0 120 100" role="img" aria-label={p.t[0]}>
+          <rect x="4" y="82" width="112" height="14" fill="#2f6f4f" />
+          <rect x="26" y="78" width="68" height="4" fill="#c9853b" />
+          <path d={p.path} fill="#b9bec6" stroke="#6b7078" stroke-width="1.5" />
+          <rect x="57" y="12" width="6" height="70" fill="#8a8f97" />
+        </svg>
+        <figcaption><strong><T es={p.t[0]} en={p.t[1]} /></strong><span><T es={p.d[0]} en={p.d[1]} /></span></figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="prose" data-reveal><T es={'Después con el multímetro: suelda una pieza, limpia, seca y mide antes de seguir. Revisa que no haya corto entre 3V3 y tierra y que cada resistencia marque su valor. El pitido de continuidad solo suena con pocos ohms: para buscar fugas hay que medir resistencia. Los valores reales están en <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#placa2">la segunda placa de Kiro</a>.'} en={'Then with the multimeter: solder one part, clean, dry and measure before moving on. Check there is no short between 3V3 and ground and that each resistor reads its value. The continuity beeper only sounds at a few ohms: to find leaks measure resistance. Real values are in <a href="/portfolio/docs/produccion-electronica/practicas/proyecto-kiro/#placa2">Kiro\'s second board</a>.'} /></p>
+
+  <h2 id="corregir" class="section-h2" data-reveal><T es="Corregir y desoldar." en="Fixing and desoldering." /></h2>
+  <div class="sold-scroll" data-reveal>
+    <table class="sold-table">
+      <thead><tr><th><T es="Lo que ves" en="What you see" /></th><th><T es="Causa probable" en="Likely cause" /></th><th><T es="Cómo se arregla" en="How to fix it" /></th></tr></thead>
+      <tbody>{defects.map((d) => <tr>{d.map(([es, en]) => <td><T es={es} en={en} /></td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  {[{ h: ['Con malla', 'With braid'], steps: fixBraid }, { h: ['Con desoldador de succión', 'With a solder sucker'], steps: fixPump }].map((x) => (
+    <Fragment>
+      <h3 class="sold-sub" data-reveal><T es={x.h[0]} en={x.h[1]} /></h3>
+      <ol class="sold-steps is-two" data-reveal>
+        {x.steps.map((s, i) => (
+          <li>
+            <div class="sold-visual">
+              {s.img ? <img src={s.img} alt={s.t[0]} data-alt-en={s.t[1]} loading="lazy" decoding="async" /> : <Fragment set:html={s.draw} />}
+              <span class="sold-num">{i + 1}</span>
+            </div>
+            <h3><T es={s.t[0]} en={s.t[1]} /></h3>
+            <p><T es={s.d[0]} en={s.d[1]} /></p>
+          </li>
+        ))}
+      </ol>
+    </Fragment>
+  ))}
+  <p class="prose" data-reveal><T es="Chips y piezas de muchos pines: aire caliente y levantar con pinzas, sin forzar." en="Chips and many-pin parts: hot air, then lift with tweezers without force." /></p>
+
+  <h2 id="asi" class="section-h2" data-reveal><T es="Así debe verse." en="How it should look." /></h2>
+  <p class="prose" data-reveal><T es="Uniones de nuestras placas Kiro." en="Joints from our Kiro boards." /></p>
+  {best.map((g) => (
+    <Fragment>
+      <h3 class="sold-sub" data-reveal><T es={g.h[0]} en={g.h[1]} /></h3>
+      <div class="sold-best" data-reveal>
+        {g.items.map((x) => (
+          <figure>
+            <img src={`${S}${x.img}.webp`} alt={x.t[0]} data-alt-en={x.t[1]} width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><strong><T es={x.t[0]} en={x.t[1]} /></strong><span><T es={x.d[0]} en={x.d[1]} /></span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </Fragment>
+  ))}
+  <figure class="sold-board" data-reveal>
+    <img src={`${K}kiro-placa-frente.webp`} alt="La placa Kiro v1 ensamblada" data-alt-en="The assembled Kiro v1 board" loading="lazy" decoding="async" />
+    <figcaption><T es="La placa completa ya ensamblada." en="The whole board, assembled." /></figcaption>
+  </figure>
+</DocsLayout>
+
+<style is:global>
+  .docs-body .sold-toc { columns: 2 220px; margin: 8px 0 0; padding-left: 20px; list-style: decimal; }
+  .docs-body .sold-safety { list-style: disc; padding-left: 22px; line-height: 1.8; max-width: 70ch; }
+  .docs-body .sold-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .docs-body .sold-card, .docs-body .sold-steps > li { border: 1px solid rgba(33, 31, 26, 0.12); border-radius: 14px; overflow: hidden; padding: 0 0 16px; background: rgba(255, 255, 255, 0.35); }
+  .docs-body .sold-card > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0; }
+  .docs-body img.is-product { object-fit: contain !important; background: #fff; padding: 10px; box-sizing: border-box; }
+  .docs-body .sold-card h3, .docs-body .sold-steps h3 { font-size: 16px; margin: 14px 16px 6px; line-height: 1.3; }
+  .docs-body .sold-card p, .docs-body .sold-steps p { font-size: 14px; line-height: 1.55; margin: 0 16px; }
+  .docs-body .sold-card small { display: block; margin: 10px 16px 0; font-size: 11.5px; opacity: 0.6; }
+  .docs-body .sold-steps { list-style: none; padding: 0; margin: 18px 0 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .docs-body .sold-steps.is-two { grid-template-columns: repeat(auto-fit, minmax(260px, 360px)); }
+  .docs-body .sold-visual { position: relative; aspect-ratio: 4 / 3; background: #fbf8f2; display: flex; align-items: center; justify-content: center; }
+  .docs-body .sold-visual img, .docs-body .sold-visual svg { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+  .docs-body .sold-num { position: absolute; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: #2540c0; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .docs-body .sold-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: center; margin: 18px 0 32px; }
+  .docs-body .sold-pair figure, .docs-body .sold-gif, .docs-body .sold-board { margin: 0; }
+  .docs-body .sold-pair video, .docs-body .sold-gif video, .docs-body .sold-board img { display: block; width: 100%; border-radius: 14px; }
+  .docs-body .sold-gif { max-width: 620px; margin: 0 auto 40px; }
+  .docs-body .sold-board { max-width: 760px; margin: 28px auto; }
+  .docs-body .sold-pair figcaption, .docs-body .sold-gif figcaption, .docs-body .sold-board figcaption { font-size: 12.5px; opacity: 0.65; text-align: center; margin-top: 8px; }
+  .docs-body .sold-temps h3, .docs-body .sold-sub { font-size: 18px; margin: 24px 0 12px; }
+  .docs-body .sold-temps table, .docs-body .sold-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .docs-body .sold-temps td, .docs-body .sold-table td, .docs-body .sold-table th { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(33, 31, 26, 0.12); vertical-align: top; }
+  .docs-body .sold-scroll { overflow-x: auto; margin-bottom: 12px; }
+  .docs-body .sold-profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0 28px; }
+  .docs-body .sold-profile { margin: 0; padding: 12px; border-radius: 14px; border: 2px solid; }
+  .docs-body .sold-profile.is-ok { border-color: #2f7d4f; }
+  .docs-body .sold-profile.is-bad { border-color: rgba(190, 70, 40, 0.45); }
+  .docs-body .sold-profile svg { display: block; width: 100%; }
+  .docs-body .sold-profile figcaption { font-size: 13px; margin-top: 8px; }
+  .docs-body .sold-profile figcaption strong { display: block; font-size: 14px; }
+  .docs-body .sold-best { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 28px; }
+  .docs-body .sold-best figure { margin: 0; }
+  .docs-body .sold-best img { display: block; width: 100%; height: auto; border-radius: 14px; border: 3px solid #2f7d4f; box-sizing: border-box; }
+  .docs-body .sold-best figcaption { font-size: 13px; margin-top: 8px; }
+  .docs-body .sold-best figcaption strong { display: block; font-size: 14px; }
+  @media (max-width:600px) { .docs-body .sold-tools { grid-template-columns:1fr 1fr; gap:10px; } .docs-body .sold-card p { font-size:12.5px; margin:0 10px; } .docs-body .sold-card h3 { font-size:14px; margin:10px 10px 4px; } }
+  .docs-body .sold-steps, .docs-body .sold-best { display:flex; flex-wrap:wrap; justify-content:center; }
+  .docs-body .sold-steps > li { width:calc((100% - 36px) / 3); }
+  .docs-body .sold-best figure { width:calc((100% - 36px) / 3); }
+  .docs-body .sold-steps.is-two > li { width:min(360px, 100%); }
+  @media (max-width:900px) { .docs-body .sold-steps > li, .docs-body .sold-best figure { width:calc((100% - 18px) / 2); } }
+  @media (max-width:600px) { .docs-body .sold-steps > li, .docs-body .sold-best figure { width:100%; } }
+</style>
