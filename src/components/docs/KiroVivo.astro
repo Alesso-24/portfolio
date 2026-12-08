@@ -1,0 +1,52 @@
+---
+// Presentación de Kiro (antes en /project/kiro): ojos en vivo, qué es y cifras.
+import KiroEyes from '../ui/KiroEyes.astro'
+import T from './T.astro'
+
+const cards = [
+  { es: 'Cada Kiro es único', en: 'Every Kiro is unique', tes: 'Al nacer sortea una semilla que decide colores, forma de los ojos, pupila y personalidad. Se guarda en la memoria: al apagarlo sigue siendo la misma criatura.', ten: 'At birth it rolls a seed that decides colors, eye shape, pupil and personality. It is stored in memory: after power-off it is still the same creature.' },
+  { es: 'Siente tu movimiento', en: 'It feels your motion', tes: 'Un acelerómetro de 3 ejes detecta cuando lo tomas, lo agitas, lo golpeas o lo dejas, y los ojos reaccionan.', ten: 'A 3-axis accelerometer detects when it is picked up, shaken, tapped or put down, and the eyes react.' },
+  { es: 'Su propia placa', en: 'Its own circuit board', tes: 'Una PCB circular diseñada desde cero en Altium y fabricada en JLCPCB: pantalla, sensor, batería y botones.', ten: 'A circular PCB designed from scratch in Altium and made by JLCPCB: display, sensor, battery and buttons.' },
+]
+const stats = [
+  { num: '23', es: 'expresiones', en: 'expressions' },
+  { num: '50–60', es: 'cuadros por segundo', en: 'frames per second' },
+  { num: '40 mm', es: 'de diámetro la placa', en: 'board diameter' },
+  { num: '46/46', es: 'conexiones ruteadas', en: 'connections routed' },
+]
+---
+
+<div class="kv-stage ke-dark" data-reveal>
+  <div class="kv-tag"><span></span><T es="En vivo en tu navegador · no es un video" en="Live in your browser · not a video" /></div>
+  <KiroEyes controls side size={420} />
+  <p class="kv-hint"><T es="Mueve el mouse y Kiro te sigue. Elige una expresión o déjalo en automático." en="Move your mouse and Kiro follows you. Pick an expression or let it wander." /></p>
+</div>
+
+<div class="kv-stats" data-reveal>
+  {stats.map((s) => <div><b>{s.num}</b><span><T es={s.es} en={s.en} /></span></div>)}
+</div>
+
+<div class="kv-cards" data-reveal>
+  {cards.map((c) => (
+    <div class="kv-card">
+      <h3><T es={c.es} en={c.en} /></h3>
+      <p><T es={c.tes} en={c.ten} /></p>
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  .kv-stage { background: radial-gradient(120% 90% at 50% 0%, #1b1b22 0%, #0b0b0d 70%); border-radius: 22px; padding: clamp(24px, 4vw, 44px) clamp(14px, 3vw, 32px); margin: clamp(8px, 2vh, 24px) 0; color: #efe9dc; text-align: center; }
+  .kv-tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; font: 600 11px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #a49f93; }
+  .kv-tag > span:first-child { width: 8px; height: 8px; border-radius: 50%; background: #ff3b4e; }
+  .kv-hint { margin: 20px 0 0; font-size: 14px; color: #a49f93; }
+  .kv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+  .kv-stats div { border-top: 2px solid #ea6a2e; padding-top: 12px; }
+  .kv-stats b { display: block; font: 400 clamp(28px, 3.4vw, 42px)/1 'Instrument Serif', serif; color: #ea6a2e; }
+  .kv-stats span { font-size: 13px; color: #6f6a5f; }
+  .kv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .kv-card { border: 1px solid rgba(33, 31, 26, .12); border-radius: 14px; padding: 18px; background: rgba(255, 255, 255, .45); }
+  .kv-card h3 { margin: 0 0 8px; font: 400 21px 'Instrument Serif', serif; }
+  .kv-card p { margin: 0; font-size: 14px; line-height: 1.55; color: #534f46; }
+  @media (max-width: 760px) { .kv-stats { grid-template-columns: repeat(2, 1fr); } .kv-cards { grid-template-columns: 1fr; } }
+</style>

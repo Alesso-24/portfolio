@@ -6,6 +6,10 @@ import AnnotatedShot from '../../../../components/docs/AnnotatedShot.astro'
 import KiroFlow from '../../../../components/docs/KiroFlow.astro'
 import KiroArquitectura from '../../../../components/docs/KiroArquitectura.astro'
 import KiroTimeline from '../../../../components/docs/KiroTimeline.astro'
+import KiroVivo from '../../../../components/docs/KiroVivo.astro'
+import Kiro3D from '../../../../components/docs/Kiro3D.astro'
+import KiroCarcasa from '../../../../components/docs/KiroCarcasa.astro'
+import KiroPiezas from '../../../../components/docs/KiroPiezas.astro'
 
 const subject = getSubject('produccion-electronica')!
 const teamNames = subject.team.map((m) => m.name).join(' + ')
@@ -14,6 +18,17 @@ const REPO = 'https://github.com/Alesso-24/Kiro'
 const LIVE = 'https://alesso-24.github.io/Kiro/'
 const KIMG = '/portfolio/images/kiro/'
 const fig = (file: string, es: string, en: string) => ({ src: `${IMG}${file}.webp`, es, en })
+const roadmap = [
+  { st: 'done', es: 'Animaciones y motor', en: 'Animations & engine', tes: '23 expresiones, intro y nacimiento, probados en la pantalla real.', ten: '23 expressions, intro and birth, tested on the real display.' },
+  { st: 'done', es: 'PCB Kiro v1', en: 'Kiro v1 PCB', tes: 'Diseñada en Altium, ruteada 46/46 y enviada a JLCPCB.', ten: 'Designed in Altium, routed 46/46 and sent to JLCPCB.' },
+  { st: 'done', es: 'Ensamble y primer encendido', en: 'Assembly & first power-up', tes: 'XIAO, pantalla, botones, apagado profundo y medidor de batería funcionan en la placa propia.', ten: 'XIAO, display, buttons, deep sleep and battery gauge work on the custom board.' },
+  { st: 'done', es: 'Fotos y video de la placa', en: 'Board photos & video', tes: 'Fotos y videos del primer encendido: ensamble, intro, nacimiento y expresiones.', ten: 'Photos and videos of the first power-up: assembly, intro, birth and expressions.' },
+  { st: 'done', es: 'Acelerómetro', en: 'Accelerometer', tes: 'En la segunda placa, soldado con aire caliente, el LIS3DHTR responde y pasa sus pruebas.', ten: 'On the second board, soldered with hot air, the LIS3DHTR responds and passes its tests.' },
+  { st: 'now', es: 'Segunda placa', en: 'Second board', tes: 'Repasar el conector de la pantalla y montar los botones.', ten: 'Touch up the display connector and fit the buttons.' },
+  { st: 'now', es: 'Firmware de producción', en: 'Production firmware', tes: 'Pinout, apagado por botón, batería y reacciones al movimiento listos. Siguen los ajustes finos de las reacciones.', ten: 'Pinout, button shutdown, battery and motion reactions are done. Fine tuning of the reactions comes next.' },
+  { st: 'now', es: 'Carcasa', en: 'Case', tes: 'Tapa y base diseñadas. Falta documentar la pieza impresa y el ajuste.', ten: 'Front cover and base designed. The printed part and its fit still have to be documented.' },
+  { st: 'next', es: 'Fotos y video con la carcasa', en: 'Photos & video with the case', tes: 'Kiro funcionando dentro de su carcasa.', ten: 'Kiro running inside its case.' },
+]
 const P2 = [
  {
   "es": "1. Antes de soldar: XIAO y placa desnuda",
@@ -76,6 +91,21 @@ const P2 = [
     "img": "imu",
     "es": "El LIS3DH ya soldado, con C3 y C5.",
     "en": "The LIS3DH soldered, with C3 and C5."
+   },
+   {
+    "img": "superior",
+    "es": "La placa con Q1, el acelerómetro, C3 y C5, antes de la XIAO.",
+    "en": "The board with Q1, the accelerometer, C3 and C5, before the XIAO."
+   },
+   {
+    "img": "mesa",
+    "es": "La misma etapa, vista en ángulo.",
+    "en": "The same stage, seen at an angle."
+   },
+   {
+    "img": "perfil",
+    "es": "El acelerómetro de perfil, asentado sobre la placa.",
+    "en": "The accelerometer from the side, seated on the board."
    }
   ]
  },
@@ -89,14 +119,29 @@ const P2 = [
     "img": "xiao",
     "es": "Pines de la XIAO soldados.",
     "en": "Soldered XIAO pins."
+   },
+   {
+    "img": "pasantes",
+    "es": "Uniones pasantes vistas por detrás.",
+    "en": "Through-hole joints from the back."
+   },
+   {
+    "img": "conector-bat",
+    "es": "Conector de batería, aún con residuo de flux.",
+    "en": "Battery connector, still with flux residue."
+   },
+   {
+    "img": "btn2",
+    "es": "Conector del botón 2.",
+    "en": "Button 2 connector."
    }
   ]
  },
  {
   "es": "7. La pantalla y cómo se localizó su falla",
   "en": "7. The display and how its fault was located",
-  "tes": "La pantalla llegó a verse bien y después quedaba trabada, con ruido o negra. Se escribieron pruebas en las que el propio microcontrolador revisa sus líneas: el reloj SPI (J1 pin 5) se hundía hasta 0.7 V y en otra ronda los pines 2 y 3 aparecieron puenteados. Sin la pantalla, las cuatro líneas dieron valores idénticos. La unión en J1 sigue inestable y es el principal pendiente.",
-  "ten": "The display did look right, then it would freeze, show noise or stay black. Tests were written in which the microcontroller checks its own lines: the SPI clock (J1 pin 5) was dragged down to 0.7 V and in another round pins 2 and 3 appeared bridged. Without the display, all four lines read identically. The J1 joint is still unstable and is the main open item.",
+  "tes": "La pantalla llegó a verse bien y después quedaba trabada, con ruido o negra. Se escribieron pruebas en las que el propio microcontrolador revisa sus líneas: el reloj SPI (J1 pin 5) se hundía hasta 0.7 V y en otra ronda los pines 2 y 3 aparecieron puenteados. Sin la pantalla, las cuatro líneas dieron valores idénticos. El siguiente paso es repasar esa unión.",
+  "ten": "The display did look right, then it would freeze, show noise or stay black. Tests were written in which the microcontroller checks its own lines: the SPI clock (J1 pin 5) was dragged down to 0.7 V and in another round pins 2 and 3 appeared bridged. Without the display, all four lines read identically. The next step is to touch up that joint.",
   "f": [
    {
     "img": "pantalla-pines",
@@ -113,15 +158,15 @@ const P2 = [
  {
   "es": "8. Que reaccione al movimiento",
   "en": "8. Making it react to motion",
-  "tes": "El firmware pasó a leer el acelerómetro: reacciona al tomarlo, agitarlo, golpearlo, mecerlo, ponerlo de cabeza o dejarlo, y los ojos caen con la gravedad y rebotan. En el navegador se hizo un estudio para ajustar umbrales y animaciones y grabar gestos propios. La pantalla solo se usa si funciona: si una línea muere, los ojos se duermen y se apaga. Las reacciones nuevas se probaron en simulación, no a la vista en la pantalla física.",
-  "ten": "The firmware now reads the accelerometer: it reacts to being picked up, shaken, tapped, rocked, turned upside down or put down, and the eyes fall with gravity and bounce. A browser studio tunes thresholds and animations and records custom gestures. The display is only used if it works: if a line dies, the eyes fall asleep and it switches off. The new reactions were tested in simulation, not visually on the physical display.",
+  "tes": "El firmware pasó a leer el acelerómetro: reacciona al tomarlo, agitarlo, golpearlo, mecerlo, ponerlo de cabeza o dejarlo, y los ojos caen con la gravedad y rebotan. En el navegador se hizo un estudio para ajustar umbrales y animaciones y grabar gestos propios. La pantalla solo se usa si funciona: si una línea muere, los ojos se duermen y se apaga. Las reacciones se ven en vivo en el programa de la computadora.",
+  "ten": "The firmware now reads the accelerometer: it reacts to being picked up, shaken, tapped, rocked, turned upside down or put down, and the eyes fall with gravity and bounce. A browser studio tunes thresholds and animations and records custom gestures. The display is only used if it works: if a line dies, the eyes fall asleep and it switches off. The reactions can be seen live in the computer program.",
   "f": []
  },
  {
   "es": "9. La entrega: un programa que se abre con doble clic",
   "en": "9. The deliverable: a program that opens with a double click",
-  "tes": "Para mostrarlo en cualquier computadora se armó un paquete portátil: en Windows detecta la XIAO solo y abre los ojos en el navegador sin instalar nada; tiene modo demo con el ratón, botones virtuales, control del tamaño de los ojos y un modo de solo ojos. Falta probarlo en otra computadora.",
-  "ten": "To show it on any computer a portable package was built: on Windows it detects the XIAO by itself and opens the eyes in the browser with nothing to install; it has a mouse demo mode, virtual buttons, an eye size control and an eyes-only mode. It still has to be tried on another computer.",
+  "tes": "Para mostrarlo en cualquier computadora se armó un paquete portátil: en Windows detecta la XIAO solo y abre los ojos en el navegador sin instalar nada; tiene modo demo con el ratón, botones virtuales, control del tamaño de los ojos y un modo de solo ojos.",
+  "ten": "To show it on any computer a portable package was built: on Windows it detects the XIAO by itself and opens the eyes in the browser with nothing to install; it has a mouse demo mode, virtual buttons, an eye size control and an eyes-only mode.",
   "f": []
  }
 ]
@@ -131,7 +176,7 @@ const figs = {
   sch: fig('esquematico_altium', 'Esquemático completo en Altium.', 'Full schematic in Altium.'),
   gt: fig('gerber_top', 'Gerber, capa superior.', 'Gerber, top layer.'),
   gb: fig('gerber_bottom', 'Gerber, capa inferior.', 'Gerber, bottom layer.'),
-  drc: fig('drc_resumen', 'Resumen del DRC de la PCB.', 'PCB DRC summary.'),
+  drc: fig('drc_resumen', 'DRC de la placa de práctica (22 violaciones estéticas).', 'Practice board DRC (22 cosmetic violations).'),
   exp: fig('expresiones', 'Las 23 expresiones (render del firmware real).', 'The 23 expressions (real firmware render).'),
   intro: fig('intro_kiro_fotogramas', 'Fotogramas de la intro del logo KIRO.', 'Frames of the KIRO logo intro.'),
   trans: fig('transicion_intro_nacimiento', 'Transición de la intro al nacimiento.', 'Transition from the intro to the birth.'),
@@ -162,6 +207,29 @@ const figs = {
     </div>
   </div>
 
+  <div class="callout" data-reveal>
+    <strong><T es="Contenido" en="Contents" /></strong>
+    <ol style="columns:3 200px; margin:8px 0 0; padding-left:20px; list-style:decimal;">
+      <li><a href="#objetivo"><T es="Qué es" en="What it is" /></a></li>
+      <li><a href="#funciona"><T es="¿Funciona?" en="Does it work?" /></a></li>
+      <li><a href="#animaciones"><T es="Animaciones" en="Animations" /></a></li>
+      <li><a href="#estudio"><T es="Estudio en vivo" en="Live studio" /></a></li>
+      <li><a href="#firmware"><T es="Firmware" en="Firmware" /></a></li>
+      <li><a href="#hardware"><T es="Hardware" en="Hardware" /></a></li>
+      <li><a href="#modelo3d"><T es="Placa en 3D" en="Board in 3D" /></a></li>
+      <li><a href="#pedido"><T es="Del diseño al pedido" en="From design to order" /></a></li>
+      <li><a href="#bringup"><T es="Primer encendido" en="First power-up" /></a></li>
+      <li><a href="#sueno"><T es="Sueño y batería" en="Sleep and battery" /></a></li>
+      <li><a href="#placa2"><T es="Segunda placa" en="Second board" /></a></li>
+      <li><a href="#replicar"><T es="Cómo armarlo" en="How to build it" /></a></li>
+      <li><a href="#carcasa"><T es="Carcasa" en="Case" /></a></li>
+      <li><a href="#descargas"><T es="Descargas" en="Downloads" /></a></li>
+      <li><a href="#pendiente"><T es="En qué va" en="Where it stands" /></a></li>
+    </ol>
+  </div>
+
+  <KiroVivo />
+
   <h2 id="objetivo" class="section-h2" data-reveal><T es="Objetivo." en="Goal." /></h2>
   <p class="prose" data-reveal data-reveal-delay="60">
     <T es={'<strong>Kiro</strong> es un tamagotchi minimalista: dos ojos planos de color que sienten, se mueven y reaccionan al movimiento. Vive en una <strong>PCB circular propia</strong> con una <strong>XIAO RP2350</strong>, una pantalla redonda <strong>GC9A01</strong> de 240×240, un acelerómetro <strong>LIS3DHTR</strong>, una batería LiPo y dos botones. Cada Kiro es único: al nacer se sortea una identidad que se guarda en la memoria flash.'} en={'<strong>Kiro</strong> is a minimalist tamagotchi: two flat colored eyes that feel, move and react to motion. It lives on a <strong>custom circular PCB</strong> with a <strong>XIAO RP2350</strong>, a round 240×240 <strong>GC9A01</strong> display, a <strong>LIS3DHTR</strong> accelerometer, a LiPo battery and two buttons. Every Kiro is unique: an identity is drawn at birth and stored in flash memory.'} />
@@ -170,12 +238,27 @@ const figs = {
     <T es={`Todo el proyecto está documentado en el repositorio <a href="${REPO}" target="_blank" rel="noopener">Alesso-24/Kiro</a> (archivos de Altium, Gerbers, firmware y animaciones) y en su <a href="${LIVE}" target="_blank" rel="noopener">sitio con demos interactivas</a>.`} en={`The whole project is documented in the <a href="${REPO}" target="_blank" rel="noopener">Alesso-24/Kiro</a> repository (Altium files, Gerbers, firmware and animations) and on its <a href="${LIVE}" target="_blank" rel="noopener">site with interactive demos</a>.`} />
   </p>
 
-  <p class="prose" data-reveal data-reveal-delay="90">
-    <T es={'Versión para todo público, con Kiro en vivo (el mismo motor que corre en el dispositivo) y el estudio de animación completo incrustado: <a href="/portfolio/project/kiro">ver la página del proyecto</a>. Esta página es la versión técnica de la materia.'} en={'Public-friendly version with Kiro live (the same engine that runs on the device) and the full animation studio embedded: <a href="/portfolio/project/kiro">see the project page</a>. This page is the technical, course-oriented version.'} />
-  </p>
-  <div class="callout" data-reveal>
-    <strong><T es="Cómo está hecho en este sitio" en="How it is built on this site" /></strong>
-    <T es={'Los ojos animados son el estudio real (<code>kiro_v4.html</code>) incrustado sin panel y controlado por mensajes (<code>postMessage</code>): fijar expresión, modo automático y hacia dónde mira. El estudio completo va incrustado a ancho amplio para ver los menús junto a la criatura. Todo el código vive en el repositorio de Kiro.'} en={'The animated eyes are the real studio (<code>kiro_v4.html</code>) embedded without its panel and driven by messages (<code>postMessage</code>): set expression, automatic mode and where to look. The full studio is embedded at a wide size so the menus sit next to the creature. All the code lives in the Kiro repository.'} />
+
+  <h2 id="funciona" class="section-h2" data-reveal><T es="Sí, funciona." en="Yes, it works." /></h2>
+  <p class="prose" data-reveal><T es="Kiro enciende, nace, abre los ojos y responde. Así se ve en la mano:" en="Kiro powers up, is born, opens its eyes and responds. This is how it looks in the hand:" /></p>
+  <div class="kgrid4" data-reveal>
+    <figure class="shot"><img src={`${KIMG}kiro-vivo-1.webp`} alt="Kiro despierto." data-alt-en="Kiro awake." width="960" height="960" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Kiro despierto." en="Kiro awake." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}kiro-vivo-2.webp`} alt="Con un corazón en la pupila." data-alt-en="With a heart in the pupil." width="960" height="960" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Con un corazón en la pupila." en="With a heart in the pupil." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}kiro-vivo-3.webp`} alt="Mirando de reojo." data-alt-en="Looking sideways." width="960" height="960" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Mirando de reojo." en="Looking sideways." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}kiro-vivo-4.webp`} alt="Triste, con una lágrima." data-alt-en="Sad, with a tear." width="960" height="960" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Triste, con una lágrima." en="Sad, with a tear." /></figcaption></figure>
+  </div>
+  <div class="prose" data-reveal style="overflow-x:auto">
+    <table>
+      <thead><tr><th><T es="Función" en="Feature" /></th><th><T es="Estado" en="Status" /></th><th><T es="Cómo se comprobó" en="How it was checked" /></th></tr></thead>
+      <tbody>
+        <tr><td><T es="Pantalla y animaciones" en="Display and animations" /></td><td><T es="Funciona" en="Works" /></td><td><T es="En la placa propia, a unos 60 cuadros por segundo." en="On the custom board, at about 60 frames per second." /></td></tr>
+        <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Pulsaciones limpias, sin rebotes." en="Clean presses, no bounce." /></td></tr>
+        <tr><td><T es="Batería y carga" en="Battery and charging" /></td><td><T es="Funciona" en="Works" /></td><td><T es="De 3.574 V a 3.615 V en 520 s." en="From 3.574 V to 3.615 V in 520 s." /></td></tr>
+        <tr><td><T es="Apagado y encendido" en="Power off and on" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Azul 3 s apaga; el mismo botón despierta y la criatura se conserva." en="Hold blue 3 s to power off; the same button wakes it and the creature is kept." /></td></tr>
+        <tr><td><T es="Acelerómetro" en="Accelerometer" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Segunda placa: 0 errores en 4000 operaciones y autotest en rango." en="Second board: 0 errors in 4000 operations and self-test within range." /></td></tr>
+        <tr><td><T es="Reacción al movimiento" en="Reaction to motion" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Los ojos reaccionan en el programa portátil con los datos de la placa." en="The eyes react in the portable program using data from the board." /></td></tr>
+      </tbody>
+    </table>
   </div>
 
   <h2 id="animaciones" class="section-h2" data-reveal><T es="Animaciones." en="Animations." /></h2>
@@ -190,27 +273,40 @@ const figs = {
       tes: 'Los hilos del nacimiento salen de los bordes, gruesos y calmados al principio.',
       ten: 'The birth threads come in from the edges, thick and calm at first.' },
     { es: 'Nacimiento', en: 'Birth', secs: 33, label: '~33 s', color: '#2f7d4f',
-      tes: 'Nube de partículas, explosión, manchas viscosas, ojos de nube, ruleta de colores, siluetas y cierre por deformación. Los ojos abren a los 4 s.',
-      ten: 'Particle cloud, explosion, viscous blobs, cloud eyes, color roulette, silhouettes and a closing deformation. The eyes open after about 4 s.' },
+      tes: 'Nube de partículas, explosión, manchas viscosas, ojos de nube, ruleta de colores, siluetas y cierre por deformación. Los ojos abren unos 4 s después del cierre.',
+      ten: 'Particle cloud, explosion, viscous blobs, cloud eyes, color roulette, silhouettes and a closing deformation. The eyes open about 4 s after closing.' },
   ]} />
-  <figure class="shot" data-reveal><img src={figs.studio.src} alt={figs.studio.es} data-alt-en={figs.studio.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.studio.es} en={figs.studio.en} /></figcaption></figure>
-  <figure class="shot" data-reveal><img src={figs.exp.src} alt={figs.exp.es} data-alt-en={figs.exp.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.exp.es} en={figs.exp.en} /></figcaption></figure>
-  <figure class="shot" data-reveal><img src={figs.intro.src} alt={figs.intro.es} data-alt-en={figs.intro.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.intro.es} en={figs.intro.en} /></figcaption></figure>
-  <figure class="shot" data-reveal><img src={figs.trans.src} alt={figs.trans.es} data-alt-en={figs.trans.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.trans.es} en={figs.trans.en} /></figcaption></figure>
+  <div class="kgrid">
+    <figure class="shot" data-reveal><img src={figs.studio.src} alt={figs.studio.es} data-alt-en={figs.studio.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.studio.es} en={figs.studio.en} /></figcaption></figure>
+    <figure class="shot" data-reveal><img src={figs.exp.src} alt={figs.exp.es} data-alt-en={figs.exp.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.exp.es} en={figs.exp.en} /></figcaption></figure>
+    <figure class="shot" data-reveal><img src={figs.intro.src} alt={figs.intro.es} data-alt-en={figs.intro.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.intro.es} en={figs.intro.en} /></figcaption></figure>
+    <figure class="shot" data-reveal><img src={figs.trans.src} alt={figs.trans.es} data-alt-en={figs.trans.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.trans.es} en={figs.trans.en} /></figcaption></figure>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;" data-reveal>
+    <figure class="shot"><img src={`${KIMG}web_estudio_curioso.webp`} alt="El estudio en la expresión curioso." data-alt-en="The studio on the curious expression." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El estudio en la expresión curioso." en="The studio on the curious expression." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}web_estudio_enojado.webp`} alt="La expresión enojado." data-alt-en="The angry expression." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="La expresión enojado." en="The angry expression." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}web_intros_10.webp`} alt="Propuestas para la intro del logo." data-alt-en="Proposals for the logo intro." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Propuestas para la intro del logo." en="Proposals for the logo intro." /></figcaption></figure>
+  </div>
   <ul class="prose" data-reveal>
     <li><a href={`${LIVE}estudio/kiro_v4.html`} target="_blank" rel="noopener"><T es="Estudio interactivo de animaciones" en="Interactive animation studio" /></a></li>
     <li><a href={`${LIVE}estudio/intro_kiro_10.html`} target="_blank" rel="noopener"><T es="Las 12 propuestas de intro (la elegida es la 12)" en="The 12 intro proposals (12 was chosen)" /></a></li>
     <li><a href={`${LIVE}estudio/intro_completa.html`} target="_blank" rel="noopener"><T es="Intro + nacimiento completo" en="Full intro + birth" /></a></li>
   </ul>
 
+  <h2 id="estudio" class="section-h2" data-reveal><T es="El estudio de animación." en="The animation studio." /></h2>
+  <p class="prose" data-reveal><T es="Cada animación se diseña aquí y se porta al firmware. Haz clic en la criatura para sortear una nueva." en="Every animation is designed here and ported to the firmware. Click the creature to roll a new one." /></p>
+  <div class="kiro-lab" data-reveal>
+    <iframe src="/portfolio/kiro/lab/kiro_v4.html" title="Kiro animation studio" loading="lazy"></iframe>
+  </div>
+
   <h2 id="firmware" class="section-h2" data-reveal><T es="Firmware." en="Firmware." /></h2>
   <p class="prose" data-reveal>
-    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong>. El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo. En la placa propia ya corre con su pinout, se apaga con el botón azul (modo dormant, despierta con el mismo botón) y lee la batería real.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong>. The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing. On the custom board it already runs with its pinout, shuts down with the blue button (dormant mode, wakes with the same button) and reads the real battery.'} />
+    <T es={'Arduino (core Earle Philhower) en la XIAO RP2350 a 250 MHz. Doble framebuffer RGB565, DMA por SPI y envío solo de las filas que cambian: <strong>50–60 fps</strong> medidos en la primera placa con SPI a 41.7 MHz (el código actual usa 12.5 MHz, un modo suave para la segunda). El motor (<code>EyesCore.h</code>) no depende del hardware y se compila igual en el PC para probarlo. En la placa propia ya corre con su pinout, se apaga con el botón azul (modo dormant, despierta con el mismo botón) y lee la batería real.'} en={'Arduino (Earle Philhower core) on the XIAO RP2350 at 250 MHz. Double RGB565 framebuffer, SPI DMA and sending only the rows that change: <strong>50–60 fps</strong> measured on the first board with SPI at 41.7 MHz (the current code uses 12.5 MHz, a gentle mode for the second one). The engine (<code>EyesCore.h</code>) is hardware-independent and compiles on the PC for testing. On the custom board it already runs with its pinout, shuts down with the blue button (dormant mode, wakes with the same button) and reads the real battery.'} />
   </p>
 
   <h2 id="hardware" class="section-h2" data-reveal><T es="Hardware: Kiro v1." en="Hardware: Kiro v1." /></h2>
   <p class="prose" data-reveal>
-    <T es={'La PCB es <strong>Kiro v1</strong> (el estado actual). Se mandó a fabricar con el nombre anterior, por eso la serigrafía dice «Alux V1». Es circular (55 mm, con una pestaña), de 2 capas, ENIG, 1.0 mm, diseñada en <strong>Altium Designer</strong> y fabricada en <strong>JLCPCB</strong>.'} en={'The PCB is <strong>Kiro v1</strong> (the current state). It was ordered under the previous name, so the silkscreen reads “Alux V1”. It is circular (55 mm, with a tab), 2 layers, ENIG, 1.0 mm, designed in <strong>Altium Designer</strong> and manufactured by <strong>JLCPCB</strong>.'} />
+    <T es={'La PCB es <strong>Kiro v1</strong> (el estado actual). Se mandó a fabricar con el nombre anterior, por eso la serigrafía dice «Alux V1». Es circular (40 mm de diámetro, con una pestaña), de 2 capas, ENIG, 1.0 mm, diseñada en <strong>Altium Designer</strong> y fabricada en <strong>JLCPCB</strong>.'} en={'The PCB is <strong>Kiro v1</strong> (the current state). It was ordered under the previous name, so the silkscreen reads “Alux V1”. It is circular (40 mm diameter, with a tab), 2 layers, ENIG, 1.0 mm, designed in <strong>Altium Designer</strong> and manufactured by <strong>JLCPCB</strong>.'} />
   </p>
   <KiroArquitectura />
   <h3 class="section-h3" data-reveal><T es="La placa real, parte por parte" en="The real board, part by part" /></h3>
@@ -236,9 +332,22 @@ const figs = {
     <T es="Foto tomada antes de soldar la pantalla en J1. Los tres conectores JST son los dos botones y la batería." en="Photo taken before the display was soldered to J1. The three JST connectors are the two buttons and the battery." />
   </p>
 
-  <figure class="shot" data-reveal><img src={figs.pcb.src} alt={figs.pcb.es} data-alt-en={figs.pcb.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.pcb.es} en={figs.pcb.en} /></figcaption></figure>
-  <figure class="shot" data-reveal><img src={figs.d3.src} alt={figs.d3.es} data-alt-en={figs.d3.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.d3.es} en={figs.d3.en} /></figcaption></figure>
-  <figure class="shot" data-reveal><img src={figs.sch.src} alt={figs.sch.es} data-alt-en={figs.sch.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.sch.es} en={figs.sch.en} /></figcaption></figure>
+  <div class="kgrid">
+    <figure class="shot" data-reveal><img src={figs.pcb.src} alt={figs.pcb.es} data-alt-en={figs.pcb.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.pcb.es} en={figs.pcb.en} /></figcaption></figure>
+    <figure class="shot" data-reveal><img src={figs.d3.src} alt={figs.d3.es} data-alt-en={figs.d3.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.d3.es} en={figs.d3.en} /></figcaption></figure>
+    <figure class="shot" data-reveal><img src={figs.sch.src} alt={figs.sch.es} data-alt-en={figs.sch.en} loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es={figs.sch.es} en={figs.sch.en} /></figcaption></figure>
+  </div>
+
+  <h3 class="section-h3" data-reveal><T es="El diseño en Altium, paso a paso" en="The Altium design, step by step" /></h3>
+  <p class="prose" data-reveal><T es="Capturas de la placa de práctica, hecha antes de la que se mandó a fabricar. La guía detallada está en la práctica de creación de PCBs." en="Screenshots of the practice board, made before the one that was manufactured. The detailed guide is in the PCB creation practice." /></p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;" data-reveal>
+    <figure class="shot"><img src={`${KIMG}erc_mensajes.webp`} alt="1. Revisión del esquemático: avisos de componentes sin numerar." data-alt-en="1. Schematic check: warnings about unnumbered components." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="1. Revisión del esquemático: avisos de componentes sin numerar." en="1. Schematic check: warnings about unnumbered components." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}pcb_contorno_circular.webp`} alt="2. Contorno circular de 27.5 mm de radio en Mechanical 1." data-alt-en="2. Circular outline, 27.5 mm radius, on Mechanical 1." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="2. Contorno circular de 27.5 mm de radio en Mechanical 1." en="2. Circular outline, 27.5 mm radius, on Mechanical 1." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}pcb_huellas_importadas.webp`} alt="3. Huellas importadas desde el esquemático." data-alt-en="3. Footprints imported from the schematic." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="3. Huellas importadas desde el esquemático." en="3. Footprints imported from the schematic." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}pcb_componentes_acomodados.webp`} alt="4. Componentes acomodados dentro del círculo." data-alt-en="4. Components placed inside the circle." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="4. Componentes acomodados dentro del círculo." en="4. Components placed inside the circle." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}pcb_autoruteo_46de46.webp`} alt="5. Autoruteo terminado: 46 de 46 conexiones." data-alt-en="5. Autorouting finished: 46 of 46 connections." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="5. Autoruteo terminado: 46 de 46 conexiones." en="5. Autorouting finished: 46 of 46 connections." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}pcb_3d_ruteada.webp`} alt="6. Vista 3D de la placa ruteada." data-alt-en="6. 3D view of the routed board." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="6. Vista 3D de la placa ruteada." en="6. 3D view of the routed board." /></figcaption></figure>
+  </div>
 
   <h3 class="section-h3" data-reveal><T es="Mapa de pines de producción" en="Production pin map" /></h3>
   <div class="prose" data-reveal style="overflow-x:auto">
@@ -268,6 +377,9 @@ const figs = {
   <p class="prose" data-reveal>
     <T es={`El DRC de la PCB final no tiene errores eléctricos (46/46 conexiones ruteadas); sus 26 violaciones son estéticas (serigrafía sobre máscara y contorno). Los capítulos detallados (esquemático, PCB, fabricación, ensamble) y los archivos reales están en el <a href="${REPO}" target="_blank" rel="noopener">repositorio</a>.`} en={`The final PCB DRC has no electrical errors (46/46 connections routed); its 26 violations are cosmetic (silkscreen over mask and board outline). The detailed chapters (schematic, PCB, manufacturing, assembly) and the real files are in the <a href="${REPO}" target="_blank" rel="noopener">repository</a>.`} />
   </p>
+
+  <h2 id="modelo3d" class="section-h2" data-reveal><T es="La placa en 3D." en="The board in 3D." /></h2>
+  <Kiro3D />
 
   <h2 id="pedido" class="section-h2" data-reveal><T es="Del diseño al pedido." en="From design to order." /></h2>
   <p class="prose" data-reveal>
@@ -301,7 +413,7 @@ const figs = {
 
   <h2 id="bringup" class="section-h2" data-reveal><T es="Primer encendido y mediciones." en="First power-up and measurements." /></h2>
   <p class="prose" data-reveal>
-    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera. El acelerómetro no (en la <a href="#placa2">segunda placa</a> sí).'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try. The accelerometer did not (on the <a href="#placa2">second board</a> it does).'} />
+    <T es={'El 28 de noviembre se ensambló y encendió la <strong>Kiro v1</strong>: XIAO soldada, pantalla soldada al header, dos botones y la batería. Casi todo funcionó a la primera; el acelerómetro quedó resuelto en la <a href="#placa2">segunda placa</a>.'} en={'On 28 November the <strong>Kiro v1</strong> was assembled and powered up: XIAO soldered, display soldered to the header, two buttons and the battery. Almost everything worked on the first try; the accelerometer was solved on the <a href="#placa2">second board</a>.'} />
   </p>
   <div class="prose" data-reveal style="overflow-x:auto">
     <table>
@@ -312,25 +424,35 @@ const figs = {
         <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Funcionan" en="Work" /></td><td><T es="Pulsaciones de 130 a 200 ms con muestreo de 5 ms, sin rebotes visibles." en="Presses of 130 to 200 ms sampled every 5 ms, no visible bounce." /></td></tr>
         <tr><td><T es="Apagado profundo" en="Deep sleep" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Azul 3 s apaga la pantalla y el RP2350 entra en dormant; el botón azul lo despierta, también mientras carga." en="Holding blue for 3 s turns the display off and the RP2350 enters dormant; the blue button wakes it, also while charging." /></td></tr>
         <tr><td><T es="Batería" en="Battery" /></td><td><T es="Funciona" en="Works" /></td><td><T es="Medidor de la XIAO. Carga confirmada: de 3.574 V a 3.615 V en 520 s." en="XIAO gauge. Charging confirmed: from 3.574 V to 3.615 V in 520 s." /></td></tr>
-        <tr><td>LIS3DHTR</td><td><T es="No funciona" en="Does not work" /></td><td><T es="Fugas a tierra en SDA, SCL e INT2 (ver abajo)." en="Leaks to ground on SDA, SCL and INT2 (see below)." /></td></tr>
+        <tr><td>LIS3DHTR</td><td><T es="Resuelto en la segunda placa" en="Solved on the second board" /></td><td><T es="Aquí había fugas a tierra en SDA, SCL e INT2; abajo está cómo se encontraron." en="This board had leaks to ground on SDA, SCL and INT2; below is how they were found." /></td></tr>
       </tbody>
     </table>
   </div>
 
   <h3 class="section-h3" data-reveal><T es="Fotos y videos del primer encendido" en="Photos and videos of the first power-up" /></h3>
-  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-nacimiento-completo-poster.webp" src="/portfolio/images/kiro/video/kiro-nacimiento-completo.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Intro, nacimiento y primera mirada de un Kiro nuevo, grabado en la placa real. Sin sonido." en="Intro, birth and first look of a new Kiro, recorded on the real board. No sound." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-placa-frente.webp" alt="La placa ensamblada vista de arriba: la XIAO RP2350, los tres conectores JST (botón 1, botón 2 y batería), Q1 y el acelerómetro a la derecha de la XIAO. El header de 7 pines de arriba espera la pantalla." data-alt-en="The assembled board from above: the XIAO RP2350, the three JST connectors (button 1, button 2 and battery), Q1 and the accelerometer to the right of the XIAO. The 7-pin header at the top waits for the display." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="La placa ensamblada vista de arriba: la XIAO RP2350, los tres conectores JST (botón 1, botón 2 y batería), Q1 y el acelerómetro a la derecha de la XIAO. El header de 7 pines de arriba espera la pantalla." en="The assembled board from above: the XIAO RP2350, the three JST connectors (button 1, button 2 and battery), Q1 and the accelerometer to the right of the XIAO. The 7-pin header at the top waits for the display." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-placa-reverso.webp" alt="El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux." data-alt-en="The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux." en="The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-pila-y-botones.webp" alt="Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados." data-alt-en="From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados." en="From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-perfil.webp" alt="De perfil: pantalla, PCB y batería forman un sándwich delgado." data-alt-en="Side view: display, PCB and battery form a thin sandwich." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="De perfil: pantalla, PCB y batería forman un sándwich delgado." en="Side view: display, PCB and battery form a thin sandwich." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-ojos-amarillos.webp" alt="Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos." data-alt-en="Kiro running on its board: a newly born creature with yellow eyes." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos." en="Kiro running on its board: a newly born creature with yellow eyes." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-intro-colores.webp" alt="La intro del logo KIRO: las letras cambian de color." data-alt-en="The KIRO logo intro: the letters change color." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="La intro del logo KIRO: las letras cambian de color." en="The KIRO logo intro: the letters change color." /></figcaption></figure>
-  <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-nacimiento-hilos.webp" alt="El nacimiento: los hilos blancos giran hacia el centro." data-alt-en="The birth: white threads spiral toward the center." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El nacimiento: los hilos blancos giran hacia el centro." en="The birth: white threads spiral toward the center." /></figcaption></figure>
-  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-pantalla-sin-soldar-poster.webp" src="/portfolio/images/kiro/video/kiro-pantalla-sin-soldar.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Antes de soldarla: la pantalla apoyada sobre los pads, con su película protectora. La imagen se corta por momentos." en="Before soldering: the display resting on the pads, with its protective film. The image cuts out at times." /></figcaption></figure>
-  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-placa-armada-poster.webp" src="/portfolio/images/kiro/video/kiro-placa-armada.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="La placa con la pantalla soldada y la batería conectada, por delante y por detrás." en="The board with the display soldered and the battery connected, front and back." /></figcaption></figure>
-  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-soldadura-poster.webp" src="/portfolio/images/kiro/video/kiro-soldadura.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Soldando a mano bajo la lupa con luz de anillo." en="Hand soldering under the ring-light magnifier." /></figcaption></figure>
-  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-amor-poster.webp" src="/portfolio/images/kiro/video/kiro-amor.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="La expresión de amor, con ojos de corazón." en="The love expression, with heart eyes." /></figcaption></figure>
+  <div class="kgrid">
+    <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-nacimiento-completo-poster.webp" src="/portfolio/images/kiro/video/kiro-nacimiento-completo.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Intro, nacimiento y primera mirada de un Kiro nuevo, grabado en la placa real. Sin sonido." en="Intro, birth and first look of a new Kiro, recorded on the real board. No sound." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-placa-xiao.webp" alt="La XIAO soldada en la placa, con el conector de batería y los pines del header." data-alt-en="The XIAO soldered to the board, with the battery connector and header pins." width="720" height="720" loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="La XIAO soldada en la placa, con el conector de batería y los pines del header." en="The XIAO soldered to the board, with the battery connector and header pins." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-placa-reverso.webp" alt="El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux." data-alt-en="The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El reverso: resistencias y capacitores 0402 y las soldaduras hechas a mano. Cerca de los pines de la XIAO se ven manchas de residuo, probablemente flux." en="The back: 0402 resistors and capacitors and the hand-made solder joints. Residue stains, probably flux, are visible near the XIAO pins." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-pila-y-botones.webp" alt="Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados." data-alt-en="From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Por atrás: la pila LiPo pegada a la placa y los botones azul y verde a los lados." en="From behind: the LiPo battery stuck to the board and the blue and green buttons on the sides." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-perfil.webp" alt="De perfil: pantalla, PCB y batería forman un sándwich delgado." data-alt-en="Side view: display, PCB and battery form a thin sandwich." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="De perfil: pantalla, PCB y batería forman un sándwich delgado." en="Side view: display, PCB and battery form a thin sandwich." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-ojos-amarillos.webp" alt="Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos." data-alt-en="Kiro running on its board: a newly born creature with yellow eyes." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Kiro funcionando en su placa: una criatura recién nacida con ojos amarillos." en="Kiro running on its board: a newly born creature with yellow eyes." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-intro-colores.webp" alt="La intro del logo KIRO: las letras cambian de color." data-alt-en="The KIRO logo intro: the letters change color." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="La intro del logo KIRO: las letras cambian de color." en="The KIRO logo intro: the letters change color." /></figcaption></figure>
+    <figure class="shot" data-reveal><img src="/portfolio/images/kiro/kiro-nacimiento-hilos.webp" alt="El nacimiento: los hilos blancos giran hacia el centro." data-alt-en="The birth: white threads spiral toward the center." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El nacimiento: los hilos blancos giran hacia el centro." en="The birth: white threads spiral toward the center." /></figcaption></figure>
+    <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-pantalla-sin-soldar-poster.webp" src="/portfolio/images/kiro/video/kiro-pantalla-sin-soldar.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Antes de soldarla: la pantalla apoyada sobre los pads, con su película protectora. La imagen se corta por momentos." en="Before soldering: the display resting on the pads, with its protective film. The image cuts out at times." /></figcaption></figure>
+    <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-placa-armada-poster.webp" src="/portfolio/images/kiro/video/kiro-placa-armada.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="La placa con la pantalla soldada y la batería conectada, por delante y por detrás." en="The board with the display soldered and the battery connected, front and back." /></figcaption></figure>
+    <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-soldadura-poster.webp" src="/portfolio/images/kiro/video/kiro-soldadura.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Soldando a mano bajo la lupa con luz de anillo." en="Hand soldering under the ring-light magnifier." /></figcaption></figure>
+    <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-amor-poster.webp" src="/portfolio/images/kiro/video/kiro-amor.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="La expresión de amor, con ojos de corazón." en="The love expression, with heart eyes." /></figcaption></figure>
+  </div>
   <p class="prose" data-reveal><T es="Los videos no llevan sonido. La conversión de HDR a SDR puede hacer que algunos colores se vean un poco más saturados que en persona." en="The videos have no sound. The HDR to SDR conversion can make some colors look slightly more saturated than in person." /></p>
+
+  <figure class="shot shot--video" data-reveal><video controls muted playsinline preload="metadata" poster="/portfolio/images/kiro/video/kiro-en-la-mesa-poster.webp" src="/portfolio/images/kiro/video/kiro-en-la-mesa.mp4" style="width:100%;max-height:520px;border-radius:10px;background:#0b0b0d"></video><figcaption class="screenshot-caption"><T es="Kiro funcionando en la mesa de trabajo, junto al estaño y la pasta." en="Kiro running on the workbench, next to the solder and flux." /></figcaption></figure>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:20px;" data-reveal>
+    <figure class="shot"><img src={`${KIMG}kiro-ojos-lila.webp`} alt="Otra criatura, de ojos lila." data-alt-en="Another creature, with lilac eyes." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Otra criatura, de ojos lila." en="Another creature, with lilac eyes." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}kiro-ojos-dormidos.webp`} alt="Ojos entrecerrados: Kiro con sueño." data-alt-en="Half-closed eyes: a sleepy Kiro." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="Ojos entrecerrados: Kiro con sueño." en="Half-closed eyes: a sleepy Kiro." /></figcaption></figure>
+    <figure class="shot"><img src={`${KIMG}kiro-intro-blanco.webp`} alt="El logo KIRO en blanco." data-alt-en="The KIRO logo in white." loading="lazy" decoding="async" /><figcaption class="screenshot-caption"><T es="El logo KIRO en blanco." en="The KIRO logo in white." /></figcaption></figure>
+  </div>
 
   <h3 class="section-h3" data-reveal><T es="El acelerómetro" en="The accelerometer" /></h3>
   <p class="prose" data-reveal>
@@ -349,7 +471,7 @@ const figs = {
     </table>
   </div>
   <p class="prose" data-reveal>
-    <T es={'Con un pull-up de 4.7 kΩ, SDA a 0.22 V equivale a unos 340 Ω a tierra. Casi no cambia al invertir las puntas del multímetro, así que es una fuga ohmica y no un diodo. El 3V3 sí llega al chip (3.3 V en C5) y los pines de control dan abierto: la fuga está solo en estas cuatro redes. La causa probable es flux o un puente de soldadura bajo el chip. Falta limpiar con alcohol isopropílico y medir de nuevo; si no basta, hay que retrabajar el chip con aire caliente.'} en={'With a 4.7 kΩ pull-up, SDA at 0.22 V equals about 340 Ω to ground. It barely changes when the multimeter probes are swapped, so it is an ohmic leak and not a diode. The 3V3 rail does reach the chip (3.3 V at C5) and the control pins read open: the leak is only on these four nets. The likely cause is flux or a solder bridge under the chip. It still needs an isopropyl alcohol clean and a new measurement; if that is not enough, the chip has to be reworked with hot air.'} />
+    <T es={'Con un pull-up de 4.7 kΩ, SDA a 0.22 V equivale a unos 340 Ω a tierra. Casi no cambia al invertir las puntas del multímetro, así que es una fuga óhmica y no un diodo. El 3V3 sí llega al chip (3.3 V en C5) y los pines de control dan abierto: la fuga está solo en estas cuatro redes. La causa probable es flux o un puente de soldadura bajo el chip. <strong>Cómo terminó:</strong> al desoldar ese chip la fuga desapareció, y en la <a href="#placa2">segunda placa</a>, soldado con aire caliente, el acelerómetro funciona.'} en={'With a 4.7 kΩ pull-up, SDA at 0.22 V equals about 340 Ω to ground. It barely changes when the multimeter probes are swapped, so it is an ohmic leak and not a diode. The 3V3 rail does reach the chip (3.3 V at C5) and the control pins read open: the leak is only on these four nets. The likely cause is flux or a solder bridge under the chip. <strong>How it ended:</strong> once that chip was desoldered the leak was gone, and on the <a href="#placa2">second board</a>, soldered with hot air, the accelerometer works.'} />
   </p>
 
   <h3 class="section-h3" data-reveal><T es="Cómo se encontró la fuga" en="How the leak was found" /></h3>
@@ -362,14 +484,15 @@ const figs = {
       tags: [{ es: 'I2C bloqueado', en: 'I2C blocked', kind: 'bad' }] },
     { es: '¿Hay un camino a tierra?', en: 'Is there a path to ground?',
       tes: 'Sin alimentar: SDA 0.2 kΩ, SCL 4.85 kΩ, INT2 3.56 kΩ y DISP_PWR 4.45 kΩ.', ten: 'Unpowered: SDA 0.2 kΩ, SCL 4.85 kΩ, INT2 3.56 kΩ and DISP_PWR 4.45 kΩ.',
-      tags: [{ es: 'fuga ohmica', en: 'ohmic leak', kind: 'warn' }] },
+      tags: [{ es: 'fuga óhmica', en: 'ohmic leak', kind: 'warn' }] },
     { es: '¿Es solo ahí?', en: 'Is it only there?',
       tes: 'Las otras líneas (D1, D2, D6, D8, D9, D10) dan abierto. La fuga está en esas cuatro redes.', ten: 'The other lines (D1, D2, D6, D8, D9, D10) read open. The leak is on those four nets.' },
     { es: 'Hipótesis', en: 'Hypothesis',
       tes: 'Flux o un puente de soldadura bajo el LGA del LIS3DHTR. La fuga de D3 puede ser aparte, cerca de Q1.', ten: 'Flux or a solder bridge under the LIS3DHTR LGA. The D3 leak may be separate, near Q1.',
       tags: [{ es: 'sin confirmar', en: 'unconfirmed', kind: 'warn' }] },
-    { es: 'Siguiente paso', en: 'Next step',
-      tes: 'Limpiar con alcohol isopropílico y un cepillo suave, dejar secar y medir de nuevo. Si no basta, retrabajar el chip con aire caliente.', ten: 'Clean with isopropyl alcohol and a soft brush, let it dry and measure again. If that is not enough, rework the chip with hot air.' },
+    { es: 'Cómo terminó', en: 'How it ended',
+      tes: 'Se desoldó el chip y la fuga desapareció. En la segunda placa se soldó con aire caliente y respondió a la primera prueba.', ten: 'The chip was desoldered and the leak was gone. On the second board it was soldered with hot air and answered on the first test.',
+      tags: [{ es: 'resuelto', en: 'solved', kind: 'ok' }] },
   ]} />
 
   <h3 class="section-h3" data-reveal><T es="Lo que se aprendió" en="What was learned" /></h3>
@@ -385,17 +508,17 @@ const figs = {
 
   <h2 id="sueno" class="section-h2" data-reveal><T es="Sueño y batería." en="Sleep and battery." /></h2>
   <p class="prose" data-reveal>
-    <T es={'El 29 de noviembre se intentó darle a Kiro <strong>ciclos de sueño con noción del tiempo</strong>: un reloj sobre el temporizador de bajo consumo del RP2350 y un modelo circadiano propio de cada criatura. El reposo profundo con el reloj contando <strong>colgó la placa</strong> en las pruebas, así que se descartó por ahora. Como la hora exacta no importa, se priorizó la batería.'} en={'On 29 November Kiro was given <strong>sleep cycles with a sense of time</strong>: a clock on the RP2350 low-power timer and a circadian model for each creature. The deep sleep with the clock still counting <strong>hung the board</strong> in testing, so it was shelved for now. Since exact time does not matter, battery life came first.'} />
+    <T es={'El 29 de noviembre se le dieron a Kiro <strong>ciclos de sueño con noción del tiempo</strong>: un reloj sobre el temporizador de bajo consumo del RP2350 y un modelo circadiano propio de cada criatura. Como la hora exacta no importa, se priorizó la batería: se usa el modo <strong>DORMANT</strong>, que apaga y despierta de forma confiable.'} en={'On 29 November Kiro was given <strong>sleep cycles with a sense of time</strong>: a clock on the RP2350 low-power timer and a circadian model for each creature. Since exact time does not matter, battery life came first: it uses <strong>DORMANT</strong> mode, which powers off and wakes reliably.'} />
   </p>
   <ul class="prose" data-reveal>
-    <li><T es="Azul 3 s, la noche y 20 minutos sin tocarlo: apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, night time and 20 minutes untouched: DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
-    <li><T es="El botón verde se desactivó porque daba falsos (el pin tiene una fuga). Renacer: 8 pulsaciones azules rápidas." en="The green button was disabled because it gave false presses (the pin leaks). Rebirth: 8 fast blue presses." /></li>
+    <li><T es="Azul 3 s, 20 minutos sin tocarlo y la noche (si se sincronizó la hora por serial): apagado DORMANT (microamperios). Se despierta con el botón azul y la criatura se conserva. Con USB conectado no se apaga solo." en="Blue 3 s, 20 minutes untouched and night time (if the clock was synced over serial): DORMANT shutdown (microamps). The blue button wakes it and the creature is kept. It never shuts itself off while on USB." /></li>
+    <li><T es="Todo se controla con el botón azul (el verde está conectado pero desactivado). Renacer: 8 pulsaciones rápidas." en="Everything is controlled with the blue button (the green one is wired but disabled). Rebirth: 8 quick presses." /></li>
     <li><T es="Consumo estimado, sin medir aún: despierto 40-50 mA, apagado unos 0.05-0.1 mA." en="Estimated consumption, not yet measured: awake 40-50 mA, shut down about 0.05-0.1 mA." /></li>
   </ul>
 
   <h2 id="placa2" class="section-h2" data-reveal><T es="Segunda placa, paso a paso." en="Second board, step by step." /></h2>
   <p class="prose" data-reveal>
-    <T es={'Del 2 al 4 de diciembre se soldó una segunda Kiro v1 desde cero con una regla: <strong>una pieza, limpiar, secar, medir</strong> y solo entonces la siguiente. Cautín a 610 °F, aire caliente para el acelerómetro y un multímetro Hioki. Aquí el acelerómetro sí funciona; la pantalla quedó con una falla de soldadura.'} en={'From 2 to 4 December a second Kiro v1 was soldered from scratch under one rule: <strong>one part, clean, dry, measure</strong>, and only then the next one. Iron at 610 °F, hot air for the accelerometer and a Hioki multimeter. On this board the accelerometer works; the display was left with a solder fault.'} />
+    <T es={'Del 2 al 4 de diciembre se soldó una segunda Kiro v1 desde cero con una regla: <strong>una pieza, limpiar, secar, medir</strong> y solo entonces la siguiente. Cautín a 610 °F, aire caliente para el acelerómetro y un multímetro Hioki. En esta placa el acelerómetro funciona. La técnica general está en <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Teoría de soldadura</a>.'} en={'From 2 to 4 December a second Kiro v1 was soldered from scratch under one rule: <strong>one part, clean, dry, measure</strong>, and only then the next one. Iron at 610 °F, hot air for the accelerometer and a Hioki multimeter. On this board the accelerometer works. The general technique is in <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Soldering theory</a>.'} />
   </p>
   {P2.map((p) => (
     <Fragment>
@@ -411,14 +534,110 @@ const figs = {
     </Fragment>
   ))}
 
-  <h2 id="pendiente" class="section-h2" data-reveal><T es="Pendiente." en="To do." /></h2>
+  <h2 id="replicar" class="section-h2" data-reveal><T es="Cómo armarlo y usarlo." en="How to build and use it." /></h2>
+  <p class="prose" data-reveal><T es={'Necesitas la PCB Kiro v1, una XIAO RP2350, una pantalla redonda GC9A01, el acelerómetro LIS3DHTR, Q1 (BSS84), las resistencias y capacitores 0402, conectores, dos botones y una batería LiPo. La técnica está en <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Teoría de soldadura</a>.'} en={'You need the Kiro v1 PCB, a XIAO RP2350, a round GC9A01 display, the LIS3DHTR accelerometer, Q1 (BSS84), the 0402 resistors and capacitors, connectors, two buttons and a LiPo battery. The technique is in <a href="/portfolio/docs/produccion-electronica/practicas/teoria-soldadura/">Soldering theory</a>.'} /></p>
+  <KiroFlow label="Armado paso a paso" steps={[
+    { es: 'Revisa la placa y las piezas', en: 'Check the board and parts',
+      tes: 'Cuenta las piezas contra la lista. Con la placa vacía, mide que no haya corto entre 3V3 y tierra.',
+      ten: 'Count the parts against the list. With the board empty, check there is no short between 3V3 and ground.' },
+    { es: 'Resistencias y capacitores', en: 'Resistors and capacitors',
+      tes: 'R1 y R2 (4.7 kΩ), R3, R4 y R5 (100 kΩ), C1, C2 y C3 (100 nF) y C4 (10 µF). Una pieza, limpiar y medir.',
+      ten: 'R1 and R2 (4.7 kΩ), R3, R4 and R5 (100 kΩ), C1, C2 and C3 (100 nF) and C4 (10 µF). One part, clean and measure.' },
+    { es: 'Q1, C5 y acelerómetro', en: 'Q1, C5 and accelerometer',
+      tes: 'Q1 con su orientación; C5; y el LIS3DHTR con aire caliente a 300 °C, protegiendo lo demás con aluminio.',
+      ten: 'Q1 in the right orientation; C5; and the LIS3DHTR with hot air at 300 °C, shielding the rest with foil.' },
+    { es: 'XIAO RP2350', en: 'XIAO RP2350',
+      tes: 'Suelda también los pads BAT+ y BAT− de abajo de la XIAO a la placa, sin unirlos entre sí.',
+      ten: 'Also solder the BAT+ and BAT− pads under the XIAO to the board, without joining them together.' },
+    { es: 'Conectores y pantalla', en: 'Connectors and display',
+      tes: 'J2 (batería), J3 y J4 (botones) y J1 (pantalla, en este orden: RST, CS, DC, SDA, SCL, GND, VCC).',
+      ten: 'J2 (battery), J3 and J4 (buttons) and J1 (display, in this order: RST, CS, DC, SDA, SCL, GND, VCC).' },
+    { es: 'Prueba antes de la batería', en: 'Test before the battery',
+      tes: 'Antes del USB, mide que no haya corto en 3V3; después conéctalo y mide 3.3 V. El pin 1 de J2 es BAT+: compara con la serigrafía, hay pilas con el cable invertido.',
+      ten: 'Before USB, check there is no short on 3V3; then connect it and measure 3.3 V. J2 pin 1 is BAT+: compare with the silkscreen, some batteries come with swapped wires.' },
+    { es: 'Carga el firmware', en: 'Load the firmware',
+      tes: 'En Arduino agrega en Preferencias la URL <code>https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json</code> e instala el core Raspberry Pi Pico/RP2040 de Earle Philhower y las librerías Adafruit GFX y Adafruit GC9A01A. Placa: Seeed XIAO RP2350, CPU Speed 250 MHz y Optimize -O2. Abre <code>firmware/Kiro_Eyes</code> y sube.',
+      ten: 'In Arduino add the URL <code>https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json</code> in Preferences and install the Earle Philhower Raspberry Pi Pico/RP2040 core and the Adafruit GFX and Adafruit GC9A01A libraries. Board: Seeed XIAO RP2350, CPU Speed 250 MHz and Optimize -O2. Open <code>firmware/Kiro_Eyes</code> and upload.' },
+  ]} />
+  <h3 class="section-h3" data-reveal><T es="Cómo se usa" en="How to use it" /></h3>
+  <div class="prose" data-reveal style="overflow-x:auto">
+    <table>
+      <thead><tr><th><T es="Haz esto" en="Do this" /></th><th><T es="Kiro" en="Kiro" /></th></tr></thead>
+      <tbody>
+        <tr><td><T es="Presiona el azul" en="Press blue" /></td><td><T es="Cambia de emoción" en="Changes emotion" /></td></tr>
+        <tr><td><T es="Mantén el azul 1 segundo" en="Hold blue 1 second" /></td><td><T es="Muestra la batería" en="Shows the battery" /></td></tr>
+        <tr><td><T es="Mantén el azul 3 segundos" en="Hold blue 3 seconds" /></td><td><T es="Se apaga; el azul lo despierta" en="Powers off; blue wakes it" /></td></tr>
+        <tr><td><T es="Presiona el azul 8 veces rápido" en="Press blue 8 times quickly" /></td><td><T es="Nace una criatura nueva" en="A new creature is born" /></td></tr>
+        <tr><td><T es="Déjalo 20 minutos sin USB" en="Leave it 20 minutes off USB" /></td><td><T es="Se apaga solo para ahorrar batería" en="Switches itself off to save battery" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="section-h3" data-reveal><T es="Si algo no responde" en="If something does not respond" /></h3>
   <ul class="prose" data-reveal>
-    <li><T es={'<strong>Reparar la pantalla</strong> de la segunda placa: unión de J1 inestable (reloj SPI); probar con siete cables cortos.'} en={'<strong>Repair the display</strong> on the second board: unstable J1 joint (SPI clock); try seven short wires.'} /></li>
-    <li><T es="Validar a la vista las reacciones al movimiento en la pantalla física." en="Validate the motion reactions visually on the physical display." /></li>
-    <li><T es="Conectar y probar los botones en la segunda placa." en="Connect and test the buttons on the second board." /></li>
-    <li><T es={'<strong>Diseño de la carcasa</strong> (PLA impreso en 3D), con una ventana transparente delante de la pantalla.'} en={'<strong>Case design</strong> (3D-printed PLA), with a transparent window in front of the display.'} /></li>
-    <li><T es="Medir la corriente real en sueño y la caída de tensión de Q1." en="Measure the real sleep current and the voltage drop across Q1." /></li>
-    <li><T es="Tomar las fotos que faltan: placa nueva completa, zona de la falla en J1 y video de la demostración." en="Take the missing photos: the full new board, the J1 fault area and a demo video." /></li>
+    <li><T es="La computadora no la detecta: usa un cable USB de datos, o mantén BOOT al conectar y vuelve a subir." en="The computer does not detect it: use a data USB cable, or hold BOOT while plugging in and upload again." /></li>
+    <li><T es="Pantalla negra: revisa que J1 tenga 3.3 V en VCC y que las soldaduras de CS, DC, SDA y SCL no estén unidas. El firmware puede dejarla apagada como protección: abre el monitor serie a 115200 y envía P." en="Black display: check J1 has 3.3 V on VCC and that the CS, DC, SDA and SCL joints are not bridged. The firmware may keep it off as protection: open the serial monitor at 115200 and send P." /></li>
+    <li><T es="El acelerómetro no aparece (dirección 0x18): limpia el flux, mide SDA y SCL contra tierra y recalienta con aire." en="The accelerometer does not show up (address 0x18): clean the flux, measure SDA and SCL to ground and reflow with hot air." /></li>
+  </ul>
+
+  <h2 id="carcasa" class="section-h2" data-reveal><T es="Carcasa." en="Case." /></h2>
+  <p class="prose" data-reveal><T es="Son dos piezas, tapa y base. La animación usa los archivos STL reales y muestra dónde va cada cosa: la batería al fondo, la placa en su hueco, la pantalla al frente y los botones a los lados." en="Two parts, front cover and base. The animation uses the real STL files and shows where everything goes: battery at the back, board in its pocket, display in front and buttons on the sides." /></p>
+  <KiroCarcasa />
+  <div class="prose" data-reveal style="overflow-x:auto">
+    <table>
+      <tbody>
+        <tr><td><T es="Tapa" en="Front cover" /></td><td><T es="75.9 × 74.2 × 9.4 mm. Ventana de 36 mm para la pantalla y dos postes que entran en la base." en="75.9 × 74.2 × 9.4 mm. 36 mm window for the display and two pegs that go into the base." /></td></tr>
+        <tr><td><T es="Base" en="Base" /></td><td><T es="75.9 × 74.3 × 25.6 mm. Hueco con la forma de la placa (40 mm)." en="75.9 × 74.3 × 25.6 mm. Pocket shaped like the board (40 mm)." /></td></tr>
+        <tr><td><T es="Batería" en="Battery" /></td><td><T es="LiPo de 3.7 V y 400 mAh (6 × 20 × 35 mm), justa para el compartimiento de 20.4 × 37.8 mm, detrás de la placa." en="3.7 V 400 mAh LiPo (6 × 20 × 35 mm), a snug fit in the 20.4 × 37.8 mm bay, behind the board." /></td></tr>
+        <tr><td><T es="USB-C" en="USB-C" /></td><td><T es="Ranura de 9.4 × 3.8 mm abajo. El conector (8.9 × 3.3 mm) entra con la XIAO separada unos 1.4 mm de la placa." en="9.4 × 3.8 mm slot at the bottom. The connector (8.9 × 3.3 mm) fits with the XIAO raised about 1.4 mm from the board." /></td></tr>
+        <tr><td><T es="Botones" en="Buttons" /></td><td><T es="Botones táctiles de 12 × 12 mm con tapa redonda, arriba a los lados: azul a la izquierda y verde a la derecha." en="12 × 12 mm tactile buttons with a round cap, on the upper sides: blue on the left, green on the right." /></td></tr>
+        <tr><td><T es="Material" en="Material" /></td><td><T es="PLA impreso en 3D." en="3D-printed PLA." /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="section-h3" data-reveal><T es="Orden de armado" en="Assembly order" /></h3>
+  <ol class="prose" data-reveal style="list-style:decimal; padding-left:22px; line-height:1.8">
+    <li><T es="Suelda la XIAO en la placa, separada unos 1.4 mm para que el USB-C quede frente a la ranura. Después mete la batería en su compartimiento, con el cable hacia J2." en="Solder the XIAO to the board, raised about 1.4 mm so the USB-C lines up with the slot. Then put the battery in its bay, wire towards J2." /></li>
+    <li><T es="Pasa los botones por los agujeros de los lados y conéctalos a J3 y J4." en="Pass the buttons through the side holes and plug them into J3 and J4." /></li>
+    <li><T es="Conecta la batería y asienta la placa en su hueco, con el USB-C hacia abajo." en="Plug in the battery and seat the board in its pocket, USB-C down." /></li>
+    <li><T es="Coloca la pantalla en la tapa, con los pines hacia arriba." en="Place the display in the front cover, pins up." /></li>
+    <li><T es="Cierra: los dos postes de la tapa entran en los agujeros de la base." en="Close it: the two pegs of the cover go into the holes of the base." /></li>
+  </ol>
+
+  <h3 id="piezas" class="section-h3" data-reveal><T es="Las piezas por separado" en="The parts on their own" /></h3>
+  <KiroPiezas />
+
+  <h2 id="descargas" class="section-h2" data-reveal><T es="Descargas." en="Downloads." /></h2>
+  <div class="kdl" data-reveal>
+    <a href="/portfolio/downloads/kiro/kiro-v1-gerbers.zip" download><b><T es="Gerbers y taladros" en="Gerbers and drills" /></b><span><T es="Lo que se sube a JLCPCB." en="What you upload to JLCPCB." /></span><em>kiro-v1-gerbers.zip</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-v1-altium.zip" download><b><T es="Proyecto de Altium" en="Altium project" /></b><span><T es="Esquemático y PCB editables. Las huellas van dentro del PcbDoc." en="Editable schematic and PCB. Footprints are inside the PcbDoc." /></span><em>kiro-v1-altium.zip</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-v1-bom.csv" download><b><T es="Lista de materiales" en="Bill of materials" /></b><span><T es="Valores corregidos y números LCSC." en="Corrected values and LCSC numbers." /></span><em>kiro-v1-bom.csv</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-v1-posiciones.csv" download><b><T es="Posiciones de componentes" en="Component positions" /></b><span><T es="Coordenadas y cara de cada pieza." en="Coordinates and side of each part." /></span><em>kiro-v1-posiciones.csv</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-firmware.zip" download><b><T es="Firmware" en="Firmware" /></b><span><T es="Sketch Kiro_Eyes completo para Arduino." en="Complete Kiro_Eyes Arduino sketch." /></span><em>kiro-firmware.zip</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-carcasa-tapa.stl" download><b><T es="Carcasa: tapa" en="Case: front cover" /></b><span><T es="Para imprimir en 3D." en="For 3D printing." /></span><em>kiro-carcasa-tapa.stl</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-carcasa-base.stl" download><b><T es="Carcasa: base" en="Case: base" /></b><span><T es="Para imprimir en 3D." en="For 3D printing." /></span><em>kiro-carcasa-base.stl</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-carcasa-tapa.SLDPRT" download><b><T es="Tapa editable" en="Editable cover" /></b><span><T es="Pieza de SolidWorks 2026." en="SolidWorks 2026 part." /></span><em>kiro-carcasa-tapa.SLDPRT</em></a>
+    <a href="/portfolio/downloads/kiro/kiro-carcasa-base.SLDPRT" download><b><T es="Base editable" en="Editable base" /></b><span><T es="Pieza de SolidWorks 2026." en="SolidWorks 2026 part." /></span><em>kiro-carcasa-base.SLDPRT</em></a>
+  </div>
+  <p class="prose" data-reveal><T es={'Para sacar las huellas como librería: abre <code>PCB1.PcbDoc</code> en Altium y usa <code>Design → Make PCB Library</code>.'} en={'To export the footprints as a library: open <code>PCB1.PcbDoc</code> in Altium and use <code>Design → Make PCB Library</code>.'} /></p>
+
+  <h2 id="pendiente" class="section-h2" data-reveal><T es="En qué va." en="Where it stands." /></h2>
+  <ol class="kiro-road" data-reveal>
+    {roadmap.map((r) => (
+      <li class={`st-${r.st}`}>
+        <span class="chip">
+          {r.st === 'done' && <><span class="lang-en">Done</span><span class="lang-es">Listo</span></>}
+          {r.st === 'now' && <><span class="lang-en">In progress</span><span class="lang-es">En proceso</span></>}
+          {r.st === 'next' && <><span class="lang-en">Next</span><span class="lang-es">Siguiente</span></>}
+        </span>
+        <div><b><span class="lang-en">{r.en}</span><span class="lang-es">{r.es}</span></b>
+          <p><span class="lang-en">{r.ten}</span><span class="lang-es">{r.tes}</span></p></div>
+      </li>
+    ))}
+  </ol>
+
+  <ul class="prose" data-reveal>
+    <li><T es="Despertar con movimiento (INT2), temperatura y reacción a la música." en="Wake on motion (INT2), temperature and reaction to music." /></li>
+    <li><T es="Medir el consumo en reposo y probar el programa portátil en otra computadora." en="Measure sleep current and try the portable program on another computer." /></li>
   </ul>
 </DocsLayout>
 
@@ -431,4 +650,35 @@ const figs = {
   .docs-body .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
   .docs-body .prose th, .docs-body .prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(33, 31, 26, 0.12); vertical-align: top; }
   .docs-body .prose th { font: 600 11px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #6f6a5f; }
+
+  .docs-body .kdl { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:16px 0; }
+  .docs-body .kdl a { display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:14px; border:1px solid rgba(33,31,26,.16); background:rgba(255,255,255,.55); text-decoration:none; color:#211f1a; }
+  .docs-body .kdl a:hover { border-color:#2540c0; }
+  .docs-body .kdl a b { font:400 22px/1.2 "Instrument Serif", serif !important; }
+  .docs-body .kdl span { font-size:13.5px; color:#534f46; }
+  .docs-body .kdl em { font:600 12px ui-monospace, monospace; color:#2540c0; }
+  .docs-body .kcase { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:24px; padding:24px; border:2px dashed rgba(33,31,26,.22); border-radius:18px; margin:16px 0; }
+  .docs-body .kcase svg { width:190px; } .docs-body .kcase p { max-width:34ch; margin:0; font-size:14.5px; }
+  .kiro-lab { position: relative; width: min(1180px, calc(100vw - 32px)); margin: clamp(18px,3vh,30px) 0 clamp(18px,3vh,30px) calc((100% - min(1180px, calc(100vw - 32px))) / 2); border-radius: 16px; overflow: hidden; background: #0b0b0d;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,.5); }
+  .kiro-lab iframe { width: 100%; height: clamp(560px, 82vh, 800px); border: 0; display: block; background: #0b0b0d; }
+  .kiro-road { list-style: none; margin: clamp(18px,3vh,30px) 0; padding: 0; display: grid; gap: 12px; }
+  .kiro-road li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; border-radius: 14px;
+    border: 1px solid rgba(33,31,26,.14); background: rgba(255,255,255,.55); }
+  .kiro-road .chip { flex: 0 0 auto; margin-top: 2px; font: 600 11px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .1em;
+    text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: rgba(33,31,26,.08); color: #534f46; min-width: 92px; text-align: center; }
+  .kiro-road .st-done .chip { background: #2f7d4f; color: #fff; }
+  .kiro-road .st-now .chip { background: #ea6a2e; color: #fff; }
+  .kiro-road b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 20px; color: #211f1a; }
+  .kiro-road p { margin: 4px 0 0; font-size: 14.5px; color: #534f46; line-height: 1.5; }
+
+  .docs-body .kgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:18px; align-items:start; margin:18px 0 28px; }
+  .docs-body .kgrid figure.shot { margin:0; }
+  .docs-body .kgrid figure.shot img, .docs-body .kgrid figure.shot video { aspect-ratio:4/3; height:auto !important; max-height:none !important; object-fit:cover; }
+  .docs-body .kgrid figure.shot video { object-fit:contain; }
+  .docs-body .kgrid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 24px; }
+  .docs-body .kgrid4 figure.shot { margin:0; }
+  .docs-body h3.section-h3 { font:400 25px/1.2 "Instrument Serif", serif; margin:40px 0 12px; }
+  .docs-body ul.prose { list-style:disc; padding-left:22px; max-width:74ch; line-height:1.75; margin-bottom:20px; }
+  @media (max-width:720px) { .docs-body .kgrid { grid-template-columns:1fr; } .docs-body .kgrid4 { grid-template-columns:1fr 1fr; } }
 </style>

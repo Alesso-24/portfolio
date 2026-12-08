@@ -1,0 +1,40 @@
+---
+// Vista 3D de la PCB (motor en src/scripts/kiro3d.ts).
+import T from './T.astro'
+---
+
+<div class="k3" data-k3="placa" data-reveal>
+  <div class="k3-stage">
+    <canvas aria-label="Vista 3D de la placa Kiro v1; arrastra para girar" data-aria-label-en="3D view of the Kiro v1 board; drag to rotate"></canvas>
+    <p class="k3-load"><T es="Cargando el modelo 3D…" en="Loading the 3D model…" /></p>
+  </div>
+  <div class="k3-bar k3-focus">
+    <strong><T es="Ver de cerca" en="Close-up" /></strong>
+    <button type="button" data-focus="todo" class="is-on"><T es="Todo" en="All" /></button>
+    <button type="button" data-focus="xiao"><T es="XIAO" en="XIAO" /></button>
+    <button type="button" data-focus="usb"><T es="USB-C" en="USB-C" /></button>
+    <button type="button" data-focus="acel"><T es="Acelerómetro" en="Accelerometer" /></button>
+    <button type="button" data-focus="q1"><T es="Q1" en="Q1" /></button>
+    <button type="button" data-focus="j2"><T es="J2 batería" en="J2 battery" /></button>
+    <button type="button" data-focus="j3"><T es="J3 botón" en="J3 button" /></button>
+    <button type="button" data-focus="j4"><T es="J4 botón" en="J4 button" /></button>
+  </div>
+  <div class="k3-bar">
+    <button type="button" data-act="auto" class="is-main"><T es="▶ Animar" en="▶ Animate" /></button>
+    <button type="button" data-act="one"><T es="Despiece" en="Exploded" /></button>
+    <button type="button" data-act="zero"><T es="Montada" en="Assembled" /></button>
+    <button type="button" data-act="iso"><T es="En ángulo" en="Angled" /></button>
+    <button type="button" data-act="front"><T es="Cara de arriba" en="Top side" /></button>
+    <button type="button" data-act="back"><T es="Cara de abajo" en="Bottom side" /></button>
+    <button type="button" data-act="labels"><T es="Nombres" en="Names" /></button>
+    <label><T es="Despiece" en="Explode" /> <input type="range" min="0" max="100" value="0" /></label>
+    <span class="k3-zoom"><button type="button" data-act="in" aria-label="Acercar" data-aria-label-en="Zoom in">＋</button><button type="button" data-act="out" aria-label="Alejar" data-aria-label-en="Zoom out">－</button></span>
+  </div>
+  <p class="k3-note"><T es="Arrastra para girar; haz clic y usa la rueda para acercar. Las caras salen de los Gerbers enviados a fabricar y las piezas de las posiciones de Altium; las alturas son aproximadas. Medidas: 40 × 45.5 mm." en="Drag to rotate; click and scroll to zoom. The faces come from the Gerbers sent to manufacture and the parts from the Altium positions; heights are approximate. Size: 40 × 45.5 mm." /></p>
+</div>
+
+<script>
+  import { lazyKiro } from '../../scripts/kiro3d'
+  lazyKiro()
+</script>
+
