@@ -31,6 +31,8 @@ Página: `src/pages/docs/produccion-electronica/practicas/proyecto-kiro.astro` (
 
 **2026-12-08 (después, VIGENTE):** a petición de Alessandro la página documenta UNA sola placa: se fusionaron los dos armados en `#armado` (antes de `#bringup`) y las fotos pasaron a `public/images/kiro/armado/`. No volver a hablar de dos placas en la página (el repo Kiro conserva el registro real).
 
+**2026-12-09 (CIERRE DEL SEMESTRE, VIGENTE):** todo publicado y en `main`. Después de lo anterior: la página documenta UNA placa (`#armado`), botón «Ver en GitHub» arriba, etiquetas de pasos arregladas (KiroVivo usa clases `kvivo-*`; no reutilizar `kv-*`, son de KiroFlow). Dependencias al día (npm audit 0). Si se retoma: carcasa impresa sin probar, STEP y librerías de Altium, fotos THT/SMD. El repo Kiro conserva el registro real de dos placas.
+
 ## Kiro en el sitio (portada + página de proyecto)
 - Portada: `src/components/sections/KiroTeaser.astro` (banner oscuro «Proyecto terminado», id `#kiro`, tras Work), enlaza a la página de documentación. `src/pages/project/kiro.astro` solo redirige.
 - Ojos en vivo: `src/components/ui/KiroEyes.astro` = iframe del MOTOR REAL (`public/kiro/lab/kiro_embed.html`, generado con `Kiro/herramientas/make_embed.py` desde `kiro_v4.html`; controlado por postMessage: expr/auto/mouse). Si cambia kiro_v4, regenerar y copiar ambos html a `public/kiro/lab/`.
